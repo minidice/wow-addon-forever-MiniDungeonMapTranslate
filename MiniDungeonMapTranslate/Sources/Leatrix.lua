@@ -1,0 +1,108 @@
+-- Source: Leatrix Maps (1.60.38) dungeon maps.
+-- Leatrix draws them on its own unnamed frames:
+--   WorldMapFrame.ScrollContainer > overlay (has .bg) > canvas (has .art texture)
+-- canvas.art shows a 1024 x h slice of Leatrix_Maps_Dungeon_Art{"",2,3,4}.blp chosen with SetTexCoord.
+-- We hook canvas.art SetTexture/SetTexCoord, work out "<suffix>:<x>:<y>", look up the game map ID
+-- in ns.LeatrixKeys and hand the canvas (= the whole map image) to the renderer.
+
+local _, ns = ...
+
+local ART_SIZE = 4096
+local MAX_TRIES = 10
+
+local canvas, art, lastTexture, currentKey
+local tries, pending = 0, false
+
+-- "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art2" -> "2", other textures -> nil
+local function ArtSuffix(texture)
+	if type(texture) ~= "string" then return nil end
+	local s = texture:lower():gsub("/", "\\"):gsub("%.blp$", "")
+	if not s:find("leatrix_maps\\leatrix_maps_dungeon_art", 1, true) then return nil end
+	return s:match("leatrix_maps_dungeon_art(%d?)$")
+end
+
+local function Refresh()
+	if not canvas then return end
+	currentKey = nil
+	if not art:IsShown() then ns.HideLabels(canvas) return end
+	local suffix = ArtSuffix(lastTexture or art:GetTexture())
+	if not suffix then ns.HideLabels(canvas) return end
+	local left, top = art:GetTexCoord() -- ULx, ULy
+	if ns.IsSecret(left, top) or not left then ns.HideLabels(canvas) return end
+	-- Leatrix uses (x + 0.5) / 4096 for the left/top edge
+	currentKey = string.format("%s:%d:%d", suffix, math.floor(left * ART_SIZE), math.floor(top * ART_SIZE))
+	local mapID = ns.LeatrixKeys and ns.LeatrixKeys[currentKey]
+	ns.Debug("Leatrix key", currentKey, "map", tostring(mapID))
+	if mapID then
+		ns.ShowLabels(canvas, mapID)
+	else
+		ns.HideLabels(canvas)
+	end
+end
+
+-- Find Leatrix's canvas by structure (it has no global name)
+local function FindCanvas()
+	local sc = WorldMapFrame and WorldMapFrame.ScrollContainer
+	if not sc then return nil end
+	for _, overlay in ipairs({ sc:GetChildren() }) do
+		local bg = overlay.bg
+		if bg and bg.GetObjectType and bg:GetObjectType() == "Texture" and overlay.GetChildren then
+			for _, child in ipairs({ overlay:GetChildren() }) do
+				local a = child.art
+				if a and a.GetObjectType and a:GetObjectType() == "Texture" then
+					return child, a
+				end
+			end
+		end
+	end
+end
+
+local function Hook()
+	if canvas then return true end
+	local ok, c, a = pcall(FindCanvas)
+	if not ok or not c then return false end
+	canvas, art = c, a
+	hooksecurefunc(art, "SetTexture", function(_, texture) lastTexture = texture end)
+	hooksecurefunc(art, "SetTexCoord", function() pcall(Refresh) end)
+	hooksecurefunc(art, "Show", function() pcall(Refresh) end)
+	hooksecurefunc(art, "Hide", function() pcall(ns.HideLabels, canvas) end)
+	hooksecurefunc(art, "SetShown", function() pcall(Refresh) end)
+	canvas:HookScript("OnSizeChanged", function() pcall(ns.LayoutLabels, canvas) end)
+	-- a layout skipped in combat (secret sizes) is redone when combat ends
+	local ev = CreateFrame("Frame")
+	ev:RegisterEvent("PLAYER_REGEN_ENABLED")
+	ev:SetScript("OnEvent", function() pcall(ns.LayoutLabels, canvas) end)
+	ns.Debug("hooked Leatrix Maps canvas")
+	pcall(Refresh)
+	return true
+end
+
+local function TryHook()
+	pending = false
+	if Hook() then return end
+	tries = tries + 1
+	if tries < MAX_TRIES then
+		pending = true
+		C_Timer.After(1, TryHook)
+	else
+		ns.Debug("Leatrix Maps dungeon canvas not found (not installed, option off or Leatrix changed); staying inactive")
+	end
+end
+
+ns.RegisterSource({
+	name = "Leatrix Maps",
+	Init = function()
+		if C_AddOns and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded("Leatrix_Maps") then return end
+		TryHook()
+		if WorldMapFrame then
+			WorldMapFrame:HookScript("OnShow", function()
+				if not canvas and not pending then tries = 0; TryHook() end
+			end)
+		end
+	end,
+	Refresh = Refresh,
+	Status = function()
+		if not canvas then return "not hooked" end
+		return "hooked, key " .. tostring(currentKey) .. ", map " .. tostring(currentKey and ns.LeatrixKeys and ns.LeatrixKeys[currentKey])
+	end,
+})

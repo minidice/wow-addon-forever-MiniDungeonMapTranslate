@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "maps are keyed by the game map ID of the dungeon level (see tools/leatrix_keys.json 'map').",
+    "Boxes are pixels in the Leatrix map image of that level (1024 x h). text_box = English text, cover_box = eraser patch.",
+    "name = English place name; translations come from LibBabble-SubZone (tools/babble.py). Locales where the name is the same as English keep the original art.",
+    "lines = how many lines the English label uses (long translations are split to match).",
+    "text = optional per-locale override, e.g. {\"koKR\": [\"line 1\", \"line 2\"]}. size = optional font size factor. style: title | label."
+  ],
+  "uppercase_locales": ["deDE", "esES", "esMX", "frFR", "itIT", "ptBR", "ruRU"],
+  "maps": {
+    "226": {
+      "labels": [
+        {"id": "title",    "name": "Gnomeregan",         "style": "title", "text_box": [410, 42, 622, 60],   "cover_box": [404, 36, 628, 66]},
+        {"id": "gears",    "name": "The Hall of Gears",  "style": "label", "lines": 2, "text_box": [467, 273, 533, 295], "cover_box": [455, 266, 545, 302]},
+        {"id": "clean",    "name": "The Clean Zone",     "style": "label", "lines": 2, "text_box": [295, 454, 358, 475], "cover_box": [285, 447, 368, 482]},
+        {"id": "dorm",     "name": "The Dormitory",      "style": "label", "text_box": [429, 551, 523, 562], "cover_box": [420, 544, 532, 569]}
+      ]
+    },
+    "317": {
+      "labels": [
+        {"id": "title",    "name": "Stratholme",         "style": "title", "text_box": [432, 45, 646, 66],   "cover_box": [424, 38, 654, 72]},
+        {"id": "crusade",  "name": "Crusaders' Square",  "style": "label", "text_box": [295, 133, 416, 143], "cover_box": [287, 127, 424, 149]},
+        {"id": "market",   "name": "Market Row",         "style": "label", "text_box": [580, 135, 657, 146], "cover_box": [572, 129, 665, 152]},
+        {"id": "festival", "name": "Festival Lane",      "style": "label", "text_box": [883, 170, 965, 182], "cover_box": [875, 164, 973, 188]},
+        {"id": "king",     "name": "King's Square",      "style": "label", "text_box": [658, 335, 745, 347], "cover_box": [650, 329, 753, 353]},
+        {"id": "hoard",    "name": "The Hoard",          "style": "label", "text_box": [53, 289, 119, 300],  "cover_box": [45, 283, 127, 306]},
+        {"id": "throne",   "name": "The Crimson Throne", "style": "label", "lines": 2, "text_box": [249, 575, 328, 600], "cover_box": [240, 569, 337, 606]}
+      ]
+    }
+  }
+}

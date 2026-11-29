@@ -1,0 +1,7 @@
+# Previews contain Leatrix Maps / original map art: never commit or publish
+reference/
+Releases/
+__pycache__/
+*.pyc
+*.psd
+.omc/

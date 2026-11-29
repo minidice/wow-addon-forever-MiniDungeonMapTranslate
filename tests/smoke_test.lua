@@ -1,0 +1,293 @@
+-- Smoke test with a minimal WoW API mock. Run from the project root:
+--   python tests/run_smoke_lupa.py      (no system Lua needed)
+--   lua tests/smoke_test.lua            (Lua 5.1+)
+-- Simulates Leatrix Maps' overlay/canvas/art and checks labels, languages, zoom, fonts and commands.
+
+unpack = unpack or table.unpack
+function hooksecurefunc(obj, name, fn)
+	local orig = obj[name]
+	obj[name] = function(...) local r = { orig(...) }; fn(...); return unpack(r) end
+end
+SlashCmdList = {}
+C_Timer = { After = function(_, fn) fn() end }
+STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
+local LOCALE = "koKR"
+function GetLocale() return LOCALE end
+-- pretend these files are not on the client (no Chinese fonts at all)
+local MISSING_FONTS = {
+	["Fonts\\K_Damage.TTF"] = true,
+	["Fonts\\ARHei.ttf"] = true, ["Fonts\\ARKai_T.ttf"] = true, ["Fonts\\ARKai_C.ttf"] = true,
+}
+local printed = {}
+print = function(...) local t = {} for i = 1, select("#", ...) do t[#t + 1] = tostring((select(i, ...))) end printed[#printed + 1] = table.concat(t, " ") end
+local realPrint = _G.io and function(s) io.write(s, "\n") end or function() end
+
+local function Region(kind)
+	local r = { kind = kind, shown = true, points = {}, w = 0, h = 0, scripts = {} }
+	function r:GetObjectType() return self.kind end
+	function r:Show() self.shown = true end
+	function r:Hide() self.shown = false end
+	function r:SetShown(v) self.shown = v and true or false end
+	function r:IsShown() return self.shown end
+	function r:SetTexture(t) self.tex = t end
+	function r:GetTexture() return self.tex end
+	function r:SetTexCoord(l, rr, t, b) self.tc = { l, t, l, b, rr, t, rr, b } end
+	function r:GetTexCoord() return unpack(self.tc or { 0, 0, 0, 1, 1, 0, 1, 1 }) end
+	function r:ClearAllPoints() self.points = {} end
+	function r:SetPoint(...) self.points[#self.points + 1] = { ... } end
+	function r:SetSize(w, h) self.w, self.h = w, h end
+	function r:GetSize() return self.w, self.h end
+	function r:SetVertexColor(...) self.vc = { ... } end
+	function r:CreateTexture(_, _, _, sub)
+		local t = Region("Texture"); t.sub = sub
+		self.regions = self.regions or {}; table.insert(self.regions, t); return t
+	end
+	function r:CreateFontString()
+		local t = Region("FontString")
+		self.fonts = self.fonts or {}; table.insert(self.fonts, t); return t
+	end
+	-- FontString bits: width ~ 0.9 * size per character (UTF-8 aware), height = size per line
+	function r:SetFont(path, size)
+		if MISSING_FONTS[path] then return false end
+		self.font, self.size = path, size
+		self.color = { 1, 1, 1, 1 } -- like some clients: a font change resets the text color to white
+		return true
+	end
+	function r:GetFont() return self.font, self.size end
+	function r:SetText(t)
+		if t == "BOOM" then error("Font not set") end -- simulated client error
+		self.text = t
+		TOUCH = (TOUCH or 0) + 1; self.touch = TOUCH -- in game, the FontString changed last is drawn on top
+	end
+	function r:SetAlpha(a) self.alpha = a end
+	function r:SetTextColor(...) self.color = { ... } end
+	function r:SetDrawLayer() end
+	function r:SetJustifyH() end
+	function r:SetWordWrap(v) self.wrap = v end
+	function r:SetSpacing() end
+	function r:GetStringWidth()
+		local best = 0
+		for line in (self.text .. "\n"):gmatch("(.-)\n") do
+			local _, n = line:gsub("[^\128-\191]", "")
+			best = math.max(best, n * self.size * 0.9)
+		end
+		return best
+	end
+	function r:GetStringHeight() local _, n = self.text:gsub("\n", ""); return (n + 1) * self.size end
+	function r:GetChildren() return unpack(self.children or {}) end
+	function r:HookScript(ev, fn) self.scripts[ev] = fn end
+	function r:SetScript(ev, fn) self.scripts[ev] = fn end
+	function r:RegisterEvent() end
+	function r:SetClipsChildren(v) self.clips = v end
+	function r:SetFrameLevel(l) self.level = l end
+	function r:GetFrameLevel() return self.level or 1 end
+	return r
+end
+local frames = {}
+function CreateFrame(_, _, parent) local f = Region("Frame"); f.parent = parent; table.insert(frames, f); return f end
+GameFontNormal = Region("FontString"); GameFontNormal.font = STANDARD_TEXT_FONT
+
+-- Leatrix-like structure
+local container, overlay, canvas = Region("Frame"), Region("Frame"), Region("Frame")
+overlay.bg = Region("Texture")
+canvas.art = Region("Texture")
+overlay.children = { canvas }
+container.children = { overlay }
+WorldMapFrame = Region("Frame"); WorldMapFrame.ScrollContainer = container
+
+-- Load addon files in .toc order
+local ns = {}
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua" }) do
+	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
+	chunk("MiniDungeonMapTranslate", ns)
+end
+local ev = frames[1].scripts.OnEvent
+ev(frames[1], "ADDON_LOADED", "MiniDungeonMapTranslate")
+ev(frames[1], "PLAYER_LOGIN")
+local slash = SlashCmdList.MINIDUNGEONMAPTRANSLATE
+
+local function patches()
+	local out = {}
+	for _, t in ipairs(canvas.regions or {}) do if t.sub == 6 then out[#out + 1] = t end end
+	return out
+end
+local function shownCount(list)
+	local n = 0
+	for _, t in ipairs(list or {}) do if t.shown then n = n + 1 end end
+	return n
+end
+local function shownFont(text)
+	for _, f in ipairs(canvas.fonts or {}) do
+		if f.shown and f.text == text then return f end
+	end
+end
+local function mainFont(text) -- the last FontString with this text is the main one (drawn on top)
+	local found
+	for _, f in ipairs(canvas.fonts or {}) do
+		if f.shown and f.text == text then found = f end
+	end
+	return found
+end
+local function showGnomeregan()
+	canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art2")
+	canvas.art:SetTexCoord(0.5 / 4096, (1024 - 0.5) / 4096, 0.5 / 4096, (683 - 0.5) / 4096)
+end
+local function showStratholme()
+	canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art3")
+	canvas.art:SetTexCoord((3072 + 0.5) / 4096, (4096 - 0.5) / 4096, (1368 + 0.5) / 4096, (2051 - 0.5) / 4096)
+end
+
+-- Leatrix shows Gnomeregan / The Hall of Gears (Art2 0,0 -> map 226) on a 1024 x 683 canvas
+canvas:SetSize(1024, 683)
+showGnomeregan()
+assert(shownCount(patches()) == 4, "koKR: expected 4 patches, got " .. shownCount(patches()))
+local title = patches()[1]
+assert(math.abs(title.points[1][4] - 404) < 0.5, "title x")
+assert(math.abs(title.w - 224) < 0.5, "title width")
+assert(title.tc[1] == ns.Maps[226][1].e[1], "eraser texcoords")
+local tf = assert(mainFont("놈리건"), "title FontString shown")
+assert(tf.font == "Fonts\\2002B.TTF", "koKR default font is 2002B, got " .. tostring(tf.font))
+assert(math.abs(tf.size - 19) < 0.01, "title font size at 1x")
+assert(shownCount(canvas.fonts) > 4, "outline copies shown")
+assert(math.abs(mainFont("톱니바퀴의\n전당").size - 12) < 0.01, "label size")
+-- colors survive SetFont (mock resets them to white like the real client seemed to)
+for _, f in ipairs(canvas.fonts) do
+	if f.shown and f.text == "톱니바퀴의\n전당" then
+		local c = f.color
+		assert(not (c[1] == 1 and c[2] == 1 and c[3] == 1 and c[4] == 1), "text color applied after SetFont")
+	end
+	assert(f.wrap ~= false, "word wrap must stay on (off truncates \"a\\nb\" to \"a...\")")
+end
+assert(math.abs(mainFont("톱니바퀴의\n전당").color[1] - 0.22) < 0.01, "main label text is dark brown")
+-- title gradient: 4 clipping band frames on the canvas, each showing the title text in its color, stacked
+local function titleBands()
+	local out = {}
+	for _, f in ipairs(frames) do
+		if f.parent == canvas and f.clips and f.shown then out[#out + 1] = f end
+	end
+	return out
+end
+do
+	local bands = titleBands()
+	assert(#bands == 4, "4 gradient bands shown, got " .. #bands)
+	local prevTop, prevG
+	for _, b in ipairs(bands) do
+		local fs = b.fonts[1]
+		assert(fs.shown and fs.text == "놈리건", "band shows the title text")
+		assert(fs.points[1][2] == canvas, "band text anchored to the canvas like the main text")
+		local top = b.points[1][5]
+		if prevTop then assert(top < prevTop, "bands go downward") end
+		if prevG then assert(fs.color[2] < prevG, "colors get darker toward the bottom") end
+		prevTop, prevG = top, fs.color[2]
+	end
+end
+-- textures below text: patch/glow are ARTWORK, text OVERLAY
+assert(patches()[1].sub == 6, "patch in ARTWORK 6")
+
+-- Another Leatrix map without labels hides everything
+canvas.art:SetTexCoord((1024 + 0.5) / 4096, (2048 - 0.5) / 4096, 0.5 / 4096, (683 - 0.5) / 4096)
+for _, t in ipairs(canvas.regions) do assert(not t.shown, "textures should hide on a map without labels") end
+assert(shownCount(canvas.fonts) == 0, "fonts should hide on a map without labels")
+
+-- Stratholme Crusaders' Square (Art3 3072,1368 -> map 317): 7 labels
+showStratholme()
+assert(shownCount(patches()) == 7, "expected 7 Stratholme patches")
+assert(mainFont("십자군 광장"), "crusaders square")
+
+-- Too-wide label shrinks to the patch width
+ns.Maps[317][3].mw = 10 / 1024 -- "상가" is 2 * 12 * 0.9 = 21.6 wide
+showStratholme()
+local market = assert(mainFont("상가"))
+assert(math.abs(market:GetStringWidth() - 10) < 0.01 and market.size < 12, "too-wide label shrinks")
+
+-- Language override: German keeps the original title (same name as English), translates the rest
+slash("lang deDE")
+assert(shownCount(patches()) == 6, "deDE: title stays original, 6 patches, got " .. shownCount(patches()))
+assert(mainFont("KÖNIGSPLATZ"), "deDE text")
+assert(mainFont("KÖNIGSPLATZ").font == "Fonts\\FRIZQT__.TTF", "latin default font")
+-- A long one-line name that would shrink a lot is put on two lines
+local king = ns.Maps[317][5]
+king.mw = 60 / 1024 -- KÖNIGSPLATZ: 11 * 12 * 0.9 = 118.8 -> one line would be ~50%
+king.text.deDE = "KÖNIGS PLATZ"
+showStratholme()
+assert(mainFont("KÖNIGS\nPLATZ"), "long label split to two lines")
+slash("lang ruRU")
+assert(mainFont("СТРАТХОЛЬМ"), "ruRU title")
+slash("lang enUS")
+assert(shownCount(patches()) == 0, "enUS: nothing to translate")
+slash("lang auto")
+assert(mainFont("스트라솔름"), "back to client language")
+
+-- Zoom: canvas doubles, patches and fonts follow
+showGnomeregan()
+canvas:SetSize(2048, 1366); canvas.scripts.OnSizeChanged(canvas)
+assert(math.abs(patches()[1].w - 448) < 0.5, "zoomed width")
+assert(math.abs(mainFont("놈리건").size - 38) < 0.01, "zoomed font size")
+-- after a re-layout the main (dark) text must still be the last one changed, i.e. on top of its outline copies
+do
+	local main = mainFont("톱니바퀴의\n전당")
+	assert(math.abs(main.color[1] - 0.22) < 0.01, "zoomed: main text dark")
+	for _, f in ipairs(canvas.fonts) do
+		if f ~= main and f.shown and f.text == main.text then
+			assert(f.touch < main.touch, "zoomed: outline copy drawn over the main text")
+		end
+	end
+end
+
+-- Fonts: missing files are not offered, choice applies to one style
+printed = {}
+slash("font")
+local listing = table.concat(printed, "\n")
+assert(listing:find("2002 굵게", 1, true) and not listing:find("K_Damage", 1, true), "font list hides missing fonts")
+slash("font label 2") -- 2002 (regular)
+assert(mainFont("놈리건").font == "Fonts\\2002B.TTF", "title font unchanged")
+assert(mainFont("톱니바퀴의\n전당").font == "Fonts\\2002.TTF", "label font changed")
+slash("font reset")
+assert(mainFont("톱니바퀴의\n전당").font == "Fonts\\2002B.TTF", "font reset")
+
+-- erase mode: patches only; toggle off hides all
+slash("mode")
+assert(shownCount(patches()) == 4 and shownCount(canvas.fonts) == 0, "erase mode")
+slash("mode")
+assert(mainFont("놈리건"), "back to text mode")
+slash("")
+assert(shownCount(patches()) == 0 and shownCount(canvas.fonts) == 0 and #titleBands() == 0, "off (bands hidden too)")
+slash("")
+assert(mainFont("놈리건"), "on again")
+
+-- No font for the language (zhCN fonts missing, client is koKR): keep the English, erase nothing
+printed = {}
+slash("lang zhcn") -- case-insensitive
+assert(ns.Locale() == "zhCN", "lang code normalised")
+assert(shownCount(patches()) == 0 and shownCount(canvas.fonts) == 0, "no font -> English kept")
+assert(table.concat(printed, "\n"):find("no font for zhCN", 1, true), "no-font message")
+slash("lang xxXX")
+assert(ns.Locale() == "zhCN", "unknown language code rejected")
+slash("lang auto")
+
+-- A label whose text fails to draw keeps its English; the labels after it still work
+local gearsText = ns.Maps[226][2].text.koKR
+ns.Maps[226][2].text.koKR = "BOOM"
+showGnomeregan(); canvas.scripts.OnSizeChanged(canvas)
+assert(not patches()[2].shown, "failed label: eraser not shown")
+assert(shownCount(patches()) == 3 and mainFont("거주 지구"), "later labels still drawn")
+ns.Maps[226][2].text.koKR = gearsText
+canvas.scripts.OnSizeChanged(canvas)
+
+-- Text also fits the patch height (two lines never spill past the eraser)
+local gears = ns.Maps[226][2]
+local gf = mainFont("톱니바퀴의\n전당")
+assert(gf:GetStringHeight() <= gears.h * 1366 + 0.01, "two-line label fits patch height")
+
+-- Secret size (combat): keep what is shown instead of hiding
+local realIsSecret = issecretvalue
+issecretvalue = function() return true end
+canvas.scripts.OnSizeChanged(canvas)
+assert(mainFont("놈리건"), "labels kept while sizes are secret")
+issecretvalue = realIsSecret
+
+-- Leatrix hides its art: labels go away
+canvas.art:Hide()
+assert(shownCount(patches()) == 0, "hidden with the map art")
+
+realPrint("smoke test ok")
