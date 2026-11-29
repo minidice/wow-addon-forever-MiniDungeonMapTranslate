@@ -1,9 +1,9 @@
 """Build MiniDungeonMapTranslate label data.
 
 Reads tools/labels.json + tools/leatrix_keys.json + LibBabble-SubZone translations (tools/babble.py),
-samples only the average background color around each English label from the installed Leatrix Maps
-art (no pixels are copied), draws a new text-free "eraser" patch for it, packs every patch into one
-atlas and writes:
+samples only the average background color around each English label from the installed map art
+(Leatrix Maps, Dungeon Quest Atlas; no pixels are copied), draws a new text-free "eraser" patch for it,
+packs every patch into one atlas and writes:
 
   MiniDungeonMapTranslate/Textures/Labels.tga   (32-bit RGBA atlas, power of two)
   MiniDungeonMapTranslate/Data/Labels.lua       (patches + translated text per map ID, Leatrix key table)
@@ -26,7 +26,9 @@ import babble
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDON = "MiniDungeonMapTranslate"
 DEFAULT_LEATRIX = r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/Leatrix_Maps"
-SCALE = 4          # patches are rendered at 4x map pixels so they stay smooth when zoomed in
+DEFAULT_DQA = r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/DungeonQuestAtlas/Art/Maps"
+DQA_W, DQA_H = 1002, 668  # visible part of Dungeon Quest Atlas' 4x3 tiles of 256
+SCALE = 2          # patches are rendered at 2x map pixels (they only hold parchment; text is drawn in game)
 ATLAS = 2048       # atlas width (power of two)
 PAD = 2
 CJK = {"koKR", "zhCN", "zhTW"}
@@ -39,6 +41,26 @@ def map_slice(leatrix, key, h, cache={}):
     if fn not in cache:
         cache[fn] = Image.open(fn).convert("RGB")
     return cache[fn].crop((int(x), int(y), int(x) + 1024, int(y) + h))
+
+def dqa_image(dqa_dir, key, cache={}):
+    """Dungeon Quest Atlas map picture <key>_1..12.tga (4x3 tiles of 256), visible 1002 x 668."""
+    if key not in cache:
+        im = Image.new("RGB", (1024, 768))
+        for n in range(1, 13):
+            tile = Image.open(os.path.join(dqa_dir, f"{key}_{n}.tga")).convert("RGB")
+            im.paste(tile.resize((256, 256)), ((n - 1) % 4 * 256, (n - 1) // 4 * 256))
+        cache[key] = im.crop((0, 0, DQA_W, DQA_H))
+    return cache[key]
+
+def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA):
+    """labels.json map key -> (image, width, height, Lua key, comment).
+    "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture."""
+    if key.startswith("dqa:"):
+        return dqa_image(dqa_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Dungeon Quest Atlas " + key[4:]
+    if key not in by_map:
+        sys.exit(f"map {key} is not in tools/leatrix_keys.json")
+    e = by_map[key]
+    return map_slice(leatrix_dir, e["key"], e["h"]), 1024, e["h"], str(int(key)), f"{e['dungeon']} / {e.get('level') or '-'}"
 
 def sample_color(img, text_box, style, pad=6):
     a = np.asarray(img).astype(float)
@@ -169,23 +191,35 @@ def split_lines(text, loc, want):
         return [text[:i], text[i:]]
     return [text]
 
-def translations(lab, trans, upper_locales):
-    """{locale: [lines]} for every locale that needs a patch."""
-    out = {}
+def load_unofficial():
+    """tools/unofficial_names.json: {locale: {English: temporary translation}} for names not in the game data."""
+    fn = os.path.join(ROOT, "tools", "unofficial_names.json")
+    if not os.path.exists(fn):
+        return {}
+    return {k: v for k, v in json.load(open(fn, encoding="utf-8")).items() if not k.startswith("_")}
+
+def translations(lab, trans, upper_locales, unofficial, missing, used_unofficial):
+    """({locale: [lines]} for every locale that needs a patch, {locales using an unofficial name}).
+    Order: labels.json "text" override > official name (Babble) > tools/unofficial_names.json."""
+    out, temp = {}, set()
     for loc, table in trans.items():
         lines = (lab.get("text") or {}).get(loc)
         if not lines:
             t = table.get(lab["name"])
             if t is None:
-                print(f"  ! {loc}: no translation for {lab['name']!r}")
-                continue
+                t = unofficial.get(loc, {}).get(lab["name"])
+                if t is None:
+                    missing.setdefault(loc, []).append(lab["name"])
+                    continue
+                temp.add(loc)
+                used_unofficial.append((loc, lab["name"], t))
             if t.casefold() == lab["name"].casefold():
                 continue  # same as the English art: keep the original
             lines = split_lines(t, loc, lab.get("lines", 1))
         if loc in upper_locales:
             lines = [ln.upper() for ln in lines]
         out[loc] = lines
-    return out
+    return out, temp
 
 def lua_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
@@ -288,6 +322,7 @@ def preview_text(prev, lab, lines, loc, glow_im):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--leatrix", default=DEFAULT_LEATRIX)
+    ap.add_argument("--dqa", default=DEFAULT_DQA)
     ap.add_argument("--babble", default=babble.DEFAULT_DIR)
     ap.add_argument("--preview", default="koKR", help="comma separated locales for reference/ previews ('' for none)")
     args = ap.parse_args()
@@ -297,18 +332,18 @@ def main():
     by_map = {e["map"]: e for e in keys}
     trans = babble.load(args.babble)
     upper = set(cfg.get("uppercase_locales", []))
+    unofficial = load_unofficial()
+    missing, used_unofficial, temp = {}, [], {}
 
-    patches, slices, texts = [], {}, {}
+    patches, slices, texts, info = [], {}, {}, {}
     seed = 0
     for mid, m in cfg["maps"].items():
-        if mid not in by_map:
-            sys.exit(f"map {mid} is not in tools/leatrix_keys.json")
-        e = by_map[mid]
-        img = map_slice(args.leatrix, e["key"], e["h"]); slices[mid] = img
+        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa)
+        slices[mid] = img; info[mid] = (iw, ih, lkey, comment)
         for lab in m["labels"]:
             name = f"{mid}|{lab['id']}"
             patches.append((name, make_eraser(img, lab, seed))); seed += 1
-            texts[name] = translations(lab, trans, upper)
+            texts[name], temp[name] = translations(lab, trans, upper, unofficial, missing, used_unofficial)
     glow = make_glow()
     patches.append(("_glow", glow))
     pos = pack(patches)
@@ -327,25 +362,31 @@ def main():
     out = ["-- Generated by tools/build_labels.py. Do not edit by hand.", "local _, ns = ...",
            f'ns.AtlasPath = "Interface\\\\AddOns\\\\{ADDON}\\\\Textures\\\\Labels"',
            "ns.Glow = { %.6f, %.6f, %.6f, %.6f }" % tc("_glow"), "",
-           "-- [game map ID] = labels. x/y/w/h: eraser patch, cx/cy: text center, mw: max text width",
-           "-- (fractions of the map image), e: eraser texcoords, text: per locale (missing = keep the original)",
+           "-- [game map ID] = Leatrix Maps image of that level, [\"dqa:<KEY>\"] = Dungeon Quest Atlas picture.",
+           "-- iw = image width in pixels (style sizes are in those pixels). x/y/w/h: eraser patch, cx/cy: text",
+           "-- center, mw: max text width (fractions of the image), e: eraser texcoords, text: per locale",
+           "-- (missing = keep the original)",
            "ns.Maps = {"]
     for mid, m in cfg["maps"].items():
-        e = by_map[mid]; mh = e["h"]
-        out.append(f"\t[{int(mid)}] = {{ -- {e['dungeon']} / {e.get('level') or '-'}")
+        iw, mh, lkey, comment = info[mid]
+        out.append(f"\t[{lkey}] = {{ iw = {iw}, -- {comment}")
         for lab in m["labels"]:
             name = f"{mid}|{lab['id']}"
             cx0, cy0, cx1, cy1 = lab["cover_box"]; tx0, ty0, tx1, ty1 = lab["text_box"]
             extra = ", size = %.3f" % lab["size"] if "size" in lab else ""
             out.append("\t\t{ id = %s, style = %s%s, -- %s" % (lua_str(lab["id"]), lua_str(lab["style"]), extra, lab["name"]))
             out.append("\t\t  x = %.5f, y = %.5f, w = %.5f, h = %.5f, cx = %.5f, cy = %.5f, mw = %.5f," % (
-                cx0 / 1024, cy0 / mh, (cx1 - cx0) / 1024, (cy1 - cy0) / mh,
-                (tx0 + tx1) / 2 / 1024, (ty0 + ty1) / 2 / mh, (cx1 - cx0) * 0.94 / 1024))
+                cx0 / iw, cy0 / mh, (cx1 - cx0) / iw, (cy1 - cy0) / mh,
+                (tx0 + tx1) / 2 / iw, (ty0 + ty1) / 2 / mh, (cx1 - cx0) * 0.94 / iw))
             out.append("\t\t  e = { %.6f, %.6f, %.6f, %.6f }," % tc(name))
             out.append("\t\t  text = {")
             for loc, lines in sorted(texts[name].items()):
-                out.append(f"\t\t\t{loc} = {lua_str(chr(10).join(lines))},")
-            out.append("\t\t} },")
+                mark = " -- UNOFFICIAL: tools/unofficial_names.json" if loc in temp[name] else ""
+                out.append(f"\t\t\t{loc} = {lua_str(chr(10).join(lines))},{mark}")
+            out.append("\t\t},")
+            if temp[name]:  # locales showing a temporary (unofficial) name; see /mdmt dump
+                out.append("\t\t  unofficial = { %s }," % ", ".join(f"{loc} = true" for loc in sorted(temp[name])))
+            out.append("\t\t},")
         out.append("\t},")
     out.append("}")
     out.append("")
@@ -370,9 +411,16 @@ def main():
                 name = f"{mid}|{lab['id']}"
                 if loc in texts[name]:
                     prev = preview_text(prev, lab, texts[name][loc], loc, glow)
-            prev.convert("RGB").save(os.path.join(ROOT, "reference", f"preview_{mid}_{loc}.png"))
+            prev.convert("RGB").save(os.path.join(ROOT, "reference", f"preview_{mid.replace(':', '_')}_{loc}.png"))
     n = sum(len(m["labels"]) for m in cfg["maps"].values())
     print(f"{n} labels, {len(cfg['maps'])} maps, {len(trans)} locales -> Labels.tga / Labels.lua")
+    if used_unofficial:
+        print("UNOFFICIAL (temporary) names in use, from tools/unofficial_names.json:")
+        for loc, en, t in sorted(set(used_unofficial)):
+            print(f"  {loc}  {en} -> {t}")
+    for loc in sorted(missing):
+        names = sorted(set(missing[loc]))
+        print(f"no translation, English kept: {loc} {len(names)}" + (f": {', '.join(names)}" if loc == "koKR" else ""))
 
 if __name__ == "__main__":
     main()

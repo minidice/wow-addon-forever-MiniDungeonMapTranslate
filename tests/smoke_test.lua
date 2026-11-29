@@ -9,7 +9,11 @@ function hooksecurefunc(obj, name, fn)
 	obj[name] = function(...) local r = { orig(...) }; fn(...); return unpack(r) end
 end
 SlashCmdList = {}
-C_Timer = { After = function(_, fn) fn() end }
+local TICKERS = {}
+C_Timer = {
+	After = function(_, fn) fn() end,
+	NewTicker = function(_, fn) local t = { fn = fn, Cancel = function(self) self.cancelled = true end }; table.insert(TICKERS, t); return t end,
+}
 STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
 local LOCALE = "koKR"
 function GetLocale() return LOCALE end
@@ -38,10 +42,12 @@ local function Region(kind)
 	function r:SetSize(w, h) self.w, self.h = w, h end
 	function r:GetSize() return self.w, self.h end
 	function r:SetVertexColor(...) self.vc = { ... } end
-	function r:CreateTexture(_, _, _, sub)
-		local t = Region("Texture"); t.sub = sub
+	function r:CreateTexture(_, layer, _, sub)
+		local t = Region("Texture"); t.sub = sub; t.layer = layer
 		self.regions = self.regions or {}; table.insert(self.regions, t); return t
 	end
+	function r:GetDrawLayer() return self.layer end
+	function r:GetRegions() return unpack(self.regions or {}) end
 	function r:CreateFontString()
 		local t = Region("FontString")
 		self.fonts = self.fonts or {}; table.insert(self.fonts, t); return t
@@ -97,7 +103,7 @@ WorldMapFrame = Region("Frame"); WorldMapFrame.ScrollContainer = container
 
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -289,5 +295,47 @@ issecretvalue = realIsSecret
 -- Leatrix hides its art: labels go away
 canvas.art:Hide()
 assert(shownCount(patches()) == 0, "hidden with the map art")
+
+---------------------------------------------------------------- Dungeon Quest Atlas
+-- Test data independent of the real labels: one label on a 1002-wide picture
+ns.Maps["dqa:TESTMAP"] = { iw = 1002, {
+	id = "t", style = "label", x = 0.1, y = 0.1, w = 0.1, h = 0.05, cx = 0.15, cy = 0.125, mw = 0.094,
+	e = ns.Maps[226][2].e, text = { koKR = "시험 지역" } } }
+
+-- DQA world map overlay > viewport (padMain mark) > canvas with 12 BACKGROUND tiles, created later
+local dqaTicker = TICKERS[#TICKERS]
+assert(dqaTicker and not dqaTicker.cancelled, "DQA source polls for map views")
+local dOverlay, dViewport, dCanvas = Region("Frame"), Region("Frame"), Region("Frame")
+dViewport.padMain = "PAD_NEXT_FLOOR"
+for _ = 1, 12 do dCanvas:CreateTexture(nil, "BACKGROUND") end
+dOverlay.children = { dViewport }; dViewport.children = { dCanvas }
+WorldMapFrame.children = { container, dOverlay }
+WorldMapFrame:Show()
+dqaTicker.fn()
+local dTile = dCanvas.regions[1]
+local function dqaLabelShown()
+	for _, f in ipairs(dCanvas.fonts or {}) do
+		if f.shown and f.text == "시험 지역" then return f end
+	end
+end
+dCanvas:SetSize(1002, 668)
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+local dFont = assert(dqaLabelShown(), "DQA new-dungeon label shown")
+assert(math.abs(dFont.size - 12) < 0.01, "DQA: style size in pixels of the 1002-wide picture")
+-- a classic dungeon floor (client texture, already translated) shows nothing
+dTile:SetTexture("interface\\worldmap\\gnomeregan\\gnomeregan1_1")
+assert(not dqaLabelShown(), "DQA classic floor: no labels")
+-- a new dungeon without label data shows nothing
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\UNKNOWN_1")
+assert(not dqaLabelShown(), "DQA unknown picture: no labels")
+-- zoom follows
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+dCanvas:SetSize(2004, 1336); dCanvas.scripts.OnSizeChanged(dCanvas)
+assert(math.abs(dqaLabelShown().size - 24) < 0.01, "DQA zoom")
+-- the same view is not hooked twice
+dqaTicker.fn()
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("1 map view", 1, true), "one DQA view hooked")
 
 realPrint("smoke test ok")

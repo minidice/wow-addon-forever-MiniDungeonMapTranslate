@@ -223,12 +223,12 @@ local function Fit(fs, path, text, base, maxw, maxh)
 end
 
 -- Draws the translated text of one label. Returns true when it is on screen.
-local function LayoutText(frame, wdg, lab, text, w, h, locale)
+local function LayoutText(frame, wdg, lab, text, w, h, locale, iw)
 	local st = STYLES[lab.style] or STYLES.label
 	local path = ns.Fonts.Get(lab.style == "title" and "title" or "label", locale)
 	if not path then return false end -- no font for this language: keep the English
 	local set = GetFonts(frame, wdg, lab.style)
-	local s = w / 1024
+	local s = w / iw -- style sizes are in pixels of the map image
 	local main = set.main
 	local base = st.size * (lab.size or 1) * s
 	local maxw, maxh = lab.mw * w, lab.h * h
@@ -301,9 +301,9 @@ end
 
 -- One label: the text first, and the eraser only once the translation is on screen
 -- (so a failure never leaves the English erased with nothing in its place)
-local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly)
+local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly, iw)
 	local wdg = GetWidget(frame, v, i)
-	if not eraseOnly and not LayoutText(frame, wdg, lab, text, w, h, locale) then
+	if not eraseOnly and not LayoutText(frame, wdg, lab, text, w, h, locale, iw) then
 		HideWidget(wdg)
 		return false
 	end
@@ -332,7 +332,7 @@ local function Layout(frame, v)
 	for i, lab in ipairs(labels) do
 		local text = lab.text and lab.text[locale]
 		if text then
-			local ok, res = pcall(LayoutLabel, frame, v, i, lab, text, w, h, locale, eraseOnly)
+			local ok, res = pcall(LayoutLabel, frame, v, i, lab, text, w, h, locale, eraseOnly, labels.iw or 1024)
 			if not ok or not res then
 				if v.widgets[i] then HideWidget(v.widgets[i]) end
 				ns.Debug("label", lab.id, "skipped", not ok and tostring(res) or "")
@@ -467,6 +467,11 @@ SlashCmdList.MINIDUNGEONMAPTRANSLATE = function(msg)
 		local ok, err = pcall(function()
 			for _, v in pairs(views) do
 				ns.Print("map", tostring(v.mapID), "language", ns.Locale())
+				for _, lab in ipairs(v.mapID and ns.Maps[v.mapID] or {}) do
+					if lab.unofficial and lab.unofficial[ns.Locale()] then
+						print(("  %s: 임시 번역 / unofficial name (%s)"):format(lab.id, tostring(lab.text[ns.Locale()]):gsub("\n", " ")))
+					end
+				end
 				for i, wdg in ipairs(v.widgets) do
 					for style, set in pairs(wdg.fonts) do
 						local m = set.main

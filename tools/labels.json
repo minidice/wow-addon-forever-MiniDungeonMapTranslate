@@ -1,8 +1,9 @@
 {
   "_comment": [
-    "maps are keyed by the game map ID of the dungeon level (see tools/leatrix_keys.json 'map').",
-    "Boxes are pixels in the Leatrix map image of that level (1024 x h). text_box = English text, cover_box = eraser patch.",
-    "name = English place name; translations come from LibBabble-SubZone (tools/babble.py). Locales where the name is the same as English keep the original art.",
+    "Map keys: a game map ID = the Leatrix Maps image of that dungeon level (tools/leatrix_keys.json 'map', 1024 x h),",
+    "or \"dqa:<KEY>\" = the Dungeon Quest Atlas picture Art/Maps/<KEY>_1..12 (1002 x 668). Boxes are pixels in that image.",
+    "text_box = English text, cover_box = eraser patch. Measure with tools/measure.py.",
+    "name = English place name; translations come from LibBabble-SubZone (tools/babble.py). Locales where the name is the same as English keep the original art; names without a translation stay English.",
     "lines = how many lines the English label uses (long translations are split to match).",
     "text = optional per-locale override, e.g. {\"koKR\": [\"line 1\", \"line 2\"]}. size = optional font size factor. style: title | label."
   ],
@@ -10,21 +11,139 @@
   "maps": {
     "226": {
       "labels": [
-        {"id": "title",    "name": "Gnomeregan",         "style": "title", "text_box": [410, 42, 622, 60],   "cover_box": [404, 36, 628, 66]},
-        {"id": "gears",    "name": "The Hall of Gears",  "style": "label", "lines": 2, "text_box": [467, 273, 533, 295], "cover_box": [455, 266, 545, 302]},
-        {"id": "clean",    "name": "The Clean Zone",     "style": "label", "lines": 2, "text_box": [295, 454, 358, 475], "cover_box": [285, 447, 368, 482]},
-        {"id": "dorm",     "name": "The Dormitory",      "style": "label", "text_box": [429, 551, 523, 562], "cover_box": [420, 544, 532, 569]}
+        {"id": "title", "name": "Gnomeregan", "style": "title", "text_box": [410, 42, 622, 60], "cover_box": [404, 36, 628, 66]},
+        {"id": "gears", "name": "The Hall of Gears", "style": "label", "lines": 2, "text_box": [467, 273, 533, 295], "cover_box": [455, 266, 545, 302]},
+        {"id": "clean", "name": "The Clean Zone", "style": "label", "lines": 2, "text_box": [295, 454, 358, 475], "cover_box": [285, 447, 368, 482]},
+        {"id": "dorm", "name": "The Dormitory", "style": "label", "text_box": [429, 551, 523, 562], "cover_box": [420, 544, 532, 569]}
       ]
     },
     "317": {
       "labels": [
-        {"id": "title",    "name": "Stratholme",         "style": "title", "text_box": [432, 45, 646, 66],   "cover_box": [424, 38, 654, 72]},
-        {"id": "crusade",  "name": "Crusaders' Square",  "style": "label", "text_box": [295, 133, 416, 143], "cover_box": [287, 127, 424, 149]},
-        {"id": "market",   "name": "Market Row",         "style": "label", "text_box": [580, 135, 657, 146], "cover_box": [572, 129, 665, 152]},
-        {"id": "festival", "name": "Festival Lane",      "style": "label", "text_box": [883, 170, 965, 182], "cover_box": [875, 164, 973, 188]},
-        {"id": "king",     "name": "King's Square",      "style": "label", "text_box": [658, 335, 745, 347], "cover_box": [650, 329, 753, 353]},
-        {"id": "hoard",    "name": "The Hoard",          "style": "label", "text_box": [53, 289, 119, 300],  "cover_box": [45, 283, 127, 306]},
-        {"id": "throne",   "name": "The Crimson Throne", "style": "label", "lines": 2, "text_box": [249, 575, 328, 600], "cover_box": [240, 569, 337, 606]}
+        {"id": "title", "name": "Stratholme", "style": "title", "text_box": [432, 45, 646, 66], "cover_box": [424, 38, 654, 72]},
+        {"id": "crusade", "name": "Crusaders' Square", "style": "label", "text_box": [295, 133, 416, 143], "cover_box": [287, 127, 424, 149]},
+        {"id": "market", "name": "Market Row", "style": "label", "text_box": [580, 135, 657, 146], "cover_box": [572, 129, 665, 152]},
+        {"id": "festival", "name": "Festival Lane", "style": "label", "text_box": [883, 170, 965, 182], "cover_box": [875, 164, 973, 188]},
+        {"id": "king", "name": "King's Square", "style": "label", "text_box": [658, 335, 745, 347], "cover_box": [650, 329, 753, 353]},
+        {"id": "hoard", "name": "The Hoard", "style": "label", "text_box": [53, 289, 119, 300], "cover_box": [45, 283, 127, 306]},
+        {"id": "throne", "name": "The Crimson Throne", "style": "label", "lines": 2, "text_box": [249, 575, 328, 600], "cover_box": [240, 569, 337, 606]}
+      ]
+    },
+    "dqa:ALCAZ": {
+      "labels": [
+        {"id": "title", "name": "Alcaz Prison", "style": "title", "text_box": [558, 557, 811, 587], "cover_box": [553, 552, 816, 592]},
+        {"id": "main", "name": "Main Unit", "style": "label", "text_box": [456, 101, 542, 117], "cover_box": [448, 95, 550, 123]},
+        {"id": "matarius", "name": "Matarius Cell", "style": "label", "text_box": [676, 271, 762, 285], "cover_box": [668, 265, 770, 291]}
+      ]
+    },
+    "dqa:ALCAZ2": {
+      "labels": [
+        {"id": "title", "name": "Alcaz Prison", "style": "title", "text_box": [208, 104, 464, 132], "cover_box": [203, 99, 469, 137]},
+        {"id": "maxsec", "name": "Maximum Security", "style": "label", "lines": 2, "text_box": [483, 300, 650, 337], "cover_box": [475, 294, 658, 343]}
+      ]
+    },
+    "dqa:BLACKMAW2": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [200, 537, 464, 564], "cover_box": [198, 532, 468, 569]},
+        {"id": "grotto", "name": "Festering Grotto", "style": "label", "text_box": [253, 152, 470, 174], "cover_box": [245, 146, 478, 180]}
+      ]
+    },
+    "dqa:BLACKMAW3": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [533, 550, 834, 578], "cover_box": [528, 545, 838, 583]},
+        {"id": "grove", "name": "Depths of the Fallen Grove", "style": "label", "lines": 2, "text_box": [140, 207, 286, 251], "cover_box": [132, 201, 294, 257]}
+      ]
+    },
+    "dqa:BLACKMAW4": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [199, 63, 454, 92], "cover_box": [194, 58, 458, 97]},
+        {"id": "elders", "name": "Depths of the Elders", "style": "label", "text_box": [541, 335, 769, 356], "cover_box": [533, 329, 777, 362]}
+      ]
+    },
+    "dqa:BLACKMAW5": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [199, 63, 454, 92], "cover_box": [194, 58, 458, 97]},
+        {"id": "burrow", "name": "Depths of the Burrow", "style": "label", "text_box": [211, 357, 470, 378], "cover_box": [203, 351, 478, 384]}
+      ]
+    },
+    "dqa:BLACKMAW6": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [543, 58, 841, 86], "cover_box": [538, 53, 844, 91]},
+        {"id": "magic", "name": "Depths of Forbidden Magic", "style": "label", "lines": 2, "text_box": [581, 227, 758, 270], "cover_box": [573, 221, 766, 276]}
+      ]
+    },
+    "dqa:DALARAN1": {
+      "labels": [
+        {"id": "title", "name": "City of Dalaran", "style": "title", "text_box": [173, 64, 415, 88], "cover_box": [168, 59, 420, 93]},
+        {"id": "underbelly", "name": "The Underbelly", "style": "label", "text_box": [593, 346, 713, 363], "cover_box": [585, 340, 721, 369]},
+        {"id": "cantrips", "name": "Cantrips & Crows", "style": "label", "text_box": [332, 408, 469, 423], "cover_box": [324, 402, 477, 429]}
+      ]
+    },
+    "dqa:DALARAN2": {
+      "labels": [
+        {"id": "title", "name": "City of Dalaran", "style": "title", "text_box": [640, 63, 881, 89], "cover_box": [636, 59, 884, 93]},
+        {"id": "citadel", "name": "The Violet Citadel", "style": "label", "lines": 2, "text_box": [403, 119, 514, 151], "cover_box": [395, 113, 522, 157]},
+        {"id": "runeweaver", "name": "Runeweaver Square", "style": "label", "lines": 2, "text_box": [525, 336, 620, 368], "cover_box": [517, 330, 628, 374]},
+        {"id": "eventide", "name": "The Eventide", "style": "label", "lines": 2, "text_box": [339, 356, 406, 389], "cover_box": [331, 350, 414, 395]},
+        {"id": "violethold", "name": "The Violet Hold", "style": "label", "lines": 2, "text_box": [229, 561, 324, 596], "cover_box": [221, 555, 332, 602]},
+        {"id": "krasus", "name": "Krasus' Landing", "style": "label", "lines": 2, "text_box": [545, 568, 611, 602], "cover_box": [537, 562, 619, 608]}
+      ]
+    },
+    "dqa:DROWNED": {
+      "labels": [
+        {"id": "title", "name": "The Drowned City", "style": "title", "text_box": [368, 50, 699, 79], "cover_box": [363, 45, 704, 84]},
+        {"id": "altar", "name": "Altar of the Serpent", "style": "label", "lines": 2, "text_box": [430, 152, 527, 186], "cover_box": [422, 146, 535, 192]},
+        {"id": "amphitheater", "name": "Eternal Amphitheater", "style": "label", "lines": 2, "text_box": [278, 294, 388, 328], "cover_box": [270, 288, 396, 334]},
+        {"id": "dais", "name": "Abyssal Dais", "style": "label", "text_box": [85, 392, 184, 409], "cover_box": [77, 386, 192, 415]},
+        {"id": "hollow", "name": "Sunken Hollow", "style": "label", "text_box": [720, 364, 846, 380], "cover_box": [712, 358, 854, 386]},
+        {"id": "archives", "name": "Deep Archives", "style": "label", "lines": 2, "text_box": [589, 492, 661, 527], "cover_box": [581, 486, 669, 533]}
+      ]
+    },
+    "dqa:DROWNED2": {
+      "labels": [
+        {"id": "title", "name": "The Drowned City", "style": "title", "text_box": [556, 546, 888, 575], "cover_box": [551, 542, 893, 579]},
+        {"id": "atalbyzal", "name": "Atal'Byzal", "style": "label", "text_box": [680, 288, 779, 304], "cover_box": [672, 282, 787, 310]}
+      ]
+    },
+    "dqa:EXCAVATION": {
+      "labels": [
+        {"id": "title", "name": "Excavation Site: Wetlands", "style": "title", "text_box": [334, 48, 815, 77], "cover_box": [329, 43, 819, 81]},
+        {"id": "thicket", "name": "Stalker's Thicket", "style": "label", "lines": 2, "text_box": [309, 258, 388, 293], "cover_box": [301, 252, 396, 299]},
+        {"id": "digsite", "name": "Lost Dig Site", "style": "label", "lines": 2, "text_box": [91, 321, 163, 356], "cover_box": [83, 315, 171, 362]},
+        {"id": "marsh", "name": "Lost Marsh", "style": "label", "text_box": [538, 311, 659, 328], "cover_box": [530, 305, 667, 334]},
+        {"id": "guardian", "name": "Site of the Guardian", "style": "label", "lines": 2, "text_box": [351, 501, 439, 536], "cover_box": [343, 495, 447, 542]}
+      ]
+    },
+    "dqa:KROLDOK": {
+      "labels": [
+        {"id": "title", "name": "Krol'dok Stronghold", "style": "title", "text_box": [106, 55, 512, 83], "cover_box": [101, 50, 517, 88]}
+      ]
+    },
+    "dqa:LORDAERON": {
+      "labels": [
+        {"id": "market", "name": "Market Street", "style": "label", "text_box": [219, 279, 328, 292], "cover_box": [211, 273, 336, 298]},
+        {"id": "kings", "name": "King's Alley", "style": "label", "text_box": [701, 262, 794, 276], "cover_box": [693, 256, 802, 282]},
+        {"id": "overlook", "name": "Lordamere Overlook", "style": "label", "lines": 2, "text_box": [502, 414, 587, 447], "cover_box": [494, 408, 595, 453]},
+        {"id": "graveyard", "name": "Lordaeron Graveyard", "style": "label", "lines": 2, "text_box": [330, 469, 416, 500], "cover_box": [322, 463, 424, 506]}
+      ]
+    },
+    "dqa:SHAPERS": {
+      "labels": [
+        {"id": "title", "name": "Shaper's Terrace", "style": "title", "text_box": [521, 46, 766, 71], "cover_box": [518, 42, 771, 75]},
+        {"id": "tribunal", "name": "The Tribunal of Ages", "style": "label", "lines": 2, "text_box": [150, 81, 234, 110], "cover_box": [142, 75, 242, 116]},
+        {"id": "regrowth", "name": "Regrowth Vestibule", "style": "label", "lines": 2, "text_box": [510, 161, 583, 190], "cover_box": [502, 155, 591, 196]},
+        {"id": "path", "name": "The Path of the Shaper", "style": "label", "lines": 2, "text_box": [200, 232, 307, 262], "cover_box": [192, 226, 315, 268]},
+        {"id": "tarpits", "name": "Loris' Tar Pits", "style": "label", "lines": 2, "text_box": [400, 318, 455, 346], "cover_box": [392, 312, 463, 352]},
+        {"id": "isiz", "name": "Isiz's Pillar", "style": "label", "lines": 2, "text_box": [835, 340, 881, 370], "cover_box": [827, 334, 889, 376]},
+        {"id": "assim", "name": "Pillar of Assimilation", "style": "label", "lines": 2, "text_box": [614, 435, 707, 464], "cover_box": [606, 429, 715, 470]},
+        {"id": "talus", "name": "Prismatic Talus", "style": "label", "text_box": [800, 559, 912, 571], "cover_box": [792, 553, 920, 577]}
+      ]
+    },
+    "dqa:THANES": {
+      "labels": [
+        {"id": "title", "name": "Hall of Thanes", "style": "title", "text_box": [394, 35, 650, 63], "cover_box": [389, 30, 655, 68]},
+        {"id": "reliquary", "name": "Reliquary of Kings", "style": "label", "lines": 2, "text_box": [556, 131, 635, 163], "cover_box": [548, 125, 643, 169]},
+        {"id": "darkiron", "name": "Dark Iron Ingress", "style": "label", "lines": 2, "text_box": [640, 284, 718, 313], "cover_box": [632, 278, 726, 319]},
+        {"id": "anvilmar", "name": "Anvilmar's Rest", "style": "label", "lines": 2, "text_box": [415, 471, 506, 502], "cover_box": [407, 465, 514, 508]}
       ]
     }
   }

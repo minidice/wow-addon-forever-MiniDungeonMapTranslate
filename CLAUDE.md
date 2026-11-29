@@ -4,7 +4,8 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22). 다음 후보: Dungeon Quest Atlas 등 (Forever용은 모두 자기 창에 지도를 띄움)
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만)
+- GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음.
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
 - MiniAtlasLootCompact와는 별개 프로젝트
@@ -25,19 +26,23 @@ MiniDungeonMapTranslate/      ← 실제 애드온
   Fonts.lua                   언어별 게임 글꼴 후보 + LibSharedMedia, 로드 가능 여부 검사, 선택 저장
   Core.lua                    범용 렌더러(ShowLabels/LayoutLabels/HideLabels), STYLES, /mdmt 명령
   Sources/Leatrix.lua         Leatrix canvas 탐지·후킹 → 키 → 지도 ID → 렌더러 호출
+  Sources/DungeonQuestAtlas.lua  DQA 지도 뷰(viewport.padMain == "PAD_NEXT_FLOOR") 탐색 → 첫 타일 SetTexture 후킹 → "dqa:<KEY>"
   Textures/Labels.tga         생성 파일, 32bit RGBA 아틀라스 (가로 2048, 세로 2의 거듭제곱): 라벨별 지우개 패치 + glow 1개
 tools/
   labels.json                 ★ 라벨 원본 데이터 (게임 지도 ID별: 영문 name, 박스, style, lines, 언어별 text 덮어쓰기)
   babble.py                   LibBabble-SubZone(설치된 Atlas 안) 번역 읽기. `python tools/babble.py "King's Square"`
+  unofficial_names.json       게임 데이터에 없는 지명의 임시 번역(언어별). 공식 표기가 생기면 삭제
   build_labels.py             패치 생성 + 번역 채우기 + 아틀라스 + Labels.lua + reference 미리보기
   leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (79개: 지도 ID, 키, 높이)
+  measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
 tests/smoke_test.lua          WoW API 목업 검증 (python tests/run_smoke_lupa.py로 실행)
 Docs/                         조사 내용, Codex 작업 지시서, 배포/허가 메모
 reference/                    (git 제외) 미리보기
 ```
 
 ### 범용 구조
-- 라벨 데이터는 **게임 지도 ID(던전 층)** 기준이고, 좌표는 그 층의 지도 그림(Leatrix 기준 1024 x h) 대비 비율.
+- 라벨 데이터 키는 **그림 단위**: `"226"` = 게임 지도 ID의 Leatrix 그림(1024 x h), `"dqa:ALCAZ"` = Dungeon Quest Atlas 그림(1002 x 668). 좌표는 그 그림 대비 비율, `iw`(그림 폭)로 스타일 크기를 맞춘다.
+- Dungeon Quest Atlas: 클래식 던전은 클라이언트의 언어별 블리자드 지도(`interface\worldmap\...`)를 써서 이미 번역돼 있음 → 신규 던전 그림(`Art/Maps/<KEY>_1..12.tga`)만 라벨. 그림은 DQA 저작(All Rights Reserved), BLACKMAW는 Santiago Reyes 그림 → 평균색만 사용 원칙 동일.
 - 소스(Sources/*.lua)는 "이 프레임 = 지도 ID N의 지도 그림 전체"를 알아내서 `ns.ShowLabels(frame, mapID)` / `ns.LayoutLabels(frame)` / `ns.HideLabels(frame)`만 부른다. `ns.RegisterSource{ name, Init, Refresh, Status }`.
 - 다른 애드온이 같은 게임 지도를 다른 크기·여백으로 그리면 소스 쪽에서 프레임/좌표 변환이 필요할 수 있다(그때 ShowLabels에 영역 인자 추가 검토).
 - 라벨은 지도 프레임의 region이라 핀(자식 프레임)보다 아래에 그려진다. 지우개·glow는 ARTWORK 6/7(지도 텍스처 ARTWORK 0 위), 글자는 OVERLAY.
@@ -54,6 +59,7 @@ reference/                    (git 제외) 미리보기
 
 ## 번역·글꼴
 
+- 번역 우선순위: `labels.json`의 `text` 덮어쓰기 > Babble 공식 표기 > `tools/unofficial_names.json`(게임 데이터에 없는 이름의 임시 번역, 별도 파일로 분리).
 - 번역: `labels.json`의 `name`(영문)으로 Babble에서 언어별 공식 표기를 가져온다. 영어와 같은 이름(대소문자 무시)이면 그 언어는 패치 없이 원본 유지. 언어별로 고치고 싶으면 `"text": {"koKR": ["줄1", "줄2"]}`.
 - `uppercase_locales`(라틴·키릴)는 원본 지도처럼 대문자로.
 - 줄 나누기: 영문이 2줄(`lines: 2`)이면 긴 번역을 가운데 공백에서 나눈다(빌드 시). 게임에서는 한 줄이 75% 미만으로 줄어들 상황이면 두 줄로 바꿔 본다(`Core.lua` Fit/SplitTwo). 그래도 넓으면 패치 폭(`mw`)에 맞게 축소.
@@ -71,8 +77,11 @@ reference/                    (git 제외) 미리보기
 ## 남은 일 (우선순위)
 
 1. 게임 내 실제 검증: 후킹, 키 계산, 위치, 줌/드래그, 층 전환, 전투 중 동작, `/reload`, **글꼴 경로(2002B 등) 로드 여부**, 다른 언어(`/mdmt lang`).
-2. 다른 지도 애드온 소스: Dungeon Quest Atlas 먼저(게임 지도 사용). 설치해서 프레임 구조·지도 그림 잘림 방식 확인.
-3. 79개 지도 전체 라벨 데이터 입력 (`text_box`/`cover_box` 측정 도구가 있으면 좋음).
+2. Dungeon Quest Atlas 게임 내 검증(월드맵 오버레이·메인 창·공격대 패널, 층 전환, 확대/이동). 라벨 65개(18장) 입력 완료(2026-11-30, BLACKMAW1은 지명 없음).
+   - 게임 데이터에 없는(지도 제작자·커뮤니티가 붙인) 이름 9개: Main Unit, Matarius Cell, Depths of the Fallen Grove / the Elders / the Burrow / Forbidden Magic, The Path of the Shaper, Loris' Tar Pits, Isiz's Pillar. 확인 범위: Babble(게임 CSV 기반), Leatrix_Maps_Locale.lua, 설치된 애드온 전체, Wowhead·공략 사이트 검색. Forever엔 던전 지도가 없어 게임에서 노출되지 않음.
+     → koKR은 **임시 번역**으로 표시(사용자 승인 2026-11-30): `tools/unofficial_names.json`에만 둔다. 생성된 Labels.lua에 `-- UNOFFICIAL` 주석과 `unofficial = { koKR = true }`, 빌드 출력에 목록, 게임에서 `/mdmt dump`에 "임시 번역" 표시. 공식 표기가 생기면 그 파일에서 지운다(공식 Babble이 항상 우선).
+   - "MAXIMUM SECURITY UNIT"은 공식 지역명 "Maximum Security"(최고 보안 시설)로 연결.
+3. Leatrix 클래식 지도: 79장 박스 측정 대신, 클라이언트의 언어별 블리자드 지도 타일을 Leatrix canvas 위에 겹치는 방안 검토(Leatrix 그림 1024x683 = 블리자드 1002x668의 1.022배로 보임; 보스 해골·제목 배너 처리 필요).
 4. 패치 품질: 제목 배너가 평평한 판처럼 보임, 지붕 위 패치 경계. 현재는 지우개(주변 평균색 그라디언트 + 절차적 결·점·얼룩, 불규칙 가장자리) + 은은한 glow.
    - 2026-11-30 결정: Codex가 만든 '붙인 양피지 쪽지'(찢어진 가장자리·테두리·그림자, glow 없음, `Docs/codex-brief.md`) 스타일은 **사용자가 거절** → 지우개 방식 유지. 같은 방향을 다시 제안하지 말 것.
 5. 옵션: 설정 창(지금은 `/mdmt`만), 라벨 투명도, 원문 툴팁.
