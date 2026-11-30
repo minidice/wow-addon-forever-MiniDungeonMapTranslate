@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 *.psd
 .omc/
+
+# private notes (messages to other authors, permissions): never publish
+Docs/release-and-permissions.md

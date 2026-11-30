@@ -16,6 +16,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 2. `reference/`에는 지도 그림이 들어간 미리보기가 있다. **git과 배포 zip에서 제외**한다(.gitignore 처리됨). 스크린샷을 배포 페이지에 쓰는 건 일반적인 수준이면 괜찮다.
 3. 지도 애드온 내부 구조가 예상과 다르면 **오류 없이 조용히 비활성**(pcall, 재시도 후 포기). 그쪽으로 버그 제보가 가지 않게 한다.
 4. 배포 직후 지원하는 지도 애드온 작성자에게 알리고, 원치 않거나 직접 번역을 지원하면 내린다 → `Docs/release-and-permissions.md`.
+5. **다른 사람에게 보내는 메시지 초안·허가 메모는 공개 저장소에 올리지 않는다.** `Docs/release-and-permissions.md`는 로컬 전용(.gitignore). 2026-11-30에 이 파일이 공개 저장소 기록에 있어서 사용자 요청으로 **기록에서 지우고 강제 푸시**함(커밋 번호가 모두 바뀜, 이전 번호 → 새 번호: 1b14711→a699acf, a1c7574→7442cc2, 769c59b→be9921c, 58e9499→bc5d27f, bd9372f→b99cb7d, f28da16→09f8317). 비슷한 문서를 새로 만들 때도 먼저 .gitignore에 넣는다.
 
 ## 구조
 
@@ -65,7 +66,7 @@ reference/                    (git 제외) 미리보기
 ## 지원하지 않는 지도 애드온
 
 - **Forever Dungeon Routes** (Checkov23): 구현까지 했다가 **사용자 결정으로 제외(2026-11-30)**. 게임 테스트에서 지도가 기울어져(북쪽 위 회전) 보이거나 지원 안 되는 층이 섞여 있어서. 같은 방향을 다시 제안하지 말 것.
-  - 참고(조사 결과): 클래식 층은 애드온 폴더의 영문 게임 타일 사본을 모든 클라이언트에서 씀, 신규 던전은 회전된 그림 또는 게임 미니맵 그림. 구현은 커밋 58e9499에 있었고 bd9372f 다음 커밋에서 뺌.
+  - 참고(조사 결과): 클래식 층은 애드온 폴더의 영문 게임 타일 사본을 모든 클라이언트에서 씀, 신규 던전은 회전된 그림 또는 게임 미니맵 그림. 구현은 커밋 bc5d27f에 있었고 b99cb7d 다음 커밋에서 뺌.
 
 ## 동작 원리: Beester's Dungeon Maps (1.9.0 기준, DungeonMap.lua)
 
@@ -105,7 +106,7 @@ reference/                    (git 제외) 미리보기
 ## 남은 일 (우선순위)
 
 1. 게임 내 실제 검증: 후킹, 키 계산, 위치, 줌/드래그, 층 전환, 전투 중 동작, `/reload`, **글꼴 경로(2002B 등) 로드 여부**, 다른 언어(`/mdmt lang`).
-2. ~~Dungeon Quest Atlas 게임 내 검증~~ → **게임에서 적용 확인 완료(2026-11-30, 사용자 확인, 커밋 a1c7574 기준)**. 라벨 65개(18장), BLACKMAW1은 지명 없음. 이상이 보이면 월드맵 오버레이·메인 창·공격대 패널, 층 전환, 확대/이동 순으로 다시 본다.
+2. ~~Dungeon Quest Atlas 게임 내 검증~~ → **게임에서 적용 확인 완료(2026-11-30, 사용자 확인, 커밋 7442cc2 기준)**. 라벨 65개(18장), BLACKMAW1은 지명 없음. 이상이 보이면 월드맵 오버레이·메인 창·공격대 패널, 층 전환, 확대/이동 순으로 다시 본다.
    - 게임 데이터에 없는(지도 제작자·커뮤니티가 붙인) 이름 9개: Main Unit, Matarius Cell, Depths of the Fallen Grove / the Elders / the Burrow / Forbidden Magic, The Path of the Shaper, Loris' Tar Pits, Isiz's Pillar. 확인 범위: Babble(게임 CSV 기반), Leatrix_Maps_Locale.lua, 설치된 애드온 전체, Wowhead·공략 사이트 검색. Forever엔 던전 지도가 없어 게임에서 노출되지 않음.
      → koKR은 **임시 번역**으로 표시(사용자 승인 2026-11-30): `tools/unofficial_names.json`에만 둔다. 생성된 Labels.lua에 `-- UNOFFICIAL` 주석과 `unofficial = { koKR = true }`, 빌드 출력에 목록, 게임에서 `/mdmt dump`에 "임시 번역" 표시. 공식 표기가 생기면 그 파일에서 지운다(공식 Babble이 항상 우선).
    - "MAXIMUM SECURITY UNIT"은 공식 지역명 "Maximum Security"(최고 보안 시설)로 연결.
