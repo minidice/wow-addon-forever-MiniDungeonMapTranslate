@@ -6,6 +6,7 @@
   - [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐)
   - [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) — 신규 Forever 던전 지도 (클래식 던전은 게임 지도를 써서 이미 번역됨)
   - [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) — 애드온 자체 그림을 쓰는 층(신규 Forever 던전, 줄파락, 통곡의 동굴 등). 게임 지도를 쓰는 층은 이미 번역됨
+  - [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) — 클래식 던전·공격대 지도(애드온이 영문 지도를 모든 클라이언트에 씀). 신규 던전(회전된 그림·미니맵 그림)은 지원 안 함
 - 지도 애드온의 파일과 지도 그림은 수정하거나 재배포하지 않습니다. 영문을 덮는 패치는 직접 생성한 것이고, 번역 글자는 게임 안에서 글꼴로 그립니다.
 - 지명은 공식 클라이언트 표기(LibBabble-SubZone)를 따릅니다. 영어와 같은 이름(예: 독일어 Stratholme)은 원본 그대로 둡니다.
 - 게임 클라이언트에 지역 이름이 있으면(던전 이름, Forever 신규 지역 등) 게임이 주는 이름을 먼저 씁니다.
@@ -24,3 +25,4 @@ python tests/run_smoke_lupa.py                     # 목업 테스트
 - Leatrix Maps: 던전·공격대 지도 79장 전체 (클래식 + Forever 신규)
 - Dungeon Quest Atlas: 신규 Forever 던전 17장
 - DungeonJournal: 자체 그림 24장 (19장은 Leatrix와 같은 그림이라 데이터 공유)
+- Forever Dungeon Routes: 클래식 타일 층 69개 (57개는 Leatrix 데이터 공유, 12개 별도)

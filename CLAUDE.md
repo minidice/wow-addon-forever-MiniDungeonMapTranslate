@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만, 2026-11-30 추가 · 게임 내 미검증)
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만, 2026-11-30 추가 · 게임 내 미검증), Forever Dungeon Routes (Checkov23, 폴더 `ForeverDungeonRoutes`, **1.4.0**, 클래식 던전·공격대 타일 층, 2026-11-30 추가 · 게임 내 미검증)
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음.
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -29,6 +29,8 @@ MiniDungeonMapTranslate/      ← 실제 애드온
   Sources/DungeonQuestAtlas.lua  DQA 지도 뷰(viewport.padMain == "PAD_NEXT_FLOOR") 탐색 → 첫 타일 SetTexture 후킹 → "dqa:<KEY>"
   Sources/DungeonJournal.lua  FDJ.RenderCustomDungeonMap 뒤 후킹 → ForeverDungeonJournalFrame.dungeonMapArtTiles[1] 그림 파일 이름
                               → SAME_AS(Leatrix와 같은 그림 → Leatrix 키) 또는 "dj:<파일 이름>"
+  Sources/ForeverDungeonRoutes.lua  DR.MapView:UpdateArt 뒤 후킹 → 타일 층이면 view.canvas(1002x668, SetScale 줌)에
+                              "fdr:<ID>" 또는 같은 ID의 Leatrix 라벨(279 제외)
   Textures/Labels<N>.tga      생성 파일, 32bit RGBA 아틀라스 페이지 (가로 2048, 세로 2의 거듭제곱, 최대 2048): 라벨별 지우개 패치.
                               한 지도의 패치는 한 페이지에만 → 게임은 화면의 지도 페이지만 읽음. Data/Labels.lua 지도 항목의 `page`
   Textures/Glow.tga           생성 파일, 라벨 뒤 glow (64x32)
@@ -59,6 +61,13 @@ reference/                    (git 제외) 미리보기
 - 자체 그림 24장 중 19장은 **Leatrix 그림과 픽셀 위치까지 같음**(DJ의 Exehn 편집본을 Leatrix가 쓰기 때문) → `Sources/DungeonJournal.lua` SAME_AS로 Leatrix 라벨 재사용. `Media/Maps/*Fresh`는 1002x668(Leatrix 1024x683과 같은 그림의 원래 크기, 비율 좌표라 그대로 맞음).
 - 다른 5장은 `labels.json`의 `dj:<파일 이름>`: UpperBlackrockSpireMap, ShadowfangKeep313Fresh, AlcazPrisonMap2, DrownedCityAtalByzalMap, SunkenTempleMap(Leatrix 220에서 방 이름을 지운 판 → 제목만).
 - 빌드에 DJ 그림이 필요: 설치 경로 `ForeverDungeonJournal/Media` 또는 환경 변수 `MDMT_DJ_DIR`(압축 푼 폴더). DJ가 업데이트되면 그림 비교(같은 그림인지)부터 다시 한다.
+
+## 동작 원리: Forever Dungeon Routes (1.4.0 기준, MapView.lua)
+
+- `DR = _G.ForeverDungeonRoutes`, `DR.MapView`는 창과 작은 지도가 같이 쓰는 지도 뷰 하나. `View:UpdateArt()`가 층 그림을 고른다: 클래식 층은 `DR.Floors[ID].tiles`(파일 ID 12개)를 **애드온 폴더의 타일 사본**(`tiles/<파일 ID>.blp`, Forever 1.60.1 게임 파일 그대로, 영문)으로 **모든 클라이언트에서** 그림 → 한국어 클라이언트에서도 영문. 신규 던전은 Santiago Reyes 그림(`maps/*.blp`)을 북쪽 위로 **회전**해 그리거나, 1.3.7부터 기본값인 게임 미니맵 그림(글자 없음)을 씀 → 둘 다 지원 안 함.
+- 타일 층 69개 중 대부분은 Leatrix 그림과 같은 게임 지도(Forever 빌드 지도 = Leatrix가 쓴 것, 차이는 보스 해골뿐. 243 지명 이동·255 배너도 같음) → 같은 ID의 Leatrix 라벨을 그대로 씀(비율 좌표).
+- 다른 12개는 `labels.json`의 `fdr:<ID>`: 213·221·291(Leatrix가 지운 제목 배너가 있음), 292, 279(옛 구조 통곡의 동굴), 311~314(그림자송곳니 다른 층), 1002295~1002297(검은바위 첨탑 층).
+- 빌드에 FDR 파일 필요: 설치 경로 또는 환경 변수 `MDMT_FDR_DIR`(압축 푼 폴더, `Data/Floors.lua`와 `tiles/`).
 
 ## 동작 원리: Leatrix (Leatrix_Maps.lua 1.60.38 기준)
 

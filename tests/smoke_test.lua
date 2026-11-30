@@ -117,9 +117,24 @@ ForeverDungeonJournal_NS = {
 	end,
 }
 
+-- Forever Dungeon Routes-like: one view object with a fixed 1002 x 668 canvas and 12 tiles; UpdateArt draws a floor
+local fdrCanvas = Region("Frame")
+fdrCanvas:SetSize(1002, 668)
+local fdrTiles = {}
+for i = 1, 12 do fdrTiles[i] = fdrCanvas:CreateTexture(nil, "BACKGROUND") end
+local fdrView = { canvas = fdrCanvas, tiles = fdrTiles }
+ForeverDungeonRoutes = {
+	Floors = { [226] = { tiles = { 1 } }, [279] = { tiles = { 1 } }, [1030651] = { image = { file = "maps\\hallofthanes" } } },
+	MapView = fdrView,
+}
+function fdrView:UpdateArt() -- simplified: tiles for floors with tiles (unless the minimap pictures are chosen)
+	local info = ForeverDungeonRoutes.Floors[self.floor]
+	for _, t in ipairs(self.tiles) do t:SetShown(info and info.tiles and not self.minimap) end
+end
+
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/ForeverDungeonRoutes.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -428,5 +443,30 @@ assert(shownCount(djHolder.fonts) == 0, "art hidden: labels hidden")
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("DungeonJournal: hooked", 1, true), "DungeonJournal status")
+
+---------------------------------------------------------------- Forever Dungeon Routes
+local function fdrShown(text)
+	for _, f in ipairs(fdrCanvas.fonts or {}) do
+		if f.shown and f.text == text then return f end
+	end
+end
+local gnomeTitle = ns.Maps[226][1].text.koKR
+-- classic floor drawn from tiles: the labels of the same game map (Leatrix picture 226)
+fdrView.floor = 226; fdrView:UpdateArt()
+local gt = assert(fdrShown(gnomeTitle), "FDR Gnomeregan labels")
+assert(math.abs(gt.size - 19 * 1002 / 1024) < 0.01, "FDR: size for the 1002-wide canvas")
+-- the player chose the game's minimap pictures: no lettering there, nothing
+fdrView.minimap = true; fdrView:UpdateArt()
+assert(not fdrShown(gnomeTitle), "FDR minimap pictures: nothing")
+fdrView.minimap = nil
+-- Wailing Caverns: Leatrix's picture is a different (redrawn) map -> only its own fdr: labels, never Leatrix's
+fdrView.floor = 279; fdrView:UpdateArt()
+if not ns.Maps["fdr:279"] then assert(shownCount(fdrCanvas.fonts) == 0, "FDR 279 without own labels: nothing") end
+-- a picture floor (turned north up): nothing
+fdrView.floor = 1030651; fdrView:UpdateArt()
+assert(shownCount(fdrCanvas.fonts) == 0, "FDR picture floor: nothing")
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("Forever Dungeon Routes: hooked", 1, true), "FDR status")
 
 realPrint("smoke test ok")
