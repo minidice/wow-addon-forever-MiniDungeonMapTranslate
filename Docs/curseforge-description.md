@@ -7,7 +7,7 @@ Summary field (short description): Translates the English place names on WoW: Fo
 
 > **Not needed on English clients.** This addon replaces the *English* place names painted into dungeon map pictures with your game language. On an English client (enUS / enGB) there is nothing to translate, so it does nothing.
 
-> **Unofficial companion addon.** It needs one of the supported map addons below, and it is not made by or affiliated with their authors. Please report problems here, not to them.
+> **Does nothing on its own.** It is an unofficial companion addon: install it together with one of the supported map addons below. It is not made by or affiliated with their authors. Please report problems here, not to them.
 
 ## What it does
 
@@ -54,7 +54,7 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 
 > **영어 클라이언트에서는 필요 없습니다.** 던전 지도 그림에 적힌 **영문 지명**을 게임 언어로 바꿔 주는 애드온이라, 영어 클라이언트(enUS/enGB)에서는 아무것도 하지 않습니다.
 
-> **비공식 보조 애드온**입니다. 아래 지도 애드온 중 하나가 필요하며, 그 애드온 작성자들과는 무관합니다. 문제는 이 페이지로 알려 주세요.
+> **단독으로는 동작하지 않습니다.** 비공식 보조 애드온이라 아래 지도 애드온 중 하나와 함께 설치해야 합니다. 그 애드온 작성자들과는 무관하니, 문제는 이 페이지로 알려 주세요.
 
 - **지원:** Leatrix Maps(던전 지도 전체), Dungeon Quest Atlas(신규 Forever 던전), DungeonJournal(자체 그림을 쓰는 층), Beester's Dungeon Maps(자체 그림을 쓰는 층). Forever Dungeon Routes는 지원하지 않습니다.
 - 영문 지명을 양피지 패치로 덮고 게임 글꼴로 한국어 지명을 씁니다. 확대·이동·층 전환을 따라갑니다.
