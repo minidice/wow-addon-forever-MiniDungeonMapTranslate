@@ -836,6 +836,12 @@
         {"id": "furnace", "name": "The Furnace", "style": "label", "text_box": [583, 257, 666, 272], "cover_box": [575, 251, 674, 278]},
         {"id": "throne", "name": "Spire Throne", "style": "label", "text_box": [307, 372, 390, 386], "cover_box": [299, 366, 398, 392]}
       ]
+    },
+    "bdm:st2": {
+      "labels": [
+        {"id": "title", "name": "Sunken Temple", "style": "title", "text_box": [524, 26, 1008, 60], "cover_box": [519, 21, 1013, 65]},
+        {"id": "lower", "name": "Lower Level", "style": "label", "size": 1.6, "text_box": [650, 87, 884, 113], "cover_box": [643, 82, 891, 118]}
+      ]
     }
   }
 }

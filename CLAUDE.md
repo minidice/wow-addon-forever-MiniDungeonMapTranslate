@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만, 2026-11-30 추가 · 게임 내 미검증), Forever Dungeon Routes (Checkov23, 폴더 `ForeverDungeonRoutes`, **1.4.0**, 클래식 던전·공격대 타일 층, 2026-11-30 추가 · 게임 내 미검증)
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만, 2026-11-30 추가 · 게임 내 미검증), Forever Dungeon Routes (Checkov23, 폴더 `ForeverDungeonRoutes`, **1.4.0**, 클래식 던전·공격대 타일 층, 2026-11-30 추가 · 게임 내 미검증), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만, 2026-11-30 추가 · 게임 내 미검증). 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음.
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -31,6 +31,8 @@ MiniDungeonMapTranslate/      ← 실제 애드온
                               → SAME_AS(Leatrix와 같은 그림 → Leatrix 키) 또는 "dj:<파일 이름>"
   Sources/ForeverDungeonRoutes.lua  DR.MapView:UpdateArt 뒤 후킹 → 타일 층이면 view.canvas(1002x668, SetScale 줌)에
                               "fdr:<ID>" 또는 같은 ID의 Leatrix 라벨(279 제외)
+  Sources/BeestersDungeonMaps.lua  _G.BeestersDungeonMapsView(첫 열기 때 생성 → 월드맵이 열려 있는 동안 0.5초 간격으로 찾음)
+                              view.Left 텍스처 이름 <name>a → SAME_AS 또는 "bdm:<name>", 라벨은 view.Art(3:2 전체 그림)에
   Textures/Labels<N>.tga      생성 파일, 32bit RGBA 아틀라스 페이지 (가로 2048, 세로 2의 거듭제곱, 최대 2048): 라벨별 지우개 패치.
                               한 지도의 패치는 한 페이지에만 → 게임은 화면의 지도 페이지만 읽음. Data/Labels.lua 지도 항목의 `page`
   Textures/Glow.tga           생성 파일, 라벨 뒤 glow (64x32)
@@ -68,6 +70,13 @@ reference/                    (git 제외) 미리보기
 - 타일 층 69개 중 대부분은 Leatrix 그림과 같은 게임 지도(Forever 빌드 지도 = Leatrix가 쓴 것, 차이는 보스 해골뿐. 243 지명 이동·255 배너도 같음) → 같은 ID의 Leatrix 라벨을 그대로 씀(비율 좌표).
 - 다른 12개는 `labels.json`의 `fdr:<ID>`: 213·221·291(Leatrix가 지운 제목 배너가 있음), 292, 279(옛 구조 통곡의 동굴), 311~314(그림자송곳니 다른 층), 1002295~1002297(검은바위 첨탑 층).
 - 빌드에 FDR 파일 필요: 설치 경로 또는 환경 변수 `MDMT_FDR_DIR`(압축 푼 폴더, `Data/Floors.lua`와 `tiles/`).
+
+## 동작 원리: Beester's Dungeon Maps (1.9.0 기준, DungeonMap.lua)
+
+- 클래식 층은 게임 타일을 파일 ID로 그림 → 클라이언트 언어로 이미 번역됨(손대지 않음). 자체 그림 층은 1536x1024 그림을 `Media\Maps\<name>a`(1024 폭) + `<name>b`(512 폭) 두 텍스처로(`view.Left`/`view.Right`).
+- 18장 중 17장은 이미 잰 그림과 같음(Santiago Reyes 그림 = Leatrix·DJ와 같은 그림의 고해상도) → SAME_AS. `st2`(가라앉은 사원 하층, 애드온 자체 제작)만 `bdm:st2`("Lower Level"은 임시 번역 koKR "하층").
+- 1536 폭 그림은 Labels.lua에 `iw = 1024`로 써서(스타일 크기 기준) 글자 크기가 다른 지도와 같게 함. 좌표 비율은 실제 폭으로 계산.
+- 빌드에 BDM 파일 필요: 설치 경로 또는 `MDMT_BDM_DIR`.
 
 ## 동작 원리: Leatrix (Leatrix_Maps.lua 1.60.38 기준)
 

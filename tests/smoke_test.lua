@@ -134,7 +134,7 @@ end
 
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/ForeverDungeonRoutes.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/BeestersDungeonMaps.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -369,7 +369,7 @@ ns.Maps["dqa:TESTMAP"] = { iw = 1002, {
 	e = ns.Maps[226][2].e, text = { koKR = "시험 지역" } } }
 
 -- DQA world map overlay > viewport (padMain mark) > canvas with 12 BACKGROUND tiles, created later
-local dqaTicker = TICKERS[#TICKERS]
+local dqaTicker = TICKERS[1] -- the DQA source (initialised before Beester's, which watches with a ticker too)
 assert(dqaTicker and not dqaTicker.cancelled, "DQA source polls for map views")
 local dOverlay, dViewport, dCanvas = Region("Frame"), Region("Frame"), Region("Frame")
 dViewport.padMain = "PAD_NEXT_FLOOR"
@@ -468,5 +468,38 @@ assert(shownCount(fdrCanvas.fonts) == 0, "FDR picture floor: nothing")
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("Forever Dungeon Routes: hooked", 1, true), "FDR status")
+
+---------------------------------------------------------------- Beester's Dungeon Maps
+-- its view is made the first time a dungeon map is opened, and draws the first floor before we can hook it
+WorldMapFrame:Show()
+local bView, bArt = Region("Frame"), Region("Frame")
+bView.Art = bArt
+bView.Left = bArt:CreateTexture(nil, "ARTWORK")
+bArt:SetSize(1500, 1000)
+local BDM = "Interface\\AddOns\\BeestersDungeonMaps\\Media\\Maps\\"
+bView.Left:SetTexture(BDM .. "hot1a"); bView.Left:Show()
+local function bShown(text)
+	for _, f in ipairs(bArt.fonts or {}) do
+		if f.shown and f.text == text then return f end
+	end
+end
+_G.BeestersDungeonMapsView = bView
+for _, t in ipairs(TICKERS) do if not t.cancelled then t.fn() end end -- the source's watch ticker finds it
+local thanes = ns.Maps[3065][1].text.koKR
+local th = assert(bShown(thanes), "Beester's: picture already shown when hooked (Hall of Thanes = Leatrix 3065)")
+assert(math.abs(th.size - 19 * 1500 / 1024) < 0.01, "Beester's: style size for the art width")
+-- its own picture
+bView.Left:SetTexture(BDM .. "st2a"); bView.Left:Show()
+assert(bShown(ns.Maps["bdm:st2"][1].text.koKR) and not bShown(thanes), "Beester's own picture labels")
+-- a classic floor (game tiles): Left is hidden
+bView.Left:Hide()
+assert(shownCount(bArt.fonts) == 0, "Beester's tiles floor: nothing")
+-- zoom/resize
+bView.Left:SetTexture(BDM .. "hot1a"); bView.Left:Show()
+bArt:SetSize(750, 500); bArt.scripts.OnSizeChanged(bArt)
+assert(math.abs(bShown(thanes).size - 19 * 750 / 1024) < 0.01, "Beester's resize")
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("Beester's Dungeon Maps: hooked", 1, true), "Beester's status")
 
 realPrint("smoke test ok")

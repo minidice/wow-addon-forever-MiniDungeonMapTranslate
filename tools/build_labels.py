@@ -69,10 +69,27 @@ def fdr_image(fdr_dir, map_id, cache={}):
         cache[map_id] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[map_id]
 
+# Beester's Dungeon Maps (beest_er): pictures of 1536 x 1024 in two files, Media/Maps/<name>a (1024 wide) and <name>b (512)
+DEFAULT_BDM = os.environ.get("MDMT_BDM_DIR",
+                             r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/BeestersDungeonMaps")
+BDM_W, BDM_H = 1536, 1024
+
+def bdm_image(bdm_dir, name, cache={}):
+    if name not in cache:
+        im = Image.new("RGB", (BDM_W, BDM_H))
+        for half, x in (("a", 0), ("b", 1024)):
+            fn = os.path.join(bdm_dir, "Media", "Maps", f"{name}{half}.blp")
+            if not os.path.exists(fn):
+                sys.exit(f"Beester's Dungeon Maps picture {name}{half} not found in {bdm_dir} (set MDMT_BDM_DIR)")
+            im.paste(Image.open(fn).convert("RGB"), (x, 0))
+        cache[name] = im
+    return cache[name]
+
 def lua_key(m):
     """labels.json map key -> Lua table key: game map IDs stay numbers, "2959_2" / "dqa:X" / "dj:X" are strings."""
     return m if m.isdigit() else lua_str(m)
-SCALE = 2          # patches are rendered at 2x map pixels (they only hold parchment; text is drawn in game)
+
+SCALE = 2         # patches are rendered at 2x map pixels (they only hold parchment; text is drawn in game)
 ATLAS = 2048       # atlas width (power of two)
 PAD = 2
 CJK = {"koKR", "zhCN", "zhTW"}
@@ -96,7 +113,8 @@ def dqa_image(dqa_dir, key, cache={}):
         cache[key] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[key]
 
-def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, fdr_dir=DEFAULT_FDR):
+def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, fdr_dir=DEFAULT_FDR,
+             bdm_dir=DEFAULT_BDM):
     """labels.json map key -> (image, width, height, Lua key, comment).
     "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
     "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture)."""
@@ -107,6 +125,8 @@ def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_d
         return img, w, h, lua_str(key), "DungeonJournal " + key[3:]
     if key.startswith("fdr:"):
         return fdr_image(fdr_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Forever Dungeon Routes floor " + key[4:]
+    if key.startswith("bdm:"):
+        return bdm_image(bdm_dir, key[4:]), BDM_W, BDM_H, lua_str(key), "Beester's Dungeon Maps " + key[4:]
     if key not in by_map:
         sys.exit(f"map {key} is not in tools/leatrix_keys.json")
     e = by_map[key]
@@ -337,7 +357,8 @@ def preview_text(prev, lab, lines, loc, glow_im):
     rx1, ry1 = min(prev.width, cx1 + M), min(prev.height, cy1 + M)
     big = prev.crop((rx0, ry0, rx1, ry1)).resize(((rx1 - rx0) * S, (ry1 - ry0) * S), Image.LANCZOS)
     cx, cy = ((x0 + x1) / 2 - rx0) * S, ((y0 + y1) / 2 - ry0) * S
-    size = st["size"] * lab.get("size", 1.0)
+    k = max(1.0, prev.width / 1024)  # pictures wider than 1024 (Beester's 1536): same size on the map, like in game
+    size = st["size"] * lab.get("size", 1.0) * k
     text = "\n".join(lines)
     f = preview_font(loc, int(size * S))
     d0 = ImageDraw.Draw(big)
@@ -361,6 +382,7 @@ def preview_text(prev, lab, lines, loc, glow_im):
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
     if st["glow"]:
         col, px, py = st["glow"]
+        px, py = px * k, py * k
         gw, gh = int(tw + 2 * px * S), int(th + 2 * py * S)
         g = glow_im.resize((gw, gh), Image.BICUBIC)
         arr = np.asarray(g).astype(float); arr[..., :3] = col[:3]; arr[..., 3] *= col[3] / 255
@@ -403,6 +425,7 @@ def main():
     ap.add_argument("--dqa", default=DEFAULT_DQA)
     ap.add_argument("--dj", default=DEFAULT_DJ)
     ap.add_argument("--fdr", default=DEFAULT_FDR)
+    ap.add_argument("--bdm", default=DEFAULT_BDM)
     ap.add_argument("--babble", default=babble.DEFAULT_DIR)
     ap.add_argument("--preview", default="koKR", help="comma separated locales for reference/ previews ('' for none)")
     args = ap.parse_args()
@@ -419,7 +442,7 @@ def main():
     patches, slices, texts, info, groups = [], {}, {}, {}, []
     seed = 0
     for mid, m in cfg["maps"].items():
-        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.fdr)
+        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.fdr, args.bdm)
         slices[mid] = img; info[mid] = (iw, ih, lkey, comment)
         group = []
         for lab in m["labels"]:
@@ -470,7 +493,10 @@ def main():
     for mid, m in cfg["maps"].items():
         iw, mh, lkey, comment = info[mid]
         page = f", page = {page_of[mid]}" if mid in page_of else ""
-        out.append(f"\t[{lkey}] = {{ iw = {iw}{page}, -- {comment}")
+        # iw only scales the STYLES sizes (made for 1024-wide pictures); a picture drawn at a higher resolution
+        # of the same 3:2 map (Beester's 1536 x 1024) uses 1024 so its text has the same size on the map
+        style_iw = 1024 if iw > 1024 else iw
+        out.append(f"\t[{lkey}] = {{ iw = {style_iw}{page}, -- {comment}")
         for lab in m["labels"]:
             name = f"{mid}|{lab['id']}"
             cx0, cy0, cx1, cy1 = lab["cover_box"]; tx0, ty0, tx1, ty1 = lab["text_box"]

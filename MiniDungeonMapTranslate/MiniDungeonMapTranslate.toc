@@ -1,11 +1,11 @@
 ## Interface: 16001
 ## Title: MiniDungeonMapTranslate
 ## Title-koKR: MiniDungeonMapTranslate (던전 지도 번역)
-## Notes: Unofficial companion for dungeon map addons (Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes): shows the English place names on dungeon maps in your game language.
-## Notes-koKR: 던전 지도 애드온(Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes)의 영문 지명을 게임 언어로 바꿔 보여줍니다 (비공식).
+## Notes: Unofficial companion for dungeon map addons (Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes, Beester's Dungeon Maps): shows the English place names on dungeon maps in your game language.
+## Notes-koKR: 던전 지도 애드온(Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes, Beester's Dungeon Maps)의 영문 지명을 게임 언어로 바꿔 보여줍니다 (비공식).
 ## Version: 0.3.0
 ## Author: Min
-## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, ForeverDungeonRoutes, LibSharedMedia-3.0
+## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, ForeverDungeonRoutes, BeestersDungeonMaps, LibSharedMedia-3.0
 ## SavedVariables: MiniDungeonMapTranslateDB
 
 Data\Labels.lua
@@ -15,3 +15,4 @@ Sources\Leatrix.lua
 Sources\DungeonQuestAtlas.lua
 Sources\DungeonJournal.lua
 Sources\ForeverDungeonRoutes.lua
+Sources\BeestersDungeonMaps.lua
