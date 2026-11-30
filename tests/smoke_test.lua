@@ -101,9 +101,25 @@ overlay.children = { canvas }
 container.children = { overlay }
 WorldMapFrame = Region("Frame"); WorldMapFrame.ScrollContainer = container
 
+-- DungeonJournal-like: its namespace exists at login, the journal frame only once it is first opened
+local djFrame = Region("Frame")
+djFrame.dungeonMapArtHolder = Region("Frame")
+djFrame.dungeonMapArtTiles = {}
+ForeverDungeonJournal_NS = {
+	RenderCustomDungeonMap = function(texture, w, h) -- simplified: draw one floor picture (or a client tile id)
+		local holder = djFrame.dungeonMapArtHolder
+		local t = djFrame.dungeonMapArtTiles[1]
+		if not t then t = holder:CreateTexture(nil, "ARTWORK"); djFrame.dungeonMapArtTiles[1] = t end
+		t:Hide()
+		holder:SetSize(w or 900, h or 600)
+		t:SetTexture(texture)
+		t:Show()
+	end,
+}
+
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -151,6 +167,14 @@ local title = patches()[1]
 assert(math.abs(title.points[1][4] - 404) < 0.5, "title x")
 assert(math.abs(title.w - 224) < 0.5, "title width")
 assert(title.tc[1] == ns.Maps[226][1].e[1], "eraser texcoords")
+assert(title.tex == ns.AtlasPages[ns.Maps[226].page], "eraser uses the map's atlas page")
+do
+	local glows = 0
+	for _, t in ipairs(canvas.regions) do
+		if t.shown and t.tex == ns.GlowPath then glows = glows + 1 end
+	end
+	assert(glows > 0, "glow uses its own texture")
+end
 local tf = assert(mainFont("놈리건"), "title FontString shown")
 assert(tf.font == "Fonts\\2002B.TTF", "koKR default font is 2002B, got " .. tostring(tf.font))
 assert(math.abs(tf.size - 19) < 0.01, "title font size at 1x")
@@ -190,8 +214,10 @@ end
 -- textures below text: patch/glow are ARTWORK, text OVERLAY
 assert(patches()[1].sub == 6, "patch in ARTWORK 6")
 
--- Another Leatrix map without labels hides everything
-canvas.art:SetTexCoord((1024 + 0.5) / 4096, (2048 - 0.5) / 4096, 0.5 / 4096, (683 - 0.5) / 4096)
+-- Another Leatrix map without labels hides everything (Ragefire Chasm: Art 2048,0 = 213, no lettering)
+canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art")
+canvas.art:SetTexCoord((2048 + 0.5) / 4096, (3072 - 0.5) / 4096, 0.5 / 4096, (683 - 0.5) / 4096)
+assert(#ns.Maps[213] == 0, "213 has no labels")
 for _, t in ipairs(canvas.regions) do assert(not t.shown, "textures should hide on a map without labels") end
 assert(shownCount(canvas.fonts) == 0, "fonts should hide on a map without labels")
 
@@ -292,6 +318,31 @@ canvas.scripts.OnSizeChanged(canvas)
 assert(mainFont("놈리건"), "labels kept while sizes are secret")
 issecretvalue = realIsSecret
 
+-- Names from the game: the client's name for the label's area IDs comes first (client language only)
+local AREA = {}
+C_Map = { GetAreaInfo = function(id) return AREA[id] end }
+AREA[133], AREA[721] = "놈리건 게임", "놈리건 게임"
+slash("lang auto")
+assert(mainFont("놈리건 게임") and not mainFont("놈리건"), "game name used")
+AREA[721] = "다른 이름"
+slash("lang auto")
+assert(mainFont("놈리건"), "area IDs disagree: stored name")
+AREA[721] = "놈리건 게임"
+slash("lang deDE")
+assert(not mainFont("놈리건 게임"), "other language than the client: stored names only")
+AREA[133], AREA[721] = "Gnomeregan", "Gnomeregan"
+slash("lang auto")
+assert(not mainFont("놈리건") and not mainFont("Gnomeregan") and not patches()[1].shown, "game says the English name: original kept")
+LOCALE = "ruRU" -- a capitals language, game name differs from the stored one
+AREA[133], AREA[721] = "гномреган ёж", "гномреган ёж"
+slash("lang auto")
+assert(mainFont("ГНОМРЕГАН ЁЖ"), "game name in capitals (UTF-8)")
+assert(ns.Upper("königsplatz à") == "KÖNIGSPLATZ À", "Latin-1 capitals")
+LOCALE = "koKR"
+C_Map = nil
+slash("lang auto")
+assert(mainFont("놈리건"), "no C_Map: stored names")
+
 -- Leatrix hides its art: labels go away
 canvas.art:Hide()
 assert(shownCount(patches()) == 0, "hidden with the map art")
@@ -337,5 +388,45 @@ dqaTicker.fn()
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("1 map view", 1, true), "one DQA view hooked")
+
+---------------------------------------------------------------- DungeonJournal
+local djHolder = djFrame.dungeonMapArtHolder
+local function djShown(text)
+	for _, f in ipairs(djHolder.fonts or {}) do
+		if f.shown and f.text == text then return f end
+	end
+end
+local djRender = ForeverDungeonJournal_NS.RenderCustomDungeonMap
+local DJ = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\"
+-- the journal frame does not exist yet: nothing happens, no error
+djRender(DJ .. "ZulFarrakMap")
+assert(not djShown(ns.Maps[219][1].text.koKR), "no journal frame yet")
+_G.ForeverDungeonJournalFrame = djFrame
+-- Zul'Farrak picture = the same picture as Leatrix map 219
+djRender(DJ .. "ZulFarrakMap", 1000, 667)
+local zf = assert(djShown(ns.Maps[219][1].text.koKR), "DungeonJournal Zul'Farrak title shown")
+assert(math.abs(zf.size - 19 * 1000 / 1024) < 0.01, "DungeonJournal: size scales with the holder")
+-- game-map copy floor (Media\\Maps\\..., 1002 x 668 picture) -> Leatrix 310
+djRender(DJ .. "Maps\\ShadowfangKeep1Fresh")
+assert(djShown(ns.Maps[310][1].text.koKR) and not djShown(ns.Maps[219][1].text.koKR), "Shadowfang Keep floor, Zul'Farrak gone")
+-- a picture with its own labels
+djRender(DJ .. "UpperBlackrockSpireMap")
+assert(djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR), "dj: own labels")
+-- zoom
+djHolder:SetSize(1800, 1200); djHolder.scripts.OnSizeChanged(djHolder)
+assert(math.abs(djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR).size - 19 * 1800 / 1024) < 0.01, "DungeonJournal zoom")
+-- a floor drawn with the client's own (translated) tiles: nothing
+djRender(123456)
+assert(not djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR), "client tiles: no labels")
+-- an unknown picture: nothing
+djRender(DJ .. "SerpentStatue")
+assert(shownCount(djHolder.fonts) == 0, "unknown picture: no labels")
+-- the journal hides its art
+djRender(DJ .. "ZulFarrakMap")
+djFrame.dungeonMapArtTiles[1]:Hide()
+assert(shownCount(djHolder.fonts) == 0, "art hidden: labels hidden")
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("DungeonJournal: hooked", 1, true), "DungeonJournal status")
 
 realPrint("smoke test ok")

@@ -288,7 +288,7 @@ local function LayoutText(frame, wdg, lab, text, w, h, locale, iw)
 
 	if st.glow and ns.Glow then
 		local g = st.glow
-		wdg.glow:SetTexture(ns.AtlasPath)
+		wdg.glow:SetTexture(ns.GlowPath)
 		wdg.glow:SetTexCoord(unpack(ns.Glow))
 		wdg.glow:SetVertexColor(unpack(g.color))
 		wdg.glow:ClearAllPoints()
@@ -301,14 +301,14 @@ end
 
 -- One label: the text first, and the eraser only once the translation is on screen
 -- (so a failure never leaves the English erased with nothing in its place)
-local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly, iw)
+local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly, iw, atlas)
 	local wdg = GetWidget(frame, v, i)
 	if not eraseOnly and not LayoutText(frame, wdg, lab, text, w, h, locale, iw) then
 		HideWidget(wdg)
 		return false
 	end
 	local tex = wdg.patch
-	tex:SetTexture(ns.AtlasPath)
+	tex:SetTexture(atlas)
 	tex:SetTexCoord(unpack(lab.e))
 	tex:ClearAllPoints()
 	tex:SetPoint("TOPLEFT", frame, "TOPLEFT", lab.x * w, -lab.y * h)
@@ -316,6 +316,62 @@ local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly, iw)
 	tex:Show()
 	return true
 end
+
+---------------------------------------------------------------- names from the game
+
+-- UTF-8 capitals for the Latin-1 and Cyrillic letters the uppercase languages use (string.upper is ASCII only)
+local function Upper(s)
+	return (s:gsub("[%z\1-\127\194-\244][\128-\191]*", function(c)
+		if #c == 1 then return c:upper() end
+		if #c ~= 2 then return nil end
+		local cp = (c:byte(1) - 0xC0) * 64 + (c:byte(2) - 0x80)
+		if (cp >= 0xE0 and cp <= 0xFE and cp ~= 0xF7) or (cp >= 0x430 and cp <= 0x44F) then
+			cp = cp - 0x20
+		elseif cp >= 0x450 and cp <= 0x45F then
+			cp = cp - 0x50
+		else
+			return nil
+		end
+		return string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
+	end))
+end
+ns.Upper = Upper
+
+-- The client's own name for the label's area IDs (all IDs must agree), cached; false = none
+local gameNames = {}
+local function GameName(lab)
+	local cached = gameNames[lab]
+	if cached ~= nil then return cached or nil end
+	local name
+	if lab.area and C_Map and C_Map.GetAreaInfo then
+		for _, id in ipairs(lab.area) do
+			local ok, res = pcall(C_Map.GetAreaInfo, id)
+			if ok and type(res) == "table" then res = res.name end
+			if ok and type(res) == "string" and res ~= "" then
+				if name and name ~= res then name = nil; break end
+				name = res
+			end
+		end
+	end
+	gameNames[lab] = name or false
+	return name
+end
+
+-- Text for a label: the game's own name when the label language is the client language,
+-- otherwise (or when the game has none) the name stored at build time (Babble / unofficial).
+-- nil = keep the original art (no name, or the same as the English).
+local function LabelText(lab, locale)
+	local stored = lab.text and lab.text[locale]
+	if locale ~= GetLocale() then return stored end
+	local name = GameName(lab)
+	if not name or not lab.en then return stored end
+	if name:lower() == lab.en:lower() then return nil end -- the game says the English name: keep the art
+	if ns.UpperLocales and ns.UpperLocales[locale] then name = Upper(name) end
+	if stored and stored:gsub("\n", " ") == name then return stored end -- same name: keep the build's line break
+	if (lab.lines or 1) > 1 then name = SplitTwo(name) or name end
+	return name
+end
+ns.LabelText = LabelText
 
 local function Layout(frame, v)
 	local labels = v.mapID and ns.Maps and ns.Maps[v.mapID]
@@ -329,10 +385,11 @@ local function Layout(frame, v)
 	HideView(v)
 	local locale = ns.Locale()
 	local eraseOnly = ns.db.mode == "erase"
+	local atlas = ns.AtlasPages[labels.page or 1] -- this map's eraser atlas page
 	for i, lab in ipairs(labels) do
-		local text = lab.text and lab.text[locale]
+		local text = LabelText(lab, locale)
 		if text then
-			local ok, res = pcall(LayoutLabel, frame, v, i, lab, text, w, h, locale, eraseOnly, labels.iw or 1024)
+			local ok, res = pcall(LayoutLabel, frame, v, i, lab, text, w, h, locale, eraseOnly, labels.iw or 1024, atlas)
 			if not ok or not res then
 				if v.widgets[i] then HideWidget(v.widgets[i]) end
 				ns.Debug("label", lab.id, "skipped", not ok and tostring(res) or "")
@@ -364,6 +421,7 @@ end
 
 local function RefreshAll()
 	ns.Fonts.Reset()
+	for k in pairs(gameNames) do gameNames[k] = nil end
 	for frame, v in pairs(views) do
 		if v.mapID then pcall(Layout, frame, v) end
 	end
@@ -470,6 +528,10 @@ SlashCmdList.MINIDUNGEONMAPTRANSLATE = function(msg)
 				for _, lab in ipairs(v.mapID and ns.Maps[v.mapID] or {}) do
 					if lab.unofficial and lab.unofficial[ns.Locale()] then
 						print(("  %s: 임시 번역 / unofficial name (%s)"):format(lab.id, tostring(lab.text[ns.Locale()]):gsub("\n", " ")))
+					end
+					if lab.area then
+						print(("  %s: 게임 지명 / game name (area %s): %s"):format(lab.id, table.concat(lab.area, ","),
+							tostring(GameName(lab))))
 					end
 				end
 				for i, wdg in ipairs(v.widgets) do

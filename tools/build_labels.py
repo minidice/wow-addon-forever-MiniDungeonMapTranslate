@@ -5,7 +5,8 @@ samples only the average background color around each English label from the ins
 (Leatrix Maps, Dungeon Quest Atlas; no pixels are copied), draws a new text-free "eraser" patch for it,
 packs every patch into one atlas and writes:
 
-  MiniDungeonMapTranslate/Textures/Labels.tga   (32-bit RGBA atlas, power of two)
+  MiniDungeonMapTranslate/Textures/Labels<N>.tga (32-bit RGBA atlas pages, 2048 wide, power-of-two high)
+  MiniDungeonMapTranslate/Textures/Glow.tga
   MiniDungeonMapTranslate/Data/Labels.lua       (patches + translated text per map ID, Leatrix key table)
   reference/preview_<map>_<locale>.png           (private preview only, approximates the in-game text)
 
@@ -28,6 +29,29 @@ ADDON = "MiniDungeonMapTranslate"
 DEFAULT_LEATRIX = r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/Leatrix_Maps"
 DEFAULT_DQA = r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/DungeonQuestAtlas/Art/Maps"
 DQA_W, DQA_H = 1002, 668  # visible part of Dungeon Quest Atlas' 4x3 tiles of 256
+# DungeonJournal (Exehn) map pictures; MDMT_DJ_DIR overrides (e.g. an unpacked download when it is not installed)
+DEFAULT_DJ = os.environ.get("MDMT_DJ_DIR",
+                            r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/ForeverDungeonJournal/Media")
+
+def dj_image(dj_dir, name, cache={}):
+    """DungeonJournal picture Media/<name> (1024 x 683 of a 1024 x 1024 texture) or Media/Maps/<name>
+    (game-map copies: 1002 x 668 of 1024 x 1024). Returns (image, width, height)."""
+    if name not in cache:
+        for sub, (w, h) in (("", (1024, 683)), ("Maps", (1002, 668))):
+            for ext in (".tga", ".blp"):
+                fn = os.path.join(dj_dir, sub, name + ext)
+                if os.path.exists(fn):
+                    cache[name] = (Image.open(fn).convert("RGB").crop((0, 0, w, h)), w, h)
+                    break
+            if name in cache:
+                break
+        else:
+            sys.exit(f"DungeonJournal picture {name} not found in {dj_dir} (set MDMT_DJ_DIR)")
+    return cache[name]
+
+def lua_key(m):
+    """labels.json map key -> Lua table key: game map IDs stay numbers, "2959_2" / "dqa:X" / "dj:X" are strings."""
+    return m if m.isdigit() else lua_str(m)
 SCALE = 2          # patches are rendered at 2x map pixels (they only hold parchment; text is drawn in game)
 ATLAS = 2048       # atlas width (power of two)
 PAD = 2
@@ -52,15 +76,19 @@ def dqa_image(dqa_dir, key, cache={}):
         cache[key] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[key]
 
-def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA):
+def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ):
     """labels.json map key -> (image, width, height, Lua key, comment).
-    "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture."""
+    "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
+    "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture)."""
     if key.startswith("dqa:"):
         return dqa_image(dqa_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Dungeon Quest Atlas " + key[4:]
+    if key.startswith("dj:"):
+        img, w, h = dj_image(dj_dir, key[3:])
+        return img, w, h, lua_str(key), "DungeonJournal " + key[3:]
     if key not in by_map:
         sys.exit(f"map {key} is not in tools/leatrix_keys.json")
     e = by_map[key]
-    return map_slice(leatrix_dir, e["key"], e["h"]), 1024, e["h"], str(int(key)), f"{e['dungeon']} / {e.get('level') or '-'}"
+    return map_slice(leatrix_dir, e["key"], e["h"]), 1024, e["h"], lua_key(key), f"{e['dungeon']} / {e.get('level') or '-'}"
 
 def sample_color(img, text_box, style, pad=6):
     a = np.asarray(img).astype(float)
@@ -161,18 +189,44 @@ def make_glow():
     im.putalpha(Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8")))
     return im
 
-def pack(patches):
-    """Shelf packer. patches: list of (name, Image). Returns {name: (x, y, w, h)}."""
-    order = sorted(patches, key=lambda p: -p[1].height)
-    x = y = shelf = 0; pos = {}
-    for name, im in order:
-        w, h = im.size
-        if x + w + PAD > ATLAS:
-            x, y, shelf = 0, y + shelf + PAD, 0
-        if y + h > ATLAS:
-            sys.exit("atlas full: raise ATLAS or split into several atlases")
-        pos[name] = (x, y, w, h); x += w + PAD; shelf = max(shelf, h)
-    return pos
+def pack_pages(groups):
+    """Shelf packer over atlas pages of ATLAS x ATLAS. groups: list of (map key, [(name, Image)]);
+    one map's patches always share a page (the game then loads one page per map on screen).
+    Returns ({name: (page, x, y, w, h)}, {map key: page}, [used height per page]); pages count from 1."""
+    def place(patches):
+        """Whole page, tallest first. None if it does not fit."""
+        x = y = shelf = 0; out = {}
+        for name, im in sorted(patches, key=lambda p: -p[1].height):
+            w, h = im.size
+            if w > ATLAS:
+                sys.exit(f"patch {name} wider than the atlas")
+            if x + w + PAD > ATLAS:
+                x, y, shelf = 0, y + shelf + PAD, 0
+            if y + h > ATLAS:
+                return None
+            out[name] = (x, y, w, h); x += w + PAD; shelf = max(shelf, h)
+        return out
+
+    pages = []  # [(map keys, patches, placement)]
+    for key, patches in groups:
+        if pages:
+            keys_, cur, _ = pages[-1]
+            got = place(cur + patches)
+            if got is not None:
+                pages[-1] = (keys_ + [key], cur + patches, got)
+                continue
+        got = place(patches)
+        if got is None:
+            sys.exit(f"map {key} does not fit one atlas page")
+        pages.append(([key], list(patches), got))
+    pos, page_of, used = {}, {}, []
+    for p, (keys_, _, got) in enumerate(pages, 1):
+        for key in keys_:
+            page_of[key] = p
+        used.append(max(y + h for x, y, w, h in got.values()))
+        for name, (x, y, w, h) in got.items():
+            pos[name] = (p, x, y, w, h)
+    return pos, page_of, used
 
 # ---------------------------------------------------------------- text
 
@@ -320,9 +374,12 @@ def preview_text(prev, lab, lines, loc, glow_im):
 # ---------------------------------------------------------------- main
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # translations in the report (Windows console default is cp949)
     ap = argparse.ArgumentParser()
     ap.add_argument("--leatrix", default=DEFAULT_LEATRIX)
     ap.add_argument("--dqa", default=DEFAULT_DQA)
+    ap.add_argument("--dj", default=DEFAULT_DJ)
     ap.add_argument("--babble", default=babble.DEFAULT_DIR)
     ap.add_argument("--preview", default="koKR", help="comma separated locales for reference/ previews ('' for none)")
     args = ap.parse_args()
@@ -331,49 +388,77 @@ def main():
     keys = json.load(open(os.path.join(ROOT, "tools", "leatrix_keys.json"), encoding="utf-8"))
     by_map = {e["map"]: e for e in keys}
     trans = babble.load(args.babble)
+    areas = babble.load_area_ids(args.babble)  # English name -> AreaTable IDs of the Forever client
     upper = set(cfg.get("uppercase_locales", []))
     unofficial = load_unofficial()
     missing, used_unofficial, temp = {}, [], {}
 
-    patches, slices, texts, info = [], {}, {}, {}
+    patches, slices, texts, info, groups = [], {}, {}, {}, []
     seed = 0
     for mid, m in cfg["maps"].items():
-        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa)
+        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj)
         slices[mid] = img; info[mid] = (iw, ih, lkey, comment)
+        group = []
         for lab in m["labels"]:
             name = f"{mid}|{lab['id']}"
-            patches.append((name, make_eraser(img, lab, seed))); seed += 1
+            group.append((name, make_eraser(img, lab, seed))); seed += 1
             texts[name], temp[name] = translations(lab, trans, upper, unofficial, missing, used_unofficial)
+        patches += group
+        if group:
+            groups.append((mid, group))
     glow = make_glow()
-    patches.append(("_glow", glow))
-    pos = pack(patches)
-    used = max(y + h for x, y, w, h in pos.values())
-    AH = 1
-    while AH < used: AH *= 2
-    atlas = Image.new("RGBA", (ATLAS, AH), (0, 0, 0, 0))
-    for name, im in patches:
-        x, y, _, _ = pos[name]; atlas.paste(im, (x, y))
+    pos, page_of, used = pack_pages(groups)
+    heights = []
     addon = os.path.join(ROOT, ADDON)
-    atlas.save(os.path.join(addon, "Textures", "Labels.tga"), compression=None)
+    texdir = os.path.join(addon, "Textures")
+    for old in os.listdir(texdir):  # stale pages of an earlier build
+        if old.lower().startswith("labels") and old.lower().endswith(".tga"):
+            os.remove(os.path.join(texdir, old))
+    for p, u in enumerate(used, 1):
+        AH = 1
+        while AH < u: AH *= 2
+        heights.append(AH)
+        atlas = Image.new("RGBA", (ATLAS, AH), (0, 0, 0, 0))
+        for name, im in patches:
+            if pos[name][0] == p:
+                atlas.paste(im, pos[name][1:3])
+        atlas.save(os.path.join(texdir, f"Labels{p}.tga"), compression=None)
+    glow.save(os.path.join(texdir, "Glow.tga"), compression=None)
 
     def tc(name):
-        x, y, w, h = pos[name]
+        p, x, y, w, h = pos[name]
+        AH = heights[p - 1]
         return x / ATLAS, (x + w) / ATLAS, y / AH, (y + h) / AH
+    tex = f"Interface\\\\AddOns\\\\{ADDON}\\\\Textures\\\\"
     out = ["-- Generated by tools/build_labels.py. Do not edit by hand.", "local _, ns = ...",
-           f'ns.AtlasPath = "Interface\\\\AddOns\\\\{ADDON}\\\\Textures\\\\Labels"',
-           "ns.Glow = { %.6f, %.6f, %.6f, %.6f }" % tc("_glow"), "",
+           "-- eraser atlas pages (one map's patches are on one page: map entry 'page')",
+           "ns.AtlasPages = { %s }" % ", ".join(f'"{tex}Labels{p}"' for p in range(1, len(used) + 1)),
+           f'ns.GlowPath = "{tex}Glow"',
+           "ns.Glow = { 0, 1, 0, 1 }",
+           "-- names from the game (area IDs) are written in capitals in these languages, like the map art",
+           "ns.UpperLocales = { %s }" % ", ".join(f"{loc} = true" for loc in sorted(upper)), "",
            "-- [game map ID] = Leatrix Maps image of that level, [\"dqa:<KEY>\"] = Dungeon Quest Atlas picture.",
            "-- iw = image width in pixels (style sizes are in those pixels). x/y/w/h: eraser patch, cx/cy: text",
            "-- center, mw: max text width (fractions of the image), e: eraser texcoords, text: per locale",
-           "-- (missing = keep the original)",
+           "-- (missing = keep the original). en/area: English name and AreaTable IDs; in game the client's own name",
+           "-- (C_Map.GetAreaInfo) is used first when the label language is the client language.",
            "ns.Maps = {"]
+    n_area = 0
     for mid, m in cfg["maps"].items():
         iw, mh, lkey, comment = info[mid]
-        out.append(f"\t[{lkey}] = {{ iw = {iw}, -- {comment}")
+        page = f", page = {page_of[mid]}" if mid in page_of else ""
+        out.append(f"\t[{lkey}] = {{ iw = {iw}{page}, -- {comment}")
         for lab in m["labels"]:
             name = f"{mid}|{lab['id']}"
             cx0, cy0, cx1, cy1 = lab["cover_box"]; tx0, ty0, tx1, ty1 = lab["text_box"]
             extra = ", size = %.3f" % lab["size"] if "size" in lab else ""
+            if lab.get("lines", 1) > 1:
+                extra += ", lines = %d" % lab["lines"]
+            # game name first (client language), the texts below are the fallback; not with a text override
+            ids = areas.get(lab["name"]) if not lab.get("text") else None
+            if ids:
+                extra += ", en = %s, area = { %s }" % (lua_str(lab["name"]), ", ".join(map(str, ids)))
+                n_area += 1
             out.append("\t\t{ id = %s, style = %s%s, -- %s" % (lua_str(lab["id"]), lua_str(lab["style"]), extra, lab["name"]))
             out.append("\t\t  x = %.5f, y = %.5f, w = %.5f, h = %.5f, cx = %.5f, cy = %.5f, mw = %.5f," % (
                 cx0 / iw, cy0 / mh, (cx1 - cx0) / iw, (cy1 - cy0) / mh,
@@ -393,7 +478,7 @@ def main():
     out.append("-- Leatrix Maps: \"<art suffix>:<x>:<y>\" of the map image -> game map ID (all Leatrix dungeon maps)")
     out.append("ns.LeatrixKeys = {")
     for e in keys:
-        out.append(f"\t[{lua_str(e['key'])}] = {int(e['map'])}, -- {e['dungeon']} / {e.get('level') or '-'}")
+        out.append(f"\t[{lua_str(e['key'])}] = {lua_key(e['map'])}, -- {e['dungeon']} / {e.get('level') or '-'}")
     out.append("}")
     open(os.path.join(addon, "Data", "Labels.lua"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 
@@ -413,7 +498,9 @@ def main():
                     prev = preview_text(prev, lab, texts[name][loc], loc, glow)
             prev.convert("RGB").save(os.path.join(ROOT, "reference", f"preview_{mid.replace(':', '_')}_{loc}.png"))
     n = sum(len(m["labels"]) for m in cfg["maps"].values())
-    print(f"{n} labels, {len(cfg['maps'])} maps, {len(trans)} locales -> Labels.tga / Labels.lua")
+    print(f"{n} labels, {len(cfg['maps'])} maps, {len(trans)} locales -> {len(used)} atlas page(s) "
+          f"({', '.join(f'2048x{h}' for h in heights)}), Glow.tga, Labels.lua")
+    print(f"{n_area} of {n} labels have game area IDs (name from the client in game, Babble text as fallback)")
     if used_unofficial:
         print("UNOFFICIAL (temporary) names in use, from tools/unofficial_names.json:")
         for loc, en, t in sorted(set(used_unofficial)):
