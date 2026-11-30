@@ -49,26 +49,6 @@ def dj_image(dj_dir, name, cache={}):
             sys.exit(f"DungeonJournal picture {name} not found in {dj_dir} (set MDMT_DJ_DIR)")
     return cache[name]
 
-# Forever Dungeon Routes (Checkov23): its copies of the game's classic map tiles (English, used on every client)
-DEFAULT_FDR = os.environ.get("MDMT_FDR_DIR",
-                             r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/ForeverDungeonRoutes")
-
-def fdr_image(fdr_dir, map_id, cache={}):
-    """Forever Dungeon Routes floor <uiMapID>: its 12 tiles (tiles/<file ID>.blp, listed in Data/Floors.lua) -> 1002 x 668."""
-    if "floors" not in cache:
-        src = open(os.path.join(fdr_dir, "Data", "Floors.lua"), encoding="utf-8").read()
-        cache["floors"] = {m.group(1): [int(x) for x in m.group(2).split(",")]
-                           for m in re.finditer(r'\[(\d+)\] = \{ name = .*?tiles = \{([^}]*)\}', src, re.S)}
-    if map_id not in cache:
-        ids = cache["floors"].get(map_id)
-        if not ids:
-            sys.exit(f"Forever Dungeon Routes floor {map_id} has no tiles in {fdr_dir}")
-        im = Image.new("RGB", (1024, 768))
-        for i, fid in enumerate(ids):
-            im.paste(Image.open(os.path.join(fdr_dir, "tiles", f"{fid}.blp")).convert("RGB"), ((i % 4) * 256, (i // 4) * 256))
-        cache[map_id] = im.crop((0, 0, DQA_W, DQA_H))
-    return cache[map_id]
-
 # Beester's Dungeon Maps (beest_er): pictures of 1536 x 1024 in two files, Media/Maps/<name>a (1024 wide) and <name>b (512)
 DEFAULT_BDM = os.environ.get("MDMT_BDM_DIR",
                              r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/BeestersDungeonMaps")
@@ -113,8 +93,7 @@ def dqa_image(dqa_dir, key, cache={}):
         cache[key] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[key]
 
-def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, fdr_dir=DEFAULT_FDR,
-             bdm_dir=DEFAULT_BDM):
+def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, bdm_dir=DEFAULT_BDM):
     """labels.json map key -> (image, width, height, Lua key, comment).
     "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
     "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture)."""
@@ -123,8 +102,6 @@ def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_d
     if key.startswith("dj:"):
         img, w, h = dj_image(dj_dir, key[3:])
         return img, w, h, lua_str(key), "DungeonJournal " + key[3:]
-    if key.startswith("fdr:"):
-        return fdr_image(fdr_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Forever Dungeon Routes floor " + key[4:]
     if key.startswith("bdm:"):
         return bdm_image(bdm_dir, key[4:]), BDM_W, BDM_H, lua_str(key), "Beester's Dungeon Maps " + key[4:]
     if key not in by_map:
@@ -424,7 +401,6 @@ def main():
     ap.add_argument("--leatrix", default=DEFAULT_LEATRIX)
     ap.add_argument("--dqa", default=DEFAULT_DQA)
     ap.add_argument("--dj", default=DEFAULT_DJ)
-    ap.add_argument("--fdr", default=DEFAULT_FDR)
     ap.add_argument("--bdm", default=DEFAULT_BDM)
     ap.add_argument("--babble", default=babble.DEFAULT_DIR)
     ap.add_argument("--preview", default="koKR", help="comma separated locales for reference/ previews ('' for none)")
@@ -442,7 +418,7 @@ def main():
     patches, slices, texts, info, groups = [], {}, {}, {}, []
     seed = 0
     for mid, m in cfg["maps"].items():
-        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.fdr, args.bdm)
+        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.bdm)
         slices[mid] = img; info[mid] = (iw, ih, lkey, comment)
         group = []
         for lab in m["labels"]:
