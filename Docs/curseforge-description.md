@@ -2,7 +2,6 @@
 
 Paste the part between the lines into the CurseForge description (Markdown).
 Summary field (short description): Translates the English place names on WoW: Forever dungeon maps from Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes and NeedRoll into your game language.
-Forever Dungeon Routes and NeedRoll have no links below yet: add their CurseForge page links before pasting.
 
 ---
 
@@ -26,8 +25,8 @@ Several map addons for **WoW: Forever** show dungeon maps as pictures with the p
 | [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | The new Forever dungeon maps (its classic maps already come from the game in your language) |
 | [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | Floors drawn from its own pictures: the new Forever dungeons, Zul'Farrak, Wailing Caverns, Shadowfang Keep, Upper Blackrock Spire, Sunken Temple |
 | [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | Floors drawn from its own pictures: the new Forever dungeons and the Sunken Temple lower level |
-| Forever Dungeon Routes | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps (the drawn map, not the minimap pictures) |
-| NeedRoll | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps, in its window and on the world map |
+| [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps (the drawn map, not the minimap pictures) |
+| [NeedRoll](https://www.curseforge.com/wow/addons/needroll) | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps, in its window and on the world map |
 
 You only need the map addon(s) you already use.
 
