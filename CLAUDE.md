@@ -4,9 +4,9 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.38**, 2026-11-22), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만). 게임 내 테스트 목록: `Docs/test-checklist.md` — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자)**
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.5.2**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.1.2**, 클래식 + 신규 던전 그림). 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
-- 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음.
+- 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음 — 단 Forever Dungeon Routes가 10° 이상 돌려 그린 그림에서는 영문을 똑바로 다시 씀(1.1.0).
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
 - MiniAtlasLootCompact와는 별개 프로젝트
 
@@ -22,7 +22,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 ```
 MiniDungeonMapTranslate/      ← 실제 애드온
-  MiniDungeonMapTranslate.toc (## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, BeestersDungeonMaps, LibSharedMedia-3.0)
+  MiniDungeonMapTranslate.toc (## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, BeestersDungeonMaps, ForeverDungeonRoutes, NeedRoll, LibSharedMedia-3.0)
   Data/Labels.lua             생성 파일 (직접 수정 금지): ns.Maps[게임 지도 ID], ns.LeatrixKeys, ns.Glow
   Fonts.lua                   언어별 게임 글꼴 후보 + LibSharedMedia, 로드 가능 여부 검사, 선택 저장
   Core.lua                    범용 렌더러(ShowLabels/LayoutLabels/HideLabels), STYLES, /mdmt 명령
@@ -32,6 +32,8 @@ MiniDungeonMapTranslate/      ← 실제 애드온
                               → SAME_AS(Leatrix와 같은 그림 → Leatrix 키) 또는 "dj:<파일 이름>"
   Sources/BeestersDungeonMaps.lua  _G.BeestersDungeonMapsView(첫 열기 때 생성 → 월드맵이 열려 있는 동안 0.5초 간격으로 찾음)
                               view.Left 텍스처 이름 <name>a → SAME_AS 또는 "bdm:<name>", 라벨은 view.Art(3:2 전체 그림)에
+  Sources/ForeverDungeonRoutes.lua  DR.MapView:UpdateArt 뒤 후킹 → artSource "tiles"(ns.GameMapKey) / "picture"(PICTURES, 회전 place)
+  Sources/NeedRoll.lua        구조로 지도 뷰 탐색(.clip/.canvas/.pins/.tiles 12개) → 첫 타일 SetTexture 경로 → CLASSIC/PICTURES
   Textures/Labels<N>.tga      생성 파일, 32bit RGBA 아틀라스 페이지 (가로 2048, 세로 2의 거듭제곱, 최대 2048): 라벨별 지우개 패치.
                               한 지도의 패치는 한 페이지에만 → 게임은 화면의 지도 페이지만 읽음. Data/Labels.lua 지도 항목의 `page`
   Textures/Glow.tga           생성 파일, 라벨 뒤 glow (64x32)
@@ -40,7 +42,7 @@ tools/
   babble.py                   LibBabble-SubZone(설치된 Atlas 안) 번역 읽기. `python tools/babble.py "King's Square"`
   unofficial_names.json       게임 데이터에 없는 지명의 임시 번역(언어별). 공식 표기가 생기면 삭제
   build_labels.py             패치 생성 + 번역 채우기 + 아틀라스 + Labels.lua + reference 미리보기
-  leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (79개: 지도 ID, 키, 높이)
+  leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (82개: 지도 ID, 키, 높이)
   measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
 tests/smoke_test.lua          WoW API 목업 검증 (python tests/run_smoke_lupa.py로 실행)
 Docs/                         조사 내용, Codex 작업 지시서, 배포/허가 메모
@@ -48,7 +50,8 @@ reference/                    (git 제외) 미리보기
 ```
 
 ### 범용 구조
-- 라벨 데이터 키는 **그림 단위**: `"226"` = 게임 지도 ID의 Leatrix 그림(1024 x h), `"dqa:ALCAZ"` = Dungeon Quest Atlas 그림(1002 x 668). 좌표는 그 그림 대비 비율, `iw`(그림 폭)로 스타일 크기를 맞춘다.
+- 라벨 데이터 키는 **그림 단위**: `"226"` = 게임 지도 ID의 Leatrix 그림(1024 x h), `"dqa:ALCAZ"` = Dungeon Quest Atlas 그림(1002 x 668), `"dj:<파일>"`, `"bdm:<이름>"`, `"fdr:<ID>"`(게임 지도 사본인데 Leatrix 그림과 다른 것), `"nr:<Name>"`. 좌표는 그 그림 대비 비율, `iw`(그림 폭)로 스타일 크기를 맞춘다.
+- `ns.ShowLabels(frame, key, place)`: place가 있으면 그림이 돌려져 그려진 것 → `place.ToFrame(u, v)`로 위치 계산, 지우개는 Line으로 회전, 글자는 똑바로. `ns.SetLabelsAlpha(frame, a)`: 지도 그림 투명도 따라가기. `ns.SetLabelsLayer(frame, "BORDER")`: 지도 그림이 BACKGROUND이고 그 애드온의 강조 표시가 BORDER에 있으면 패치를 BORDER −3/−2에(기본 ARTWORK 6/7). 0.5° 미만으로 돈 place는 Line 대신 보통 패치(`place.flat`). place가 있으면 frame 크기는 쓰지 않음.
 - Dungeon Quest Atlas: 클래식 던전은 클라이언트의 언어별 블리자드 지도(`interface\worldmap\...`)를 써서 이미 번역돼 있음 → 신규 던전 그림(`Art/Maps/<KEY>_1..12.tga`)만 라벨. 그림은 DQA 저작(All Rights Reserved), BLACKMAW는 Santiago Reyes 그림 → 평균색만 사용 원칙 동일.
 - 소스(Sources/*.lua)는 "이 프레임 = 지도 ID N의 지도 그림 전체"를 알아내서 `ns.ShowLabels(frame, mapID)` / `ns.LayoutLabels(frame)` / `ns.HideLabels(frame)`만 부른다. `ns.RegisterSource{ name, Init, Refresh, Status }`.
 - 다른 애드온이 같은 게임 지도를 다른 크기·여백으로 그리면 소스 쪽에서 프레임/좌표 변환이 필요할 수 있다(그때 ShowLabels에 영역 인자 추가 검토).
@@ -60,13 +63,27 @@ reference/                    (git 제외) 미리보기
 
 - 층 데이터(`DUNGEON_MAPS[...].floors`): `tiles = "Interface\\WorldMap\\..."`(클라이언트 언어별 게임 지도 → 이미 번역됨, 해골·배너는 `Media/MapPatches`로 덮음) 또는 `texture = "...\\Media\\<이름>"`(애드온 자체 영문 그림 → 우리가 번역). 게임 타일을 못 읽으면 `Media/Maps/<던전><층>` 영문 사본으로 대체하지만, 이 경우는 지원 안 함(사본은 Leatrix와 달리 지명 위치를 옮기지 않은 원본이라 데이터 없음).
 - 자체 그림 24장 중 19장은 **Leatrix 그림과 픽셀 위치까지 같음**(DJ의 Exehn 편집본을 Leatrix가 쓰기 때문) → `Sources/DungeonJournal.lua` SAME_AS로 Leatrix 라벨 재사용. `Media/Maps/*Fresh`는 1002x668(Leatrix 1024x683과 같은 그림의 원래 크기, 비율 좌표라 그대로 맞음).
-- 다른 5장은 `labels.json`의 `dj:<파일 이름>`: UpperBlackrockSpireMap, ShadowfangKeep313Fresh, AlcazPrisonMap2, DrownedCityAtalByzalMap, SunkenTempleMap(Leatrix 220에서 방 이름을 지운 판 → 제목만).
+- 다른 5장 중 3장은 `labels.json`의 `dj:<파일 이름>`: UpperBlackrockSpireMap, ShadowfangKeep313Fresh, SunkenTempleMap(Leatrix 220에서 방 이름을 지운 판 → 제목만). AlcazPrisonMap2·DrownedCityAtalByzalMap은 Leatrix 1.60.39가 같은 그림을 자기 지도로 추가해서 Leatrix 키 `2994_2`·`2970_2`로 이름을 바꿈(2026-12-02, DJ·BDM·FDR이 그 키를 씀).
 - 빌드에 DJ 그림이 필요: 설치 경로 `ForeverDungeonJournal/Media` 또는 환경 변수 `MDMT_DJ_DIR`(압축 푼 폴더). DJ가 업데이트되면 그림 비교(같은 그림인지)부터 다시 한다.
 
-## 지원하지 않는 지도 애드온
+## 동작 원리: Forever Dungeon Routes (1.5.2 기준, MapView.lua)
 
-- **Forever Dungeon Routes** (Checkov23): 구현까지 했다가 **사용자 결정으로 제외(2026-11-30)**. 게임 테스트에서 지도가 기울어져(북쪽 위 회전) 보이거나 지원 안 되는 층이 섞여 있어서. 같은 방향을 다시 제안하지 말 것.
-  - 참고(조사 결과): 클래식 층은 애드온 폴더의 영문 게임 타일 사본을 모든 클라이언트에서 씀, 신규 던전은 회전된 그림 또는 게임 미니맵 그림. 구현은 커밋 bc5d27f에 있었고 b99cb7d 다음 커밋에서 뺌.
+- 이력: 1.0.0 전에 클래식 층만 구현했다가(bc5d27f) 신규 던전 그림이 기울어져 보여 제외 → **2026-12-02 사용자 요청으로 다시 지원**, 기울어진 그림의 글자를 똑바로 다시 쓰는 방식으로.
+- `DR.MapView`(전역 `ForeverDungeonRoutes`) 하나가 창·작은 지도에서 같이 쓰임. `view.canvas` 1002x668, 확대는 SetScale. `UpdateArt` 뒤 `view.artSource`: `tiles`(애드온 폴더의 영문 게임 타일 사본, 모든 클라이언트 영문 → `ns.GameMapKey`: `fdr:<ID>` 또는 Leatrix 라벨), `picture`(Santiago 그림 `maps\<name>`, 17장 모두 이미 잰 그림과 같음 → PICTURES), `gametiles`/`minimap`(할 일 없음, 미니맵이 FDR 기본값).
+- 그림 층은 모두 북쪽 위로 돌려 그림(`View:ToCanvas(u, v)`, 0.1~167°). 소스가 `place = { ToFrame = view:ToCanvas }`를 넘기면 Core가 지우개를 **Line 영역**(시작→끝 방향으로 텍스처가 그려짐)으로 돌려 그리고 글자는 똑바로 씀. **10° 이상**(달라란 25°, 아탈바이잘 52°, 뒤안길 −61°, 알카즈 2층 −89°, 블랙모 3~5층 약 −90°, 6층 167°)이면 번역이 없는 지명(영어 클라이언트 포함)도 영문(`src`)을 똑바로 다시 씀(사용자 결정 2026-12-02). `src`는 빌드가 `name` 대문자로 만들고, 그림 문구가 다르면 labels.json `src`로 덮어씀.
+- 작은 지도는 지도 그림을 반투명하게 그림(`UpdateMapAlpha`) → `ns.SetLabelsAlpha`로 라벨도 같은 투명도(패치도 같은 투명도라 영문이 약간 비칠 수 있음, 알려진 한계).
+- 지도 그림·타일은 canvas의 BACKGROUND, 방 강조는 BORDER Line → `ns.SetLabelsLayer(view.canvas, "BORDER")`로 패치를 그 아래에(리뷰 2026-12-02).
+- 1.5.2에서 검은바위 첨탑 상층 1~2층(1002295/6)은 타일이 없어 미니맵만 → fdr: 라벨 삭제.
+- 빌드에 FDR 파일 필요: 설치 경로 또는 `MDMT_FDR_DIR`.
+
+## 동작 원리: NeedRoll (v2.1.2 기준, UI/Overview.lua, UI/WorldMapOverlay.lua)
+
+- 전역 없음 → `.clip/.canvas/.pins/.tiles(12)` 모양의 프레임을 찾음: 창(`NeedRollFrame`/`NeedRollNativeFrame`/`NeedRollDarkFrame`/`NeedRollElvUIFrame`, 스킨별) 안, 그리고 던전에서 월드맵 위에 까는 레이어(`WorldMapFrame.ScrollContainer` 자식, 처음 보일 때 생성). 0.5초 티커.
+- 타일 4x3(256)을 canvas 왼쪽 위부터, 지도는 그중 1002x668. 첫 타일 SetTexture 경로: `Media\Maps\Classic\<던전>\<이름><층>_1`(영문 게임 타일 사본, FDR과 같은 파일 ID → CLASSIC → `ns.GameMapKey`), `Media\Maps\<Name>_1`(Santiago 그림, 대부분 Leatrix와 같음 → PICTURES), 파일 ID(게임 타일, 이미 번역됨 → 없음).
+- 다른 그림 3장: 발굴 현장(다른 판) `nr:ExcavationSite`, 검은바위 첨탑 상층 1·2층 `nr:UpperBlackrockSpire1/2`.
+- 라벨은 **canvas 자체의 region**으로 그림(자식 프레임이면 NeedRoll의 경로·구역 선(canvas의 OVERLAY Line) 위를 덮음, 리뷰 2026-12-02). 위치는 place(`ToFrame = u*1002*k, v*668*k`, k = 타일 크기/256, 0°라 보통 패치). 패치는 ARTWORK 6(타일 ARTWORK 0 위, 경로 선 아래). 첫 타일 SetSize(월드맵 부드러운 확대 중 매 프레임 `PlaceMapArt`)에서 k가 바뀌면 다시 배치.
+- 검은바위 경기장(`blackrockspire7`)은 FDR 1002297과 같은 타일 → `fdr:1002297`.
+- 빌드에 NeedRoll 파일 필요: 설치 경로 또는 `MDMT_NR_DIR`.
 
 ## 동작 원리: Beester's Dungeon Maps (1.9.0 기준, DungeonMap.lua)
 
@@ -75,11 +92,11 @@ reference/                    (git 제외) 미리보기
 - 1536 폭 그림은 Labels.lua에 `iw = 1024`로 써서(스타일 크기 기준) 글자 크기가 다른 지도와 같게 함. 좌표 비율은 실제 폭으로 계산.
 - 빌드에 BDM 파일 필요: 설치 경로 또는 `MDMT_BDM_DIR`.
 
-## 동작 원리: Leatrix (Leatrix_Maps.lua 1.60.38 기준)
+## 동작 원리: Leatrix (Leatrix_Maps.lua 1.60.39 기준, 행 번호는 1.60.38)
 
-- 4853행~: `ShowDungeonMaps` 블록. `dungeonArt` 테이블이 인스턴스별 슬라이스 `{map ID, level name, nil, x, y, nil, height, file}`를 정의. file은 `Leatrix_Maps_Dungeon_Art{"",2,3,4}.blp`의 접미사, 각 파일 4096x4096, 슬라이스는 1024 x height(기본 683). Art2~4는 게임 지도에서 보스 해골만 가린 것.
+- 4853행~: `ShowDungeonMaps` 블록. `dungeonArt` 테이블이 인스턴스별 슬라이스 `{map ID, level name, nil, x, y, nil, height, file}`를 정의. file은 `Leatrix_Maps_Dungeon_Art{"",2,3,4,5}.blp`의 접미사, 각 파일 4096x4096(**Art5만 2048x2048**, 1.60.39 `artSizes`, 위쪽 절반이 지도: 아탈바이잘 `5:0:0`, 오색 돌무지 `5:1024:0`), 슬라이스는 1024 x height(기본 683). Art2~4는 게임 지도에서 보스 해골만 가린 것.
 - 5541~5556행: `overlay = CreateFrame("Frame", nil, WorldMapFrame.ScrollContainer)` (+ `overlay.bg`), `canvas = CreateFrame("Frame", nil, overlay)`, `canvas.art = canvas:CreateTexture(nil, "ARTWORK")`. **전역 이름 없음** → `Sources/Leatrix.lua`의 `FindCanvas()`가 구조로 찾는다.
-- 6140~6143행: `canvas.art:SetTexture(artPath .. suffix)` 후 `SetTexCoord((x+0.5)/4096, ...)`. → `SetTexture`/`SetTexCoord`를 `hooksecurefunc`로 받아 키 `"<suffix>:<x>:<y>"`를 만들고 `ns.LeatrixKeys`로 지도 ID를 찾는다. 예: 놈리건 톱니바퀴의 전당 `"2:0:0"` = 226, 스트라솔름 십자군 광장 `"3:3072:1368"` = 317.
+- 6140~6143행: `canvas.art:SetTexture(artPath .. suffix)` 후 `SetTexCoord((x+0.5)/<파일 크기>, ...)`(`Sources/Leatrix.lua` ART_SIZES). → `SetTexture`/`SetTexCoord`를 `hooksecurefunc`로 받아 키 `"<suffix>:<x>:<y>"`를 만들고 `ns.LeatrixKeys`로 지도 ID를 찾는다. 예: 놈리건 톱니바퀴의 전당 `"2:0:0"` = 226, 스트라솔름 십자군 광장 `"3:3072:1368"` = 317.
 - 현재 버전은 게임 내장 타일(`Interface\WorldMap\...`) 경로를 쓰지 않는다(`bundledArt` 비어 있음). 타일 경로가 다시 쓰이면 `canvas.art`가 숨겨지므로 라벨도 숨겨진다 — 그 경우 지원 추가 필요.
 - 전투 중 크기 값이 secret일 수 있어 `issecretvalue` 검사 (Leatrix의 `IsSecret`과 동일한 이유).
 

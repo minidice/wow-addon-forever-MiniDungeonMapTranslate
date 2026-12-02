@@ -1,13 +1,15 @@
--- Source: Leatrix Maps (1.60.38) dungeon maps.
+-- Source: Leatrix Maps (1.60.39) dungeon maps.
 -- Leatrix draws them on its own unnamed frames:
 --   WorldMapFrame.ScrollContainer > overlay (has .bg) > canvas (has .art texture)
--- canvas.art shows a 1024 x h slice of Leatrix_Maps_Dungeon_Art{"",2,3,4}.blp chosen with SetTexCoord.
+-- canvas.art shows a 1024 x h slice of Leatrix_Maps_Dungeon_Art{"",2,3,4,5}.blp chosen with SetTexCoord
+-- (texture coordinates are fractions of the file: 4096 x 4096, Art5 2048 x 2048 since 1.60.39, Leatrix artSizes).
 -- We hook canvas.art SetTexture/SetTexCoord, work out "<suffix>:<x>:<y>", look up the game map ID
 -- in ns.LeatrixKeys and hand the canvas (= the whole map image) to the renderer.
 
 local _, ns = ...
 
 local ART_SIZE = 4096
+local ART_SIZES = { ["5"] = 2048 } -- files that are not 4096 x 4096 (square)
 local MAX_TRIES = 10
 
 local canvas, art, lastTexture, currentKey
@@ -29,8 +31,9 @@ local function Refresh()
 	if not suffix then ns.HideLabels(canvas) return end
 	local left, top = art:GetTexCoord() -- ULx, ULy
 	if ns.IsSecret(left, top) or not left then ns.HideLabels(canvas) return end
-	-- Leatrix uses (x + 0.5) / 4096 for the left/top edge
-	currentKey = string.format("%s:%d:%d", suffix, math.floor(left * ART_SIZE), math.floor(top * ART_SIZE))
+	-- Leatrix uses (x + 0.5) / size for the left/top edge
+	local size = ART_SIZES[suffix] or ART_SIZE
+	currentKey = string.format("%s:%d:%d", suffix, math.floor(left * size), math.floor(top * size))
 	local mapID = ns.LeatrixKeys and ns.LeatrixKeys[currentKey]
 	ns.Debug("Leatrix key", currentKey, "map", tostring(mapID))
 	if mapID then

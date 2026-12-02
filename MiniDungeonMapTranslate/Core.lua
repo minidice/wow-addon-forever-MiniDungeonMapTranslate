@@ -77,6 +77,17 @@ function ns.Locale()
 	return (ns.db and ns.db.locale) or GetLocale()
 end
 
+-- Labels for the game's own map art of game map id, as an addon draws it from English copies of the game's tiles
+-- (Forever Dungeon Routes, NeedRoll): "fdr:<id>" where the game map differs from Leatrix Maps' copy (banners Leatrix
+-- removed, other layouts), otherwise the labels of Leatrix Maps' picture of the same map. nil = none.
+local NOT_GAME_MAP = { [279] = true } -- Leatrix pictures that are not the game map of that ID (Leatrix redrew it)
+function ns.GameMapKey(id)
+	if type(id) ~= "number" or not ns.Maps then return nil end
+	local own = "fdr:" .. id
+	if ns.Maps[own] then return own end
+	if not NOT_GAME_MAP[id] and ns.Maps[id] then return id end
+end
+
 -- Sources register { name = "...", Init = fn, Refresh = fn, Status = fn -> string }
 function ns.RegisterSource(src)
 	sources[#sources + 1] = src
@@ -154,6 +165,7 @@ end
 
 local function HideWidget(wdg)
 	wdg.patch:Hide()
+	if wdg.line then wdg.line:Hide() end
 	wdg.glow:Hide()
 	for _, set in pairs(wdg.fonts) do
 		set.main:Hide()
@@ -167,6 +179,18 @@ end
 
 local function HideView(v)
 	for _, wdg in ipairs(v.widgets) do HideWidget(wdg) end
+end
+
+-- The strength of a label's patch, glow and text: a map addon that fades its map pictures (ns.SetLabelsAlpha)
+local function ApplyAlpha(wdg, a)
+	wdg.patch:SetAlpha(a)
+	if wdg.line then wdg.line:SetAlpha(a) end
+	wdg.glow:SetAlpha(a)
+	for _, set in pairs(wdg.fonts) do
+		set.main:SetAlpha(a)
+		for _, c in ipairs(set.copies) do c.fs:SetAlpha(a) end
+		for _, b in ipairs(set.bands or {}) do b.fs:SetAlpha(a) end
+	end
 end
 
 ---------------------------------------------------------------- layout
@@ -222,16 +246,39 @@ local function Fit(fs, path, text, base, maxw, maxh)
 	return size, tw, th
 end
 
+-- Where one label goes in the frame (pixels from its top left, y down):
+--   cx, cy = text center, maxw/maxh = room for the text, s = frame pixels per pixel of the map image,
+--   patch = { x, y, w, h } (not turned) or { cx, cy, w, h, dx, dy } (turned: center, size along the picture's
+--   axes and the direction of its x axis in the frame)
+-- Without a placement the frame is the whole picture. With one (a map addon that turns the picture, see
+-- ns.ShowLabels) place.ToFrame(u, v) gives the frame position of the picture point u, v (fractions of it).
+local function Geometry(lab, w, h, iw, place)
+	if not place then
+		return { cx = lab.cx * w, cy = lab.cy * h, maxw = lab.mw * w, maxh = lab.h * h, s = w / iw,
+			patch = { lab.x * w, lab.y * h, lab.w * w, lab.h * h } }
+	end
+	local pw, ph, ux, uy = place.pw, place.ph, place.ux, place.uy
+	local cx, cy = place.ToFrame(lab.cx, lab.cy)
+	if place.flat then -- (almost) not turned: a plain patch at the picture's position in the frame
+		local x0, y0 = place.ToFrame(lab.x, lab.y)
+		return { cx = cx, cy = cy, maxw = lab.mw * pw, maxh = lab.h * ph, s = pw / iw,
+			patch = { x0, y0, lab.w * pw, lab.h * ph } }
+	end
+	local px, py = place.ToFrame(lab.x + lab.w / 2, lab.y + lab.h / 2)
+	return { cx = cx, cy = cy, maxw = lab.mw * pw, maxh = lab.h * ph, s = pw / iw,
+		patch = { px, py, lab.w * pw, lab.h * ph, ux, uy }, turned = true }
+end
+
 -- Draws the translated text of one label. Returns true when it is on screen.
-local function LayoutText(frame, wdg, lab, text, w, h, locale, iw)
+local function LayoutText(frame, wdg, lab, text, locale, g)
 	local st = STYLES[lab.style] or STYLES.label
 	local path = ns.Fonts.Get(lab.style == "title" and "title" or "label", locale)
 	if not path then return false end -- no font for this language: keep the English
 	local set = GetFonts(frame, wdg, lab.style)
-	local s = w / iw -- style sizes are in pixels of the map image
+	local s = g.s -- style sizes are in pixels of the map image
 	local main = set.main
 	local base = st.size * (lab.size or 1) * s
-	local maxw, maxh = lab.mw * w, lab.h * h
+	local maxw, maxh = g.maxw, g.maxh
 	-- measure on a hidden FontString so the visible ones are only touched once, in drawing order
 	-- (shown with alpha 0 while measuring, in case a hidden FontString does not report its size)
 	local m = wdg.measure
@@ -254,7 +301,7 @@ local function LayoutText(frame, wdg, lab, text, w, h, locale, iw)
 	m:Hide()
 	if not size then return false end
 
-	local cx, cy = lab.cx * w, -lab.cy * h
+	local cx, cy = g.cx, -g.cy -- frame coordinates for SetPoint (y up)
 	local function Apply(fs, color, sub, x, y)
 		SetFontSize(fs, path, size)
 		fs:SetSpacing(s)
@@ -299,22 +346,74 @@ local function LayoutText(frame, wdg, lab, text, w, h, locale, iw)
 	return true
 end
 
+-- Draw layer of the patch and glow (ns.SetLabelsLayer). ARTWORK: above a map texture in ARTWORK sublevel 0.
+-- BORDER: for a map addon whose picture is in BACKGROUND and that draws its own highlights in BORDER (sublevel 0),
+-- which then stay visible over the patches.
+local PATCH_LAYERS = {
+	ARTWORK = { patch = 6, glow = 7 },
+	BORDER = { patch = -3, glow = -2 },
+}
+
 -- One label: the text first, and the eraser only once the translation is on screen
 -- (so a failure never leaves the English erased with nothing in its place)
-local function LayoutLabel(frame, v, i, lab, text, w, h, locale, eraseOnly, iw, atlas)
+local function LayoutLabel(frame, v, i, lab, text, locale, eraseOnly, atlas, g)
 	local wdg = GetWidget(frame, v, i)
-	if not eraseOnly and not LayoutText(frame, wdg, lab, text, w, h, locale, iw) then
+	if not eraseOnly and not LayoutText(frame, wdg, lab, text, locale, g) then
 		HideWidget(wdg)
 		return false
 	end
+	local layer = PATCH_LAYERS[v.layer] or PATCH_LAYERS.ARTWORK
+	wdg.patch:SetDrawLayer(v.layer or "ARTWORK", layer.patch)
+	wdg.glow:SetDrawLayer(v.layer or "ARTWORK", layer.glow)
+	if wdg.line then wdg.line:SetDrawLayer(v.layer or "ARTWORK", layer.patch) end
+	local p = g.patch
+	if g.turned then
+		-- a turned patch: a Line region is drawn along start -> end with its texture's x axis that way, so the
+		-- parchment turns with the picture (the text stays upright)
+		local line = wdg.line
+		if not line then
+			line = frame:CreateLine(nil, v.layer or "ARTWORK", nil, layer.patch)
+			wdg.line = line
+		end
+		wdg.patch:Hide()
+		local hx, hy = p[5] * p[3] / 2, p[6] * p[3] / 2
+		line:SetTexture(atlas)
+		line:SetTexCoord(unpack(lab.e))
+		line:SetThickness(p[4])
+		line:SetStartPoint("TOPLEFT", frame, p[1] - hx, -(p[2] - hy))
+		line:SetEndPoint("TOPLEFT", frame, p[1] + hx, -(p[2] + hy))
+		line:Show()
+		return true
+	end
+	if wdg.line then wdg.line:Hide() end
 	local tex = wdg.patch
 	tex:SetTexture(atlas)
 	tex:SetTexCoord(unpack(lab.e))
 	tex:ClearAllPoints()
-	tex:SetPoint("TOPLEFT", frame, "TOPLEFT", lab.x * w, -lab.y * h)
-	tex:SetSize(lab.w * w, lab.h * h)
+	tex:SetPoint("TOPLEFT", frame, "TOPLEFT", p[1], -p[2])
+	tex:SetSize(p[3], p[4])
 	tex:Show()
 	return true
+end
+
+-- A map addon that turns the picture: the size of the picture's axes in the frame, the direction of its x axis
+-- and its angle (degrees, counter-clockwise on screen). nil when the frame position cannot be worked out.
+local ENGLISH_MIN_TURN = 10 -- pictures turned at least this much get the English redrawn upright too
+-- below this the patch is drawn as a plain texture: half a 600 px title off by under 3 px, inside the patch margin
+local FLAT_TURN = 0.5
+local function PreparePlace(place)
+	local x0, y0 = place.ToFrame(0, 0)
+	local x1, y1 = place.ToFrame(1, 0)
+	local x2, y2 = place.ToFrame(0, 1)
+	if IsSecret(x0, y0, x1, y1, x2, y2) or not (x0 and y0 and x1 and y1 and x2 and y2) then return nil end
+	local ax, ay, bx, by = x1 - x0, y1 - y0, x2 - x0, y2 - y0
+	local pw, ph = math.sqrt(ax * ax + ay * ay), math.sqrt(bx * bx + by * by)
+	if not (pw > 0 and ph > 0) then return nil end
+	place.pw, place.ph, place.ux, place.uy = pw, ph, ax / pw, ay / pw
+	place.angle = math.deg((math.atan2 or math.atan)(-ay, ax)) -- WoW's Lua 5.1 has atan2
+	place.english = math.abs(place.angle) >= ENGLISH_MIN_TURN
+	place.flat = math.abs(place.angle) < FLAT_TURN
+	return place
 end
 
 ---------------------------------------------------------------- names from the game
@@ -379,31 +478,69 @@ local function Layout(frame, v)
 		HideView(v)
 		return
 	end
-	local w, h = frame:GetSize()
-	-- size unknown (secret in combat, or not laid out yet): keep what is shown, the next resize lays out again
-	if IsSecret(w, h) or not w or w <= 0 or not h or h <= 0 then return end
+	local w, h, place
+	if v.place then -- the placement gives every position, the frame's size is not used
+		local ok, res = pcall(PreparePlace, v.place)
+		place = ok and res or nil
+		if not place then return end -- picture whose position is unknown right now: keep what is shown
+	else
+		w, h = frame:GetSize()
+		-- size unknown (secret in combat, or not laid out yet): keep what is shown, the next resize lays out again
+		if IsSecret(w, h) or not w or w <= 0 or not h or h <= 0 then return end
+	end
 	HideView(v)
 	local locale = ns.Locale()
 	local eraseOnly = ns.db.mode == "erase"
 	local atlas = ns.AtlasPages[labels.page or 1] -- this map's eraser atlas page
+	local iw = labels.iw or 1024
 	for i, lab in ipairs(labels) do
 		local text = LabelText(lab, locale)
+		-- a steeply turned picture: names without a translation (English clients too) are redrawn upright in English
+		local textLocale = locale
+		if not text and place and place.english and lab.src then
+			text, textLocale = lab.src, "enUS"
+		end
 		if text then
-			local ok, res = pcall(LayoutLabel, frame, v, i, lab, text, w, h, locale, eraseOnly, labels.iw or 1024, atlas)
+			local ok, res = pcall(function()
+				return LayoutLabel(frame, v, i, lab, text, textLocale, eraseOnly, atlas, Geometry(lab, w, h, iw, place))
+			end)
 			if not ok or not res then
 				if v.widgets[i] then HideWidget(v.widgets[i]) end
 				ns.Debug("label", lab.id, "skipped", not ok and tostring(res) or "")
+			else
+				ApplyAlpha(v.widgets[i], v.alpha or 1)
 			end
 		end
 	end
 end
 
-function ns.ShowLabels(frame, mapID)
+-- A map addon that fades its map pictures: the labels on frame at the same strength (0..1)
+function ns.SetLabelsAlpha(frame, a)
+	if IsSecret(a) or type(a) ~= "number" then return end
+	local v = GetView(frame)
+	v.alpha = a
+	for _, wdg in ipairs(v.widgets) do ApplyAlpha(wdg, a) end
+end
+
+-- The draw layer of the patches on frame: "ARTWORK" (default) or "BORDER" (see PATCH_LAYERS)
+function ns.SetLabelsLayer(frame, layer)
+	if not PATCH_LAYERS[layer] then return end
+	local v = GetView(frame)
+	v.layer = layer
+	if v.mapID then Layout(frame, v) end
+end
+
+-- place (optional): the map addon draws the picture turned; place.ToFrame(u, v) -> x, y gives the frame position
+-- (pixels from its top left, y down) of the picture point u, v (0..1 across and down the picture). The eraser
+-- patches then turn with the picture and the text is written upright.
+function ns.ShowLabels(frame, mapID, place)
 	local v = GetView(frame)
 	if v.mapID ~= mapID then HideView(v) end -- never keep another map's labels (Layout may skip)
 	v.mapID = mapID
+	v.place = place
 	Layout(frame, v)
-	ns.Debug("map", mapID, ns.Maps and ns.Maps[mapID] and "labels" or "no labels")
+	ns.Debug("map", mapID, ns.Maps and ns.Maps[mapID] and "labels" or "no labels",
+		place and place.angle and ("turned %.1f"):format(place.angle) or "")
 end
 
 function ns.LayoutLabels(frame)
@@ -414,7 +551,7 @@ end
 function ns.HideLabels(frame)
 	local v = views[frame]
 	if v then
-		v.mapID = nil
+		v.mapID, v.place = nil, nil
 		HideView(v)
 	end
 end
@@ -524,7 +661,9 @@ SlashCmdList.MINIDUNGEONMAPTRANSLATE = function(msg)
 		-- what is actually on screen, for bug reports
 		local ok, err = pcall(function()
 			for _, v in pairs(views) do
-				ns.Print("map", tostring(v.mapID), "language", ns.Locale())
+				ns.Print("map", tostring(v.mapID), "language", ns.Locale(),
+					v.place and v.place.angle and ("turned %.1f, English upright: %s"):format(v.place.angle,
+						tostring(v.place.english)) or "")
 				for _, lab in ipairs(v.mapID and ns.Maps[v.mapID] or {}) do
 					if lab.unofficial and lab.unofficial[ns.Locale()] then
 						print(("  %s: 임시 번역 / unofficial name (%s)"):format(lab.id, tostring(lab.text[ns.Locale()]):gsub("\n", " ")))
@@ -546,7 +685,8 @@ SlashCmdList.MINIDUNGEONMAPTRANSLATE = function(msg)
 								r or -1, g or -1, b or -1, a or -1, tostring(layer), tostring(sub), m:GetEffectiveAlpha()))
 						end
 					end
-					print(("  %d patch %s glow %s"):format(i, tostring(wdg.patch:IsShown()), tostring(wdg.glow:IsShown())))
+					print(("  %d patch %s turned patch %s glow %s"):format(i, tostring(wdg.patch:IsShown()),
+						tostring(wdg.line and wdg.line:IsShown() or false), tostring(wdg.glow:IsShown())))
 				end
 			end
 		end)

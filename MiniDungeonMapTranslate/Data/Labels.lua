@@ -19,6 +19,7 @@ ns.Maps = {
 		{ id = "foundry", style = "label", -- Goblin Foundry
 		  x = 0.55176, y = 0.49341, w = 0.12109, h = 0.04685, cx = 0.61230, cy = 0.51684, mw = 0.11383,
 		  e = { 0.374023, 0.495117, 0.770508, 0.801758 },
+		  src = "GOBLIN FOUNDRY",
 		  text = {
 			deDE = "GOBLINGIESSEREI",
 			esES = "FUNDICIÓN GOBLIN",
@@ -35,6 +36,7 @@ ns.Maps = {
 		{ id = "mast", style = "label", -- Mast Room
 		  x = 0.32422, y = 0.82284, w = 0.08887, h = 0.04685, cx = 0.36865, cy = 0.84627, mw = 0.08354,
 		  e = { 0.496094, 0.584961, 0.770508, 0.801758 },
+		  src = "MAST ROOM",
 		  text = {
 			deDE = "MASTRAUM",
 			esES = "SALA DEL MÁSTIL",
@@ -53,6 +55,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Deadmines
 		  x = 0.40039, y = 0.04978, w = 0.21387, h = 0.05417, cx = 0.50732, cy = 0.07687, mw = 0.20104,
 		  e = { 0.776367, 0.990234, 0.129883, 0.166016 },
+		  src = "DEADMINES",
 		  text = {
 			deDE = "TODESMINEN",
 			esES = "MINAS DE LA MUERTE",
@@ -69,6 +72,7 @@ ns.Maps = {
 		{ id = "foundry", style = "label", -- Goblin Foundry
 		  x = 0.15820, y = 0.66911, w = 0.12109, h = 0.04392, cx = 0.21875, cy = 0.69107, mw = 0.11383,
 		  e = { 0.400391, 0.521484, 0.803711, 0.833008 },
+		  src = "GOBLIN FOUNDRY",
 		  text = {
 			deDE = "GOBLINGIESSEREI",
 			esES = "FUNDICIÓN GOBLIN",
@@ -85,6 +89,7 @@ ns.Maps = {
 		{ id = "cove", style = "label", lines = 2, en = "Ironclad Cove", area = { 1582 }, -- Ironclad Cove
 		  x = 0.44727, y = 0.64275, w = 0.08105, h = 0.06149, cx = 0.48779, cy = 0.67350, mw = 0.07619,
 		  e = { 0.000000, 0.081055, 0.049805, 0.090820 },
+		  src = "IRONCLAD\nCOVE",
 		  text = {
 			deDE = "EISERNE\nBUCHT",
 			esES = "CALA DEL\nACORAZADO",
@@ -103,6 +108,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Wailing Caverns", area = { 718 }, -- Wailing Caverns
 		  x = 0.54785, y = 0.07467, w = 0.32910, h = 0.05271, cx = 0.71240, cy = 0.10102, mw = 0.30936,
 		  e = { 0.485352, 0.814453, 0.279297, 0.314453 },
+		  src = "WAILING CAVERNS",
 		  text = {
 			deDE = "HÖHLEN DES WEHKLAGENS",
 			esES = "CUEVAS DE LOS LAMENTOS",
@@ -119,6 +125,7 @@ ns.Maps = {
 		{ id = "dreamer", style = "label", -- Dreamer's Rock
 		  x = 0.28711, y = 0.05564, w = 0.11426, h = 0.03660, cx = 0.34424, cy = 0.07394, mw = 0.10740,
 		  e = { 0.884766, 0.999023, 0.890625, 0.915039 },
+		  src = "DREAMER'S ROCK",
 		  text = {
 			deDE = "TRÄUMERSTEIN",
 			esES = "ROCA DEL SOÑADOR",
@@ -135,6 +142,7 @@ ns.Maps = {
 		{ id = "pit", style = "label", lines = 2, -- Pit of Fangs
 		  x = 0.07617, y = 0.15373, w = 0.05762, h = 0.05710, cx = 0.10498, cy = 0.18228, mw = 0.05416,
 		  e = { 0.406250, 0.463867, 0.049805, 0.087891 },
+		  src = "PIT OF\nFANGS",
 		  text = {
 			deDE = "FANGZAHNGRUBE",
 			esES = "FOSO DE LOS\nCOLMILLOS",
@@ -151,6 +159,7 @@ ns.Maps = {
 		{ id = "winding", style = "label", lines = 2, -- Winding Chasm
 		  x = 0.78613, y = 0.17716, w = 0.06934, h = 0.05710, cx = 0.82080, cy = 0.20571, mw = 0.06518,
 		  e = { 0.464844, 0.534180, 0.049805, 0.087891 },
+		  src = "WINDING\nCHASM",
 		  text = {
 			deDE = "GEWUNDENER\nABGRUND",
 			esES = "SIMA\nSERPENTEANTE",
@@ -166,6 +175,7 @@ ns.Maps = {
 		{ id = "screaming", style = "label", lines = 2, -- Screaming Gully
 		  x = 0.46387, y = 0.28404, w = 0.08594, h = 0.05710, cx = 0.50684, cy = 0.31259, mw = 0.08078,
 		  e = { 0.535156, 0.621094, 0.049805, 0.087891 },
+		  src = "SCREAMING\nGULLY",
 		  text = {
 			deDE = "KREISCHENDE\nSCHLUCHT",
 			esES = "QUEBRADA\nDEL LLANTO",
@@ -182,6 +192,7 @@ ns.Maps = {
 		{ id = "crag", style = "label", lines = 2, -- Crag of the Everliving
 		  x = 0.65332, y = 0.75110, w = 0.09180, h = 0.05564, cx = 0.69922, cy = 0.77892, mw = 0.08629,
 		  e = { 0.879883, 0.971680, 0.049805, 0.086914 },
+		  src = "CRAG OF THE\nEVERLIVING",
 		  text = {
 			deDE = "KLIPPE DER\nEWIGLEBENDEN",
 			esES = "RISCO DE\nLOS ETERNOS",
@@ -200,6 +211,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
 		  x = 0.33984, y = 0.05857, w = 0.34668, h = 0.05124, cx = 0.51318, cy = 0.08419, mw = 0.32588,
 		  e = { 0.632812, 0.979492, 0.388672, 0.422852 },
+		  src = "SHADOWFANG KEEP",
 		  text = {
 			deDE = "BURG SCHATTENFANG",
 			esES = "CASTILLO DE COLMILLO OSCURO",
@@ -218,6 +230,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
 		  x = 0.33984, y = 0.04392, w = 0.34668, h = 0.04832, cx = 0.51318, cy = 0.06808, mw = 0.32588,
 		  e = { 0.611328, 0.958008, 0.703125, 0.735352 },
+		  src = "SHADOWFANG KEEP",
 		  text = {
 			deDE = "BURG SCHATTENFANG",
 			esES = "CASTILLO DE COLMILLO OSCURO",
@@ -236,6 +249,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
 		  x = 0.33984, y = 0.04392, w = 0.34668, h = 0.04832, cx = 0.51318, cy = 0.06808, mw = 0.32588,
 		  e = { 0.000000, 0.346680, 0.737305, 0.769531 },
+		  src = "SHADOWFANG KEEP",
 		  text = {
 			deDE = "BURG SCHATTENFANG",
 			esES = "CASTILLO DE COLMILLO OSCURO",
@@ -254,6 +268,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "The Stockade", area = { 717 }, -- The Stockade
 		  x = 0.39551, y = 0.05710, w = 0.22070, h = 0.04392, cx = 0.50586, cy = 0.07906, mw = 0.20746,
 		  e = { 0.522461, 0.743164, 0.803711, 0.833008 },
+		  src = "THE STOCKADE",
 		  text = {
 			deDE = "DAS VERLIES",
 			esES = "LAS MAZMORRAS",
@@ -272,6 +287,7 @@ ns.Maps = {
 		{ id = "sacellum", style = "label", lines = 2, -- The Drowned Sacellum
 		  x = 0.56152, y = 0.27379, w = 0.13867, h = 0.05564, cx = 0.63086, cy = 0.30161, mw = 0.13035,
 		  e = { 0.000000, 0.138672, 0.091797, 0.128906 },
+		  src = "THE DROWNED\nSACELLUM",
 		  text = {
 			deDE = "DIE VERSUNKENE\nWEIHEKAMMER",
 			esES = "EL TEMPLETE\nSUMERGIDO",
@@ -288,6 +304,7 @@ ns.Maps = {
 		{ id = "askar", style = "label", lines = 2, -- The Pool of Ask'ar
 		  x = 0.27539, y = 0.46852, w = 0.09375, h = 0.05564, cx = 0.32227, cy = 0.49634, mw = 0.08812,
 		  e = { 0.139648, 0.233398, 0.091797, 0.128906 },
+		  src = "THE POOL\nOF ASK'AR",
 		  text = {
 			deDE = "DER TEICH\nVON ASK'AR",
 			esES = "LA ALBERCA\nDE ASK'AR",
@@ -306,6 +323,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackfathom Deeps", area = { 719, 2797 }, -- Blackfathom Deeps
 		  x = 0.31836, y = 0.05417, w = 0.37305, h = 0.04832, cx = 0.50488, cy = 0.07833, mw = 0.35066,
 		  e = { 0.347656, 0.720703, 0.737305, 0.769531 },
+		  src = "BLACKFATHOM DEEPS",
 		  text = {
 			deDE = "TIEFSCHWARZE GROTTE",
 			esES = "CAVERNAS DE BRAZANEGRA",
@@ -322,6 +340,7 @@ ns.Maps = {
 		{ id = "sanctum", style = "label", lines = 2, -- Moonshrine Sanctum
 		  x = 0.51465, y = 0.67204, w = 0.09766, h = 0.05417, cx = 0.56348, cy = 0.69912, mw = 0.09180,
 		  e = { 0.000000, 0.097656, 0.167969, 0.204102 },
+		  src = "MOONSHRINE\nSANCTUM",
 		  text = {
 			deDE = "MONDSCHREINSANKTUM",
 			esES = "SAGRARIO\nLUNAR",
@@ -338,6 +357,7 @@ ns.Maps = {
 		{ id = "ruins", style = "label", lines = 2, -- Moonshrine Ruins
 		  x = 0.26172, y = 0.74817, w = 0.09766, h = 0.05710, cx = 0.31055, cy = 0.77672, mw = 0.09180,
 		  e = { 0.622070, 0.719727, 0.049805, 0.087891 },
+		  src = "MOONSHRINE\nRUINS",
 		  text = {
 			deDE = "MONDSCHREINRUINE",
 			esES = "RUINAS DEL\nSANTUARIO LUNAR",
@@ -354,6 +374,7 @@ ns.Maps = {
 		{ id = "akumai", style = "label", lines = 2, -- Aku'mai's Lair
 		  x = 0.78711, y = 0.72035, w = 0.07715, h = 0.05710, cx = 0.82568, cy = 0.74890, mw = 0.07252,
 		  e = { 0.720703, 0.797852, 0.049805, 0.087891 },
+		  src = "AKU'MAI'S\nLAIR",
 		  text = {
 			deDE = "AKU'MAIS\nUNTERSCHLUPF",
 			esES = "GUARIDA DE\nAKU'MAI",
@@ -372,6 +393,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackfathom Deeps", area = { 719, 2797 }, -- Blackfathom Deeps
 		  x = 0.31836, y = 0.05417, w = 0.37305, h = 0.04832, cx = 0.50488, cy = 0.07833, mw = 0.35066,
 		  e = { 0.000000, 0.373047, 0.770508, 0.802734 },
+		  src = "BLACKFATHOM DEEPS",
 		  text = {
 			deDE = "TIEFSCHWARZE GROTTE",
 			esES = "CAVERNAS DE BRAZANEGRA",
@@ -388,6 +410,7 @@ ns.Maps = {
 		{ id = "forgotten", style = "label", lines = 2, -- The Forgotten Pool
 		  x = 0.67090, y = 0.27086, w = 0.10840, h = 0.05564, cx = 0.72510, cy = 0.29868, mw = 0.10189,
 		  e = { 0.234375, 0.342773, 0.091797, 0.128906 },
+		  src = "THE FORGOTTEN\nPOOL",
 		  text = {
 			deDE = "DER VERGESSENE\nTEICH",
 			esES = "LAS CHARCAS\nDEL OLVIDO",
@@ -406,6 +429,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Gnomeregan", area = { 133, 721 }, -- Gnomeregan
 		  x = 0.39453, y = 0.05271, w = 0.21875, h = 0.04392, cx = 0.50391, cy = 0.07467, mw = 0.20563,
 		  e = { 0.744141, 0.962891, 0.803711, 0.833008 },
+		  src = "GNOMEREGAN",
 		  text = {
 			koKR = "놈리건",
 			ruRU = "ГНОМРЕГАН",
@@ -416,6 +440,7 @@ ns.Maps = {
 		{ id = "gears", style = "label", lines = 2, -- The Hall of Gears
 		  x = 0.44434, y = 0.38946, w = 0.08789, h = 0.05271, cx = 0.48828, cy = 0.41581, mw = 0.08262,
 		  e = { 0.815430, 0.903320, 0.279297, 0.314453 },
+		  src = "THE HALL\nOF GEARS",
 		  text = {
 			deDE = "DIE HALLE DER\nZAHNRÄDER",
 			esES = "LA SALA DE\nMÁQUINAS",
@@ -432,6 +457,7 @@ ns.Maps = {
 		{ id = "clean", style = "label", lines = 2, -- The Clean Zone
 		  x = 0.27832, y = 0.65447, w = 0.08105, h = 0.05124, cx = 0.31885, cy = 0.68009, mw = 0.07619,
 		  e = { 0.000000, 0.081055, 0.424805, 0.458984 },
+		  src = "THE CLEAN\nZONE",
 		  text = {
 			deDE = "DIE SAUBERE\nZONE",
 			esES = "PUNTO DE\nLIMPIEZA",
@@ -448,6 +474,7 @@ ns.Maps = {
 		{ id = "dorm", style = "label", -- The Dormitory
 		  x = 0.41016, y = 0.79649, w = 0.10938, h = 0.03660, cx = 0.46484, cy = 0.81479, mw = 0.10281,
 		  e = { 0.000000, 0.109375, 0.916992, 0.941406 },
+		  src = "THE DORMITORY",
 		  text = {
 			deDE = "DER SCHLAFSAAL",
 			esES = "LOS DORMITORIOS",
@@ -466,6 +493,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Gnomeregan", area = { 133, 721 }, -- Gnomeregan
 		  x = 0.39551, y = 0.05417, w = 0.21680, h = 0.04100, cx = 0.50391, cy = 0.07467, mw = 0.20379,
 		  e = { 0.000000, 0.216797, 0.834961, 0.862305 },
+		  src = "GNOMEREGAN",
 		  text = {
 			koKR = "놈리건",
 			ruRU = "ГНОМРЕГАН",
@@ -476,6 +504,7 @@ ns.Maps = {
 		{ id = "launch", style = "label", -- Launch Bay
 		  x = 0.19922, y = 0.59004, w = 0.08691, h = 0.03807, cx = 0.24268, cy = 0.60908, mw = 0.08170,
 		  e = { 0.842773, 0.929688, 0.863281, 0.888672 },
+		  src = "LAUNCH BAY",
 		  text = {
 			deDE = "STARTRAMPE",
 			esES = "AEROPUERTO",
@@ -492,6 +521,7 @@ ns.Maps = {
 		{ id = "gears", style = "label", lines = 2, -- The Hall of Gears
 		  x = 0.70898, y = 0.51245, w = 0.08789, h = 0.05124, cx = 0.75293, cy = 0.53807, mw = 0.08262,
 		  e = { 0.082031, 0.169922, 0.424805, 0.458984 },
+		  src = "THE HALL\nOF GEARS",
 		  text = {
 			deDE = "DIE HALLE DER\nZAHNRÄDER",
 			esES = "LA SALA DE\nMÁQUINAS",
@@ -508,6 +538,7 @@ ns.Maps = {
 		{ id = "dorm", style = "label", -- The Dormitory
 		  x = 0.70996, y = 0.71157, w = 0.10938, h = 0.03953, cx = 0.76465, cy = 0.73133, mw = 0.10281,
 		  e = { 0.782227, 0.891602, 0.834961, 0.861328 },
+		  src = "THE DORMITORY",
 		  text = {
 			deDE = "DER SCHLAFSAAL",
 			esES = "LOS DORMITORIOS",
@@ -526,6 +557,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Gnomeregan", area = { 133, 721 }, -- Gnomeregan
 		  x = 0.39551, y = 0.05417, w = 0.21680, h = 0.04100, cx = 0.50391, cy = 0.07467, mw = 0.20379,
 		  e = { 0.217773, 0.434570, 0.834961, 0.862305 },
+		  src = "GNOMEREGAN",
 		  text = {
 			koKR = "놈리건",
 			ruRU = "ГНОМРЕГАН",
@@ -536,6 +568,7 @@ ns.Maps = {
 		{ id = "launch", style = "label", -- Launch Bay
 		  x = 0.23145, y = 0.26208, w = 0.08887, h = 0.03660, cx = 0.27588, cy = 0.28038, mw = 0.08354,
 		  e = { 0.110352, 0.199219, 0.916992, 0.941406 },
+		  src = "LAUNCH BAY",
 		  text = {
 			deDE = "STARTRAMPE",
 			esES = "AEROPUERTO",
@@ -552,6 +585,7 @@ ns.Maps = {
 		{ id = "eng", style = "label", -- Engineering Labs
 		  x = 0.37988, y = 0.74524, w = 0.12305, h = 0.03514, cx = 0.44141, cy = 0.76281, mw = 0.11566,
 		  e = { 0.569336, 0.692383, 0.916992, 0.940430 },
+		  src = "ENGINEERING LABS",
 		  text = {
 			deDE = "INGENIEURLABORE",
 			esES = "LABORATORIOS DE INGENIERÍA",
@@ -570,6 +604,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Gnomeregan", area = { 133, 721 }, -- Gnomeregan
 		  x = 0.39551, y = 0.05417, w = 0.21680, h = 0.04100, cx = 0.50391, cy = 0.07467, mw = 0.20379,
 		  e = { 0.435547, 0.652344, 0.834961, 0.862305 },
+		  src = "GNOMEREGAN",
 		  text = {
 			koKR = "놈리건",
 			ruRU = "ГНОМРЕГАН",
@@ -580,6 +615,7 @@ ns.Maps = {
 		{ id = "tinkers", style = "label", -- Tinkers' Court
 		  x = 0.25684, y = 0.37189, w = 0.10742, h = 0.03514, cx = 0.31055, cy = 0.38946, mw = 0.10098,
 		  e = { 0.693359, 0.800781, 0.916992, 0.940430 },
+		  src = "TINKERS' COURT",
 		  text = {
 			deDE = "DER TÜFTLERHOF",
 			esES = "CÁMARA MANITAS",
@@ -596,6 +632,7 @@ ns.Maps = {
 		{ id = "eng", style = "label", -- Engineering Labs
 		  x = 0.61328, y = 0.80088, w = 0.12305, h = 0.03514, cx = 0.67480, cy = 0.81845, mw = 0.11566,
 		  e = { 0.801758, 0.924805, 0.916992, 0.940430 },
+		  src = "ENGINEERING LABS",
 		  text = {
 			deDE = "INGENIEURLABORE",
 			esES = "LABORATORIOS DE INGENIERÍA",
@@ -614,6 +651,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Razorfen Kraul", area = { 491, 1717 }, -- Razorfen Kraul
 		  x = 0.36230, y = 0.04100, w = 0.32227, h = 0.06296, cx = 0.52344, cy = 0.07247, mw = 0.30293,
 		  e = { 0.657227, 0.979492, 0.000000, 0.041992 },
+		  src = "RAZORFEN KRAUL",
 		  text = {
 			deDE = "KRAL DER KLINGENHAUER",
 			esES = "HORADO RAJACIENO",
@@ -632,6 +670,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Scarlet Monastery", area = { 796 }, -- Scarlet Monastery
 		  x = 0.31738, y = 0.05124, w = 0.37891, h = 0.05271, cx = 0.50684, cy = 0.07760, mw = 0.35617,
 		  e = { 0.000000, 0.378906, 0.316406, 0.351562 },
+		  src = "SCARLET MONASTERY",
 		  text = {
 			deDE = "DAS SCHARLACHROTE KLOSTER",
 			esES = "MONASTERIO ESCARLATA",
@@ -648,6 +687,7 @@ ns.Maps = {
 		{ id = "title2", style = "title", -- Graveyard
 		  x = 0.40137, y = 0.10249, w = 0.21191, h = 0.05271, cx = 0.50732, cy = 0.12884, mw = 0.19920,
 		  e = { 0.379883, 0.591797, 0.316406, 0.351562 },
+		  src = "GRAVEYARD",
 		  text = {
 			deDE = "FRIEDHOF", -- UNOFFICIAL: tools/unofficial_names.json
 			esES = "CEMENTERIO", -- UNOFFICIAL: tools/unofficial_names.json
@@ -665,6 +705,7 @@ ns.Maps = {
 		{ id = "cloister", style = "label", lines = 2, -- Forlorn Cloister
 		  x = 0.30957, y = 0.42753, w = 0.07129, h = 0.05417, cx = 0.34521, cy = 0.45461, mw = 0.06701,
 		  e = { 0.098633, 0.169922, 0.167969, 0.204102 },
+		  src = "FORLORN\nCLOISTER",
 		  text = {
 			deDE = "UNGLÜCKSELIGER\nKREUZGANG",
 			esES = "CLAUSTRO\nABANDONADO",
@@ -681,6 +722,7 @@ ns.Maps = {
 		{ id = "honor", style = "label", lines = 2, -- Honor's Tomb
 		  x = 0.13770, y = 0.53441, w = 0.06738, h = 0.05417, cx = 0.17139, cy = 0.56149, mw = 0.06334,
 		  e = { 0.170898, 0.238281, 0.167969, 0.204102 },
+		  src = "HONOR'S\nTOMB",
 		  text = {
 			deDE = "EHRENGRABMAL",
 			esES = "TUMBA DEL\nHONOR",
@@ -697,6 +739,7 @@ ns.Maps = {
 		{ id = "chamber", style = "label", lines = 2, -- Chamber of Atonement
 		  x = 0.66113, y = 0.50512, w = 0.09082, h = 0.05417, cx = 0.70654, cy = 0.53221, mw = 0.08537,
 		  e = { 0.239258, 0.330078, 0.167969, 0.204102 },
+		  src = "CHAMBER OF\nATONEMENT",
 		  text = {
 			deDE = "KAMMER\nDER BUSSE",
 			esES = "CÁMARA\nEXPIATORIA",
@@ -715,6 +758,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Scarlet Monastery", area = { 796 }, -- Scarlet Monastery
 		  x = 0.17578, y = 0.03953, w = 0.37793, h = 0.04978, cx = 0.36475, cy = 0.06442, mw = 0.35525,
 		  e = { 0.000000, 0.377930, 0.600586, 0.633789 },
+		  src = "SCARLET MONASTERY",
 		  text = {
 			deDE = "DAS SCHARLACHROTE KLOSTER",
 			esES = "MONASTERIO ESCARLATA",
@@ -731,6 +775,7 @@ ns.Maps = {
 		{ id = "title2", style = "title", -- Library
 		  x = 0.29102, y = 0.08638, w = 0.14844, h = 0.05124, cx = 0.36523, cy = 0.11201, mw = 0.13953,
 		  e = { 0.170898, 0.319336, 0.424805, 0.458984 },
+		  src = "LIBRARY",
 		  text = {
 			deDE = "DIE BIBLIOTHEK",
 			esES = "BIBLIOTECA",
@@ -746,6 +791,7 @@ ns.Maps = {
 		{ id = "gallery", style = "label", lines = 2, -- Gallery of Treasures
 		  x = 0.39551, y = 0.22401, w = 0.08398, h = 0.05417, cx = 0.43750, cy = 0.25110, mw = 0.07895,
 		  e = { 0.331055, 0.415039, 0.167969, 0.204102 },
+		  src = "GALLERY OF\nTREASURES",
 		  text = {
 			deDE = "GALERIE DER\nSCHÄTZE",
 			esES = "GALERÍA DE\nLOS TESOROS",
@@ -762,6 +808,7 @@ ns.Maps = {
 		{ id = "huntsman", style = "label", -- Huntsman's Cloister
 		  x = 0.23926, y = 0.42899, w = 0.14453, h = 0.03807, cx = 0.31152, cy = 0.44802, mw = 0.13586,
 		  e = { 0.000000, 0.144531, 0.890625, 0.916016 },
+		  src = "HUNTSMAN'S CLOISTER",
 		  text = {
 			deDE = "KREUZGANG DES JÄGERS",
 			esES = "CLAUSTRO DEL CAZADOR",
@@ -778,6 +825,7 @@ ns.Maps = {
 		{ id = "athenaeum", style = "label", -- Athenaeum
 		  x = 0.88184, y = 0.28258, w = 0.08594, h = 0.03807, cx = 0.92480, cy = 0.30161, mw = 0.08078,
 		  e = { 0.145508, 0.231445, 0.890625, 0.916016 },
+		  src = "ATHENAEUM",
 		  text = {
 			deDE = "DAS ATHENAEUM",
 			esES = "EL ATHENAEUM",
@@ -795,6 +843,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Scarlet Monastery", area = { 796 }, -- Scarlet Monastery
 		  x = 0.24707, y = 0.05124, w = 0.38086, h = 0.05271, cx = 0.43750, cy = 0.07760, mw = 0.35801,
 		  e = { 0.592773, 0.973633, 0.316406, 0.351562 },
+		  src = "SCARLET MONASTERY",
 		  text = {
 			deDE = "DAS SCHARLACHROTE KLOSTER",
 			esES = "MONASTERIO ESCARLATA",
@@ -811,6 +860,7 @@ ns.Maps = {
 		{ id = "title2", style = "title", -- Armory
 		  x = 0.36328, y = 0.10102, w = 0.15137, h = 0.05271, cx = 0.43896, cy = 0.12738, mw = 0.14229,
 		  e = { 0.000000, 0.151367, 0.352539, 0.387695 },
+		  src = "ARMORY",
 		  text = {
 			deDE = "ARSENAL", -- UNOFFICIAL: tools/unofficial_names.json
 			esES = "ARMERÍA", -- UNOFFICIAL: tools/unofficial_names.json
@@ -828,6 +878,7 @@ ns.Maps = {
 		{ id = "hall", style = "label", lines = 2, -- Hall of Champions
 		  x = 0.83594, y = 0.08199, w = 0.08691, h = 0.05417, cx = 0.87939, cy = 0.10908, mw = 0.08170,
 		  e = { 0.416016, 0.502930, 0.167969, 0.204102 },
+		  src = "HALL OF\nCHAMPIONS",
 		  text = {
 			deDE = "HALLE DER\nHELDEN",
 			esES = "SALA DE LOS\nCAMPEONES",
@@ -844,6 +895,7 @@ ns.Maps = {
 		{ id = "crusader", style = "label", lines = 2, -- Crusader's Armory
 		  x = 0.78027, y = 0.29429, w = 0.08594, h = 0.05564, cx = 0.82324, cy = 0.32211, mw = 0.08078,
 		  e = { 0.343750, 0.429688, 0.091797, 0.128906 },
+		  src = "CRUSADER'S\nARMORY",
 		  text = {
 			deDE = "WAFFENKAMMER\nDER KREUZZÜGLER",
 			esES = "ARSENAL DE\nLOS CRUZADOS",
@@ -860,6 +912,7 @@ ns.Maps = {
 		{ id = "footman", style = "label", lines = 2, -- Footman's Armory
 		  x = 0.60254, y = 0.51684, w = 0.08594, h = 0.05564, cx = 0.64551, cy = 0.54466, mw = 0.08078,
 		  e = { 0.430664, 0.516602, 0.091797, 0.128906 },
+		  src = "FOOTMAN'S\nARMORY",
 		  text = {
 			deDE = "WAFFENKAMMER\nDES FUSSSOLDATEN",
 			esES = "ARSENAL DE\nLOS SOLDADOS",
@@ -876,6 +929,7 @@ ns.Maps = {
 		{ id = "training", style = "label", lines = 2, -- Training Grounds
 		  x = 0.71777, y = 0.78038, w = 0.07422, h = 0.05417, cx = 0.75488, cy = 0.80747, mw = 0.06977,
 		  e = { 0.503906, 0.578125, 0.167969, 0.204102 },
+		  src = "TRAINING\nGROUNDS",
 		  text = {
 			deDE = "AUSBILDUNGSGELÄNDE",
 			esES = "CAMPO DE\nENTRENAMIENTO",
@@ -894,6 +948,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Scarlet Monastery", area = { 796 }, -- Scarlet Monastery
 		  x = 0.31738, y = 0.02928, w = 0.37891, h = 0.04978, cx = 0.50684, cy = 0.05417, mw = 0.35617,
 		  e = { 0.378906, 0.757812, 0.600586, 0.633789 },
+		  src = "SCARLET MONASTERY",
 		  text = {
 			deDE = "DAS SCHARLACHROTE KLOSTER",
 			esES = "MONASTERIO ESCARLATA",
@@ -910,6 +965,7 @@ ns.Maps = {
 		{ id = "title2", style = "title", -- Cathedral
 		  x = 0.40332, y = 0.07906, w = 0.20801, h = 0.05124, cx = 0.50732, cy = 0.10469, mw = 0.19553,
 		  e = { 0.320312, 0.528320, 0.424805, 0.458984 },
+		  src = "CATHEDRAL",
 		  text = {
 			deDE = "KATHEDRALE", -- UNOFFICIAL: tools/unofficial_names.json
 			esES = "CATEDRAL", -- UNOFFICIAL: tools/unofficial_names.json
@@ -927,6 +983,7 @@ ns.Maps = {
 		{ id = "chapel", style = "label", -- Crusader's Chapel
 		  x = 0.31055, y = 0.17570, w = 0.12891, h = 0.03953, cx = 0.37500, cy = 0.19546, mw = 0.12117,
 		  e = { 0.000000, 0.128906, 0.863281, 0.889648 },
+		  src = "CRUSADER'S CHAPEL",
 		  text = {
 			deDE = "KAPELLE DER KREUZZÜGLER",
 			esES = "CAPILLA DE LOS CRUZADOS",
@@ -943,6 +1000,7 @@ ns.Maps = {
 		{ id = "gardens", style = "label", -- Chapel Gardens
 		  x = 0.58105, y = 0.61201, w = 0.11523, h = 0.03660, cx = 0.63867, cy = 0.63031, mw = 0.10832,
 		  e = { 0.200195, 0.315430, 0.916992, 0.941406 },
+		  src = "CHAPEL GARDENS",
 		  text = {
 			deDE = "KAPELLENGARTEN",
 			esES = "JARDINES DE LA CAPILLA",
@@ -961,6 +1019,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Razorfen Downs", area = { 722, 1316 }, -- Razorfen Downs
 		  x = 0.35645, y = 0.04685, w = 0.33008, h = 0.05271, cx = 0.52148, cy = 0.07321, mw = 0.31027,
 		  e = { 0.152344, 0.482422, 0.352539, 0.387695 },
+		  src = "RAZORFEN DOWNS",
 		  text = {
 			deDE = "HÜGEL DER KLINGENHAUER",
 			esES = "ZAHÚRDA RAJACIENO",
@@ -977,6 +1036,7 @@ ns.Maps = {
 		{ id = "pens", style = "label", lines = 2, -- The Murder Pens
 		  x = 0.67969, y = 0.12445, w = 0.11133, h = 0.06003, cx = 0.73535, cy = 0.15447, mw = 0.10465,
 		  e = { 0.213867, 0.325195, 0.049805, 0.089844 },
+		  src = "THE MURDER\nPENS",
 		  text = {
 			deDE = "DIE\nMÖRDERPFERCHE",
 			esES = "EL MATADERO",
@@ -993,6 +1053,7 @@ ns.Maps = {
 		{ id = "caller", style = "label", lines = 2, -- The Caller's Chamber
 		  x = 0.49609, y = 0.22548, w = 0.13086, h = 0.06149, cx = 0.56152, cy = 0.25622, mw = 0.12301,
 		  e = { 0.082031, 0.212891, 0.049805, 0.090820 },
+		  src = "THE CALLER'S\nCHAMBER",
 		  text = {
 			deDE = "DER\nBITTSTELLERRAUM",
 			esES = "CÁMARA DE\nLA LLAMADA",
@@ -1009,6 +1070,7 @@ ns.Maps = {
 		{ id = "bone", style = "label", lines = 2, -- The Bone Pile
 		  x = 0.81738, y = 0.48170, w = 0.07910, h = 0.05857, cx = 0.85693, cy = 0.51098, mw = 0.07436,
 		  e = { 0.326172, 0.405273, 0.049805, 0.088867 },
+		  src = "THE BONE\nPILE",
 		  text = {
 			deDE = "DER\nKNOCHENHAUFEN",
 			esES = "EL MONTÓN\nDE HUESOS",
@@ -1025,6 +1087,7 @@ ns.Maps = {
 		{ id = "spiral", style = "label", -- Spiral of Thorns
 		  x = 0.36328, y = 0.76867, w = 0.12695, h = 0.04539, cx = 0.42676, cy = 0.79136, mw = 0.11934,
 		  e = { 0.789062, 0.916016, 0.770508, 0.800781 },
+		  src = "SPIRAL OF THORNS",
 		  text = {
 			deDE = "WENDEL DER DORNEN",
 			esES = "ESPIRAL DE LAS ZARZAS",
@@ -1043,6 +1106,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Uldaman", area = { 1337, 1517 }, -- Uldaman
 		  x = 0.65039, y = 0.09810, w = 0.17871, h = 0.05417, cx = 0.73975, cy = 0.12518, mw = 0.16799,
 		  e = { 0.579102, 0.757812, 0.167969, 0.204102 },
+		  src = "ULDAMAN",
 		  text = {
 			koKR = "울다만",
 			ruRU = "УЛЬДАМАН",
@@ -1053,6 +1117,7 @@ ns.Maps = {
 		{ id = "stonevault", style = "label", lines = 2, -- The Stone Vault
 		  x = 0.20801, y = 0.12884, w = 0.09082, h = 0.05417, cx = 0.25342, cy = 0.15593, mw = 0.08537,
 		  e = { 0.758789, 0.849609, 0.167969, 0.204102 },
+		  src = "THE STONE\nVAULT",
 		  text = {
 			deDE = "DAS\nSTEINGEWÖLBE",
 			esES = "EL ARCA\nPÉTREA",
@@ -1069,6 +1134,7 @@ ns.Maps = {
 		{ id = "crafters", style = "label", lines = 2, -- Hall of the Crafters
 		  x = 0.48633, y = 0.21962, w = 0.07031, h = 0.07174, cx = 0.52148, cy = 0.25549, mw = 0.06609,
 		  e = { 0.057617, 0.127930, 0.000000, 0.047852 },
+		  src = "HALL OF THE\nCRAFTERS",
 		  text = {
 			deDE = "HALLE DER\nHANDWERKER",
 			esES = "SALA DE LOS\nARTESANOS",
@@ -1085,6 +1151,7 @@ ns.Maps = {
 		{ id = "temple", style = "label", -- Temple Hall
 		  x = 0.43750, y = 0.36310, w = 0.09180, h = 0.03953, cx = 0.48340, cy = 0.38287, mw = 0.08629,
 		  e = { 0.129883, 0.221680, 0.863281, 0.889648 },
+		  src = "TEMPLE HALL",
 		  text = {
 			deDE = "TEMPELHALLE",
 			esES = "CÁMARA DEL TEMPLO",
@@ -1101,6 +1168,7 @@ ns.Maps = {
 		{ id = "digthree", style = "label", -- Dig Three
 		  x = 0.24219, y = 0.37628, w = 0.07422, h = 0.03953, cx = 0.27930, cy = 0.39605, mw = 0.06977,
 		  e = { 0.222656, 0.296875, 0.863281, 0.889648 },
+		  src = "DIG THREE",
 		  text = {
 			deDE = "GRABUNG DREI",
 			esES = "EXCAVACIÓN 3",
@@ -1117,6 +1185,7 @@ ns.Maps = {
 		{ id = "echomok", style = "label", -- Echomok Cavern
 		  x = 0.19043, y = 0.52416, w = 0.12402, h = 0.03807, cx = 0.25244, cy = 0.54319, mw = 0.11658,
 		  e = { 0.232422, 0.356445, 0.890625, 0.916016 },
+		  src = "ECHOMOK CAVERN",
 		  text = {
 			deDE = "ECHOMOKHÖHLE",
 			esES = "CUEVA ECHOMOK",
@@ -1133,6 +1202,7 @@ ns.Maps = {
 		{ id = "keepers", style = "label", lines = 2, -- Hall of the Keepers
 		  x = 0.56055, y = 0.58272, w = 0.06445, h = 0.07028, cx = 0.59277, cy = 0.61786, mw = 0.06059,
 		  e = { 0.201172, 0.265625, 0.000000, 0.046875 },
+		  src = "HALL OF THE\nKEEPERS",
 		  text = {
 			deDE = "HALLE DER\nBEWAHRER",
 			esES = "SALA DE LOS\nGUARDIANES",
@@ -1149,6 +1219,7 @@ ns.Maps = {
 		{ id = "mapchamber", style = "label", -- Map Chamber
 		  x = 0.37207, y = 0.79649, w = 0.10156, h = 0.03953, cx = 0.42285, cy = 0.81625, mw = 0.09547,
 		  e = { 0.297852, 0.399414, 0.863281, 0.889648 },
+		  src = "MAP CHAMBER",
 		  text = {
 			deDE = "KARTENKAMMER",
 			esES = "CÁMARA DEL MAPA",
@@ -1165,6 +1236,7 @@ ns.Maps = {
 		{ id = "digtwo", style = "label", -- Dig Two
 		  x = 0.49121, y = 0.90337, w = 0.06641, h = 0.03660, cx = 0.52441, cy = 0.92167, mw = 0.06242,
 		  e = { 0.316406, 0.382812, 0.916992, 0.941406 },
+		  src = "DIG TWO",
 		  text = {
 			deDE = "GRABUNG ZWEI",
 			esES = "EXCAVACIÓN 2",
@@ -1183,6 +1255,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Uldaman", area = { 1337, 1517 }, -- Uldaman
 		  x = 0.65039, y = 0.09810, w = 0.17871, h = 0.05417, cx = 0.73975, cy = 0.12518, mw = 0.16799,
 		  e = { 0.000000, 0.178711, 0.205078, 0.241211 },
+		  src = "ULDAMAN",
 		  text = {
 			koKR = "울다만",
 			ruRU = "УЛЬДАМАН",
@@ -1193,6 +1266,7 @@ ns.Maps = {
 		{ id = "khazgoroth", style = "label", lines = 2, -- Khaz'goroth's Seat
 		  x = 0.57129, y = 0.30307, w = 0.11230, h = 0.05417, cx = 0.62744, cy = 0.33016, mw = 0.10557,
 		  e = { 0.179688, 0.291992, 0.205078, 0.241211 },
+		  src = "KHAZ'GOROTH'S\nSEAT",
 		  text = {
 			deDE = "KHAZ'GOROTHS\nSITZ",
 			esES = "TRONO DE\nKHAZ'GOROTH",
@@ -1211,6 +1285,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Zul'Farrak", area = { 978, 1176 }, -- Zul'Farrak
 		  x = 0.61133, y = 0.07467, w = 0.21777, h = 0.05564, cx = 0.72021, cy = 0.10249, mw = 0.20471,
 		  e = { 0.517578, 0.735352, 0.091797, 0.128906 },
+		  src = "ZUL'FARRAK",
 		  text = {
 			frFR = "ZUL’FARRAK",
 			koKR = "줄파락",
@@ -1224,6 +1299,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Maraudon", area = { 2100 }, -- Maraudon
 		  x = 0.59570, y = 0.03953, w = 0.20898, h = 0.05124, cx = 0.70020, cy = 0.06515, mw = 0.19645,
 		  e = { 0.529297, 0.738281, 0.424805, 0.458984 },
+		  src = "MARAUDON",
 		  text = {
 			koKR = "마라우돈",
 			ruRU = "МАРОДОН",
@@ -1234,6 +1310,7 @@ ns.Maps = {
 		{ id = "noxious", style = "label", lines = 2, -- The Noxious Hollow
 		  x = 0.36816, y = 0.16984, w = 0.09766, h = 0.05564, cx = 0.41699, cy = 0.19766, mw = 0.09180,
 		  e = { 0.736328, 0.833984, 0.091797, 0.128906 },
+		  src = "THE NOXIOUS\nHOLLOW",
 		  text = {
 			deDE = "DIE GIFTIGE\nSENKE",
 			esES = "HOYA\nPONZOÑOSA",
@@ -1250,6 +1327,7 @@ ns.Maps = {
 		{ id = "foulspore", style = "label", lines = 2, -- Foulspore Cavern
 		  x = 0.22656, y = 0.23865, w = 0.08594, h = 0.05417, cx = 0.26953, cy = 0.26574, mw = 0.08078,
 		  e = { 0.292969, 0.378906, 0.205078, 0.241211 },
+		  src = "FOULSPORE\nCAVERN",
 		  text = {
 			deDE = "FAULSPORENHÖHLE",
 			esES = "GRUTA DE LA\nESPORA FÉTIDA",
@@ -1266,6 +1344,7 @@ ns.Maps = {
 		{ id = "poison", style = "label", lines = 2, -- Poison Falls
 		  x = 0.25781, y = 0.49341, w = 0.06250, h = 0.05417, cx = 0.28906, cy = 0.52050, mw = 0.05875,
 		  e = { 0.379883, 0.442383, 0.205078, 0.241211 },
+		  src = "POISON\nFALLS",
 		  text = {
 			deDE = "GIFTFÄLLE",
 			esES = "CASCADA\nHEDIONDA",
@@ -1282,6 +1361,7 @@ ns.Maps = {
 		{ id = "vyletongue", style = "label", lines = 2, -- Vyletongue Seat
 		  x = 0.39258, y = 0.69253, w = 0.09375, h = 0.05271, cx = 0.43945, cy = 0.71889, mw = 0.08812,
 		  e = { 0.483398, 0.577148, 0.352539, 0.387695 },
+		  src = "VYLETONGUE\nSEAT",
 		  text = {
 			deDE = "SCHLANGENZUNGES\nSITZ",
 			esES = "TRONO DE\nLENGUAVIL",
@@ -1298,6 +1378,7 @@ ns.Maps = {
 		{ id = "wicked", style = "label", lines = 2, -- The Wicked Grotto
 		  x = 0.56543, y = 0.75403, w = 0.08496, h = 0.05417, cx = 0.60791, cy = 0.78111, mw = 0.07986,
 		  e = { 0.443359, 0.528320, 0.205078, 0.241211 },
+		  src = "THE WICKED\nGROTTO",
 		  text = {
 			deDE = "DIE TÜCKISCHE\nGROTTE",
 			esES = "LA GRUTA\nMALDITA",
@@ -1316,6 +1397,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Maraudon", area = { 2100 }, -- Maraudon
 		  x = 0.40332, y = 0.05271, w = 0.20215, h = 0.04685, cx = 0.50439, cy = 0.07613, mw = 0.19002,
 		  e = { 0.585938, 0.788086, 0.770508, 0.801758 },
+		  src = "MARAUDON",
 		  text = {
 			koKR = "마라우돈",
 			ruRU = "МАРОДОН",
@@ -1326,6 +1408,7 @@ ns.Maps = {
 		{ id = "earthsong", style = "label", lines = 2, -- Earth Song Falls
 		  x = 0.23730, y = 0.41288, w = 0.09277, h = 0.05417, cx = 0.28369, cy = 0.43997, mw = 0.08721,
 		  e = { 0.529297, 0.622070, 0.205078, 0.241211 },
+		  src = "EARTH SONG\nFALLS",
 		  text = {
 			deDE = "FÄLLE DES\nIRDENEN GESANGS",
 			esES = "CASCADAS DEL CANTO\nDE LA TIERRA",
@@ -1342,6 +1425,7 @@ ns.Maps = {
 		{ id = "zaetar", style = "label", -- Zaetar's Grave
 		  x = 0.28320, y = 0.89165, w = 0.10938, h = 0.03807, cx = 0.33789, cy = 0.91069, mw = 0.10281,
 		  e = { 0.357422, 0.466797, 0.890625, 0.916016 },
+		  src = "ZAETAR'S GRAVE",
 		  text = {
 			deDE = "ZAETARS GRAB",
 			esES = "TUMBA DE ZAETAR",
@@ -1360,6 +1444,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "The Temple of Atal'Hakkar", area = { 1477 }, -- The Temple of Atal'Hakkar
 		  x = 0.30762, y = 0.02928, w = 0.39941, h = 0.04539, cx = 0.50732, cy = 0.05198, mw = 0.37545,
 		  e = { 0.000000, 0.399414, 0.803711, 0.833984 },
+		  src = "THE TEMPLE OF ATAL'HAKKAR",
 		  text = {
 			deDE = "DER TEMPEL VON ATAL'HAKKAR",
 			esES = "EL TEMPLO DE ATAL'HAKKAR",
@@ -1376,6 +1461,7 @@ ns.Maps = {
 		{ id = "pit", style = "label", lines = 2, -- The Pit of Sacrifice
 		  x = 0.46191, y = 0.31625, w = 0.07129, h = 0.07174, cx = 0.49756, cy = 0.35212, mw = 0.06701,
 		  e = { 0.128906, 0.200195, 0.000000, 0.047852 },
+		  src = "THE PIT OF\nSACRIFICE",
 		  text = {
 			deDE = "DIE GRUBE\nDER OPFERUNG",
 			esES = "LA FOSA DE LOS\nSACRIFICIOS",
@@ -1392,6 +1478,7 @@ ns.Maps = {
 		{ id = "sanctum", style = "label", lines = 2, -- Sanctum of the Fallen God
 		  x = 0.29297, y = 0.41728, w = 0.08398, h = 0.07028, cx = 0.33496, cy = 0.45242, mw = 0.07895,
 		  e = { 0.266602, 0.350586, 0.000000, 0.046875 },
+		  src = "SANCTUM OF THE\nFALLEN GOD",
 		  text = {
 			deDE = "SANKTUM DES\nGEFALLENEN GOTTES",
 			esES = "SAGRARIO DEL\nDIOS CAÍDO",
@@ -1408,6 +1495,7 @@ ns.Maps = {
 		{ id = "lair", style = "label", lines = 2, -- Lair of the Chosen
 		  x = 0.63770, y = 0.42460, w = 0.06348, h = 0.07028, cx = 0.66943, cy = 0.45974, mw = 0.05967,
 		  e = { 0.351562, 0.415039, 0.000000, 0.046875 },
+		  src = "LAIR OF\nTHE CHOSEN",
 		  text = {
 			deDE = "UNTERSCHLUPF DES\nAUSERWÄHLTEN",
 			esES = "GUARIDA DE\nLOS ELEGIDOS",
@@ -1424,6 +1512,7 @@ ns.Maps = {
 		{ id = "dreamer", style = "label", lines = 2, -- Chamber of the Dreamer
 		  x = 0.63281, y = 0.72035, w = 0.07422, h = 0.07028, cx = 0.66992, cy = 0.75549, mw = 0.06977,
 		  e = { 0.416016, 0.490234, 0.000000, 0.046875 },
+		  src = "CHAMBER OF\nTHE DREAMER",
 		  text = {
 			deDE = "KAMMER DER\nTRÄUMERIN",
 			esES = "CÁMARA DE\nLOS SUEÑOS",
@@ -1442,6 +1531,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackrock Depths", area = { 1584, 17803 }, -- Blackrock Depths
 		  x = 0.33105, y = 0.05271, w = 0.35156, h = 0.04978, cx = 0.50684, cy = 0.07760, mw = 0.33047,
 		  e = { 0.000000, 0.351562, 0.634766, 0.667969 },
+		  src = "BLACKROCK DEPTHS",
 		  text = {
 			deDE = "SCHWARZFELSTIEFEN",
 			esES = "PROFUNDIDADES DE ROCA NEGRA",
@@ -1458,6 +1548,7 @@ ns.Maps = {
 		{ id = "crafting", style = "label", lines = 2, -- Hall of Crafting
 		  x = 0.68164, y = 0.18741, w = 0.07031, h = 0.05271, cx = 0.71680, cy = 0.21376, mw = 0.06609,
 		  e = { 0.578125, 0.648438, 0.352539, 0.387695 },
+		  src = "HALL OF\nCRAFTING",
 		  text = {
 			deDE = "DIE HALLE DES\nHANDWERKS",
 			esES = "SALA DE LOS\nOFICIOS",
@@ -1474,6 +1565,7 @@ ns.Maps = {
 		{ id = "shadowforge", style = "label", lines = 2, -- Shadowforge City
 		  x = 0.41309, y = 0.31625, w = 0.10449, h = 0.05417, cx = 0.46533, cy = 0.34334, mw = 0.09822,
 		  e = { 0.623047, 0.727539, 0.205078, 0.241211 },
+		  src = "SHADOWFORGE\nCITY",
 		  text = {
 			deDE = "DIE\nSCHATTENSCHMIEDE",
 			esES = "CIUDAD\nFORJATINIEBLA",
@@ -1490,6 +1582,7 @@ ns.Maps = {
 		{ id = "highway", style = "label", lines = 2, -- Dark Iron Highway
 		  x = 0.29980, y = 0.49634, w = 0.08008, h = 0.05417, cx = 0.33984, cy = 0.52343, mw = 0.07527,
 		  e = { 0.728516, 0.808594, 0.205078, 0.241211 },
+		  src = "DARK IRON\nHIGHWAY",
 		  text = {
 			deDE = "DIE\nDUNKELEISENSTRASSE",
 			esES = "RUTA HIERRO\nNEGRO",
@@ -1506,6 +1599,7 @@ ns.Maps = {
 		{ id = "detention", style = "label", lines = 2, -- Detention Block
 		  x = 0.47852, y = 0.74524, w = 0.08105, h = 0.05564, cx = 0.51904, cy = 0.77306, mw = 0.07619,
 		  e = { 0.834961, 0.916016, 0.091797, 0.128906 },
+		  src = "DETENTION\nBLOCK",
 		  text = {
 			deDE = "DER\nGEFÄNGNISBLOCK",
 			esES = "BLOQUE DE\nDETENCIÓN",
@@ -1524,6 +1618,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackrock Depths", area = { 1584, 17803 }, -- Blackrock Depths
 		  x = 0.12305, y = 0.05417, w = 0.35059, h = 0.04978, cx = 0.29834, cy = 0.07906, mw = 0.32955,
 		  e = { 0.352539, 0.703125, 0.634766, 0.667969 },
+		  src = "BLACKROCK DEPTHS",
 		  text = {
 			deDE = "SCHWARZFELSTIEFEN",
 			esES = "PROFUNDIDADES DE ROCA NEGRA",
@@ -1540,6 +1635,7 @@ ns.Maps = {
 		{ id = "summoners", style = "label", lines = 2, -- Summoners' Tomb
 		  x = 0.46777, y = 0.14641, w = 0.09375, h = 0.05271, cx = 0.51465, cy = 0.17277, mw = 0.08812,
 		  e = { 0.649414, 0.743164, 0.352539, 0.387695 },
+		  src = "SUMMONERS'\nTOMB",
 		  text = {
 			deDE = "DIE GRUFT DER\nBESCHWÖRER",
 			esES = "TUMBA DEL\nINVOCADOR",
@@ -1556,6 +1652,7 @@ ns.Maps = {
 		{ id = "lyceum", style = "label", lines = 2, -- The Lyceum
 		  x = 0.63379, y = 0.09078, w = 0.06348, h = 0.05124, cx = 0.66553, cy = 0.11640, mw = 0.05967,
 		  e = { 0.739258, 0.802734, 0.424805, 0.458984 },
+		  src = "THE LYCEUM",
 		  text = {
 			deDE = "DAS LYZEUM",
 			esES = "EL LYCEUM",
@@ -1572,6 +1669,7 @@ ns.Maps = {
 		{ id = "imperial", style = "label", lines = 2, -- The Imperial Seat
 		  x = 0.84863, y = 0.17716, w = 0.09863, h = 0.05417, cx = 0.89795, cy = 0.20425, mw = 0.09271,
 		  e = { 0.809570, 0.908203, 0.205078, 0.241211 },
+		  src = "THE IMPERIAL\nSEAT",
 		  text = {
 			deDE = "DER KAISERLICHE\nSITZ",
 			esES = "EL TRONO\nIMPERIAL",
@@ -1588,6 +1686,7 @@ ns.Maps = {
 		{ id = "mold", style = "label", lines = 2, -- Mold Foundry
 		  x = 0.38867, y = 0.31918, w = 0.07031, h = 0.05271, cx = 0.42383, cy = 0.34553, mw = 0.06609,
 		  e = { 0.744141, 0.814453, 0.352539, 0.387695 },
+		  src = "MOLD\nFOUNDRY",
 		  text = {
 			deDE = "DIE\nFORMGIESSEREI",
 			esES = "FUNDICIÓN\nDEL MOLDE",
@@ -1604,6 +1703,7 @@ ns.Maps = {
 		{ id = "molten", style = "label", en = "Molten Core", area = { 2717 }, -- Molten Core
 		  x = 0.65625, y = 0.29575, w = 0.09668, h = 0.03660, cx = 0.70459, cy = 0.31406, mw = 0.09088,
 		  e = { 0.383789, 0.480469, 0.916992, 0.941406 },
+		  src = "MOLTEN CORE",
 		  text = {
 			deDE = "GESCHMOLZENER KERN",
 			esES = "NÚCLEO DE MAGMA",
@@ -1620,6 +1720,7 @@ ns.Maps = {
 		{ id = "chamber", style = "label", -- Chamber of Enchantment
 		  x = 0.53125, y = 0.36896, w = 0.10547, h = 0.06881, cx = 0.58398, cy = 0.40337, mw = 0.09914,
 		  e = { 0.491211, 0.596680, 0.000000, 0.045898 },
+		  src = "CHAMBER OF ENCHANTMENT",
 		  text = {
 			deDE = "DIE KAMMER DER VERZAUBERUNG",
 			esES = "CÁMARA DEL ENCANTAMIENTO",
@@ -1636,6 +1737,7 @@ ns.Maps = {
 		{ id = "guzzler", style = "label", lines = 2, -- The Grim Guzzler
 		  x = 0.37988, y = 0.48463, w = 0.10352, h = 0.05271, cx = 0.43164, cy = 0.51098, mw = 0.09730,
 		  e = { 0.815430, 0.918945, 0.352539, 0.387695 },
+		  src = "THE GRIM\nGUZZLER",
 		  text = {
 			deDE = "ZUM GRIMMIGEN\nSÄUFER",
 			esES = "TRAGAPENAS",
@@ -1652,6 +1754,7 @@ ns.Maps = {
 		{ id = "shadowforge", style = "label", lines = 2, -- Shadowforge City
 		  x = 0.54980, y = 0.50512, w = 0.10547, h = 0.05124, cx = 0.60254, cy = 0.53075, mw = 0.09914,
 		  e = { 0.803711, 0.909180, 0.424805, 0.458984 },
+		  src = "SHADOWFORGE\nCITY",
 		  text = {
 			deDE = "DIE\nSCHATTENSCHMIEDE",
 			esES = "CIUDAD\nFORJATINIEBLA",
@@ -1668,6 +1771,7 @@ ns.Maps = {
 		{ id = "domicile", style = "label", lines = 2, -- The Domicile
 		  x = 0.57129, y = 0.71596, w = 0.07227, h = 0.05271, cx = 0.60742, cy = 0.74231, mw = 0.06793,
 		  e = { 0.919922, 0.992188, 0.352539, 0.387695 },
+		  src = "THE\nDOMICILE",
 		  text = {
 			deDE = "DAS DOMIZIL",
 			esES = "DOMICILIO",
@@ -1684,6 +1788,7 @@ ns.Maps = {
 		{ id = "west", style = "label", lines = 2, -- West Garrison
 		  x = 0.26660, y = 0.75842, w = 0.07520, h = 0.05564, cx = 0.30420, cy = 0.78624, mw = 0.07068,
 		  e = { 0.916992, 0.992188, 0.091797, 0.128906 },
+		  src = "WEST\nGARRISON",
 		  text = {
 			deDE = "DIE\nWESTGARNISON",
 			esES = "CUARTEL\nDEL OESTE",
@@ -1700,6 +1805,7 @@ ns.Maps = {
 		{ id = "ring", style = "label", -- Ring of the Law
 		  x = 0.50098, y = 0.78770, w = 0.05859, h = 0.06881, cx = 0.53027, cy = 0.82211, mw = 0.05508,
 		  e = { 0.597656, 0.656250, 0.000000, 0.045898 },
+		  src = "RING OF THE LAW",
 		  text = {
 			deDE = "DER RING DES GESETZES",
 			esES = "CÍRCULO DE LA LEY",
@@ -1716,6 +1822,7 @@ ns.Maps = {
 		{ id = "shrine", style = "label", -- Shrine of Thaurissan
 		  x = 0.57520, y = 0.86237, w = 0.08789, h = 0.05417, cx = 0.61914, cy = 0.88946, mw = 0.08262,
 		  e = { 0.909180, 0.997070, 0.205078, 0.241211 },
+		  src = "SHRINE OF THAURISSAN",
 		  text = {
 			deDE = "DER SCHREIN VON THAURISSAN",
 			esES = "RUINAS DE THAURISSAN",
@@ -1732,6 +1839,7 @@ ns.Maps = {
 		{ id = "east", style = "label", lines = 2, -- East Garrison
 		  x = 0.33594, y = 0.90630, w = 0.07715, h = 0.05417, cx = 0.37451, cy = 0.93338, mw = 0.07252,
 		  e = { 0.000000, 0.077148, 0.242188, 0.278320 },
+		  src = "EAST\nGARRISON",
 		  text = {
 			deDE = "DIE\nOSTGARNISON",
 			esES = "CUARTEL\nDEL ESTE",
@@ -1750,6 +1858,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.000000, 0.445312, 0.459961, 0.494141 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -1766,6 +1875,7 @@ ns.Maps = {
 		{ id = "hordemar", style = "label", -- Hordemar City
 		  x = 0.44238, y = 0.41435, w = 0.10938, h = 0.03953, cx = 0.49707, cy = 0.43411, mw = 0.10281,
 		  e = { 0.400391, 0.509766, 0.863281, 0.889648 },
+		  src = "HORDEMAR CITY",
 		  text = {
 			deDE = "HORDEMAR",
 			esES = "CIUDAD HORDEMAR",
@@ -1782,6 +1892,7 @@ ns.Maps = {
 		{ id = "tazzalor", style = "label", -- Tazz'Alor
 		  x = 0.57031, y = 0.56369, w = 0.07910, h = 0.03807, cx = 0.60986, cy = 0.58272, mw = 0.07436,
 		  e = { 0.467773, 0.546875, 0.890625, 0.916016 },
+		  src = "TAZZ'ALOR",
 		  text = {
 			frFR = "TAZZ’ALOR",
 			itIT = "TAZZ'ALAOR",
@@ -1794,6 +1905,7 @@ ns.Maps = {
 		{ id = "skitterweb", style = "label", lines = 2, -- Skitterweb Tunnels
 		  x = 0.58594, y = 0.72328, w = 0.08105, h = 0.05417, cx = 0.62646, cy = 0.75037, mw = 0.07619,
 		  e = { 0.078125, 0.159180, 0.242188, 0.278320 },
+		  src = "SKITTERWEB\nTUNNELS",
 		  text = {
 			deDE = "LISTSPINNERTUNNEL",
 			esES = "TÚNELES DE\nARÁCNIDAS",
@@ -1812,6 +1924,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.446289, 0.891602, 0.459961, 0.494141 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -1828,6 +1941,7 @@ ns.Maps = {
 		{ id = "hordemar", style = "label", -- Hordemar City
 		  x = 0.46484, y = 0.45974, w = 0.10840, h = 0.03807, cx = 0.51904, cy = 0.47877, mw = 0.10189,
 		  e = { 0.547852, 0.656250, 0.890625, 0.916016 },
+		  src = "HORDEMAR CITY",
 		  text = {
 			deDE = "HORDEMAR",
 			esES = "CIUDAD HORDEMAR",
@@ -1844,6 +1958,7 @@ ns.Maps = {
 		{ id = "skitterweb", style = "label", lines = 2, -- Skitterweb Tunnels
 		  x = 0.63086, y = 0.75110, w = 0.08203, h = 0.05564, cx = 0.67188, cy = 0.77892, mw = 0.07711,
 		  e = { 0.000000, 0.082031, 0.129883, 0.166992 },
+		  src = "SKITTERWEB\nTUNNELS",
 		  text = {
 			deDE = "LISTSPINNERTUNNEL",
 			esES = "TÚNELES DE\nARÁCNIDAS",
@@ -1862,6 +1977,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.000000, 0.445312, 0.495117, 0.529297 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -1878,6 +1994,7 @@ ns.Maps = {
 		{ id = "mokdoom", style = "label", -- Mok'Doom
 		  x = 0.34473, y = 0.50366, w = 0.08691, h = 0.03660, cx = 0.38818, cy = 0.52196, mw = 0.08170,
 		  e = { 0.481445, 0.568359, 0.916992, 0.941406 },
+		  src = "MOK'DOOM",
 		  text = {
 			frFR = "MOK’DEUIL",
 			itIT = "PRESIDIO DI OMOKK",
@@ -1890,6 +2007,7 @@ ns.Maps = {
 		{ id = "hordemar", style = "label", -- Hordemar City
 		  x = 0.54297, y = 0.45242, w = 0.11035, h = 0.03953, cx = 0.59814, cy = 0.47218, mw = 0.10373,
 		  e = { 0.510742, 0.621094, 0.863281, 0.889648 },
+		  src = "HORDEMAR CITY",
 		  text = {
 			deDE = "HORDEMAR",
 			esES = "CIUDAD HORDEMAR",
@@ -1908,6 +2026,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.446289, 0.891602, 0.495117, 0.529297 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -1924,6 +2043,7 @@ ns.Maps = {
 		{ id = "hordemar", style = "label", -- Hordemar City
 		  x = 0.47363, y = 0.27818, w = 0.11523, h = 0.03807, cx = 0.53125, cy = 0.29722, mw = 0.10832,
 		  e = { 0.657227, 0.772461, 0.890625, 0.916016 },
+		  src = "HORDEMAR CITY",
 		  text = {
 			deDE = "HORDEMAR",
 			esES = "CIUDAD HORDEMAR",
@@ -1940,6 +2060,7 @@ ns.Maps = {
 		{ id = "blackhand", style = "label", lines = 2, -- Hall of Blackhand
 		  x = 0.29297, y = 0.33821, w = 0.08984, h = 0.05271, cx = 0.33789, cy = 0.36457, mw = 0.08445,
 		  e = { 0.000000, 0.089844, 0.388672, 0.423828 },
+		  src = "HALL OF\nBLACKHAND",
 		  text = {
 			deDE = "SCHWARZFAUSTHALLE",
 			esES = "SALA DE\nPUÑO NEGRO",
@@ -1956,6 +2077,7 @@ ns.Maps = {
 		{ id = "skitterweb", style = "label", lines = 2, -- Skitterweb Tunnels
 		  x = 0.46289, y = 0.59004, w = 0.08398, h = 0.05417, cx = 0.50488, cy = 0.61713, mw = 0.07895,
 		  e = { 0.160156, 0.244141, 0.242188, 0.278320 },
+		  src = "SKITTERWEB\nTUNNELS",
 		  text = {
 			deDE = "LISTSPINNERTUNNEL",
 			esES = "TÚNELES DE\nARÁCNIDAS",
@@ -1974,6 +2096,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.000000, 0.445312, 0.530273, 0.564453 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -1990,6 +2113,7 @@ ns.Maps = {
 		{ id = "halycon", style = "label", lines = 2, -- Halycon's Lair
 		  x = 0.34277, y = 0.86091, w = 0.08008, h = 0.05710, cx = 0.38281, cy = 0.88946, mw = 0.07527,
 		  e = { 0.798828, 0.878906, 0.049805, 0.087891 },
+		  src = "HALYCON'S\nLAIR",
 		  text = {
 			deDE = "HALYCONS\nHORT",
 			esES = "GUARIDA DE\nHALYCON",
@@ -2006,6 +2130,7 @@ ns.Maps = {
 		{ id = "storehouse", style = "label", lines = 2, -- The Storehouse
 		  x = 0.49414, y = 0.87555, w = 0.09277, h = 0.05271, cx = 0.54053, cy = 0.90190, mw = 0.08721,
 		  e = { 0.090820, 0.183594, 0.388672, 0.423828 },
+		  src = "THE\nSTOREHOUSE",
 		  text = {
 			deDE = "DAS\nLAGERHAUS",
 			esES = "ALMACÉN",
@@ -2024,6 +2149,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Lower Blackrock Spire
 		  x = 0.30859, y = 0.03075, w = 0.44531, h = 0.05124, cx = 0.53125, cy = 0.05637, mw = 0.41859,
 		  e = { 0.446289, 0.891602, 0.530273, 0.564453 },
+		  src = "LOWER BLACKROCK SPIRE",
 		  text = {
 			deDE = "UNTERE SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA INFERIOR",
@@ -2040,6 +2166,7 @@ ns.Maps = {
 		{ id = "battle", style = "label", lines = 2, -- Chamber of Battle
 		  x = 0.53418, y = 0.48902, w = 0.08984, h = 0.05271, cx = 0.57910, cy = 0.51537, mw = 0.08445,
 		  e = { 0.184570, 0.274414, 0.388672, 0.423828 },
+		  src = "CHAMBER\nOF BATTLE",
 		  text = {
 			deDE = "KAMMER DER\nSCHLACHTEN",
 			esES = "SALA DE LA\nBATALLA",
@@ -2058,6 +2185,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Molten Core", area = { 2717 }, -- Molten Core
 		  x = 0.60156, y = 0.08053, w = 0.30859, h = 0.04978, cx = 0.75586, cy = 0.10542, mw = 0.29008,
 		  e = { 0.000000, 0.308594, 0.668945, 0.702148 },
+		  src = "MOLTEN CORE",
 		  text = {
 			deDE = "GESCHMOLZENER KERN",
 			esES = "NÚCLEO DE MAGMA",
@@ -2074,6 +2202,7 @@ ns.Maps = {
 		{ id = "magmadar", style = "label", lines = 2, -- Magmadar Cavern
 		  x = 0.67773, y = 0.29722, w = 0.08789, h = 0.05417, cx = 0.72168, cy = 0.32430, mw = 0.08262,
 		  e = { 0.245117, 0.333008, 0.242188, 0.278320 },
+		  src = "MAGMADAR\nCAVERN",
 		  text = {
 			deDE = "MAGMADARHÖHLE",
 			esES = "CUEVA\nMAGMADAR",
@@ -2090,6 +2219,7 @@ ns.Maps = {
 		{ id = "ragnaros", style = "label", -- Ragnaros' Lair
 		  x = 0.49902, y = 0.43777, w = 0.11133, h = 0.03953, cx = 0.55469, cy = 0.45754, mw = 0.10465,
 		  e = { 0.622070, 0.733398, 0.863281, 0.889648 },
+		  src = "RAGNAROS' LAIR",
 		  text = {
 			deDE = "RAGNAROS' UNTERSCHLUPF",
 			esES = "GUARIDA DE RAGNAROS",
@@ -2108,6 +2238,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
 		  x = 0.35449, y = 0.03953, w = 0.30469, h = 0.04978, cx = 0.50684, cy = 0.06442, mw = 0.28641,
 		  e = { 0.309570, 0.614258, 0.668945, 0.702148 },
+		  src = "BLACKWING LAIR",
 		  text = {
 			deDE = "PECHSCHWINGENHORT",
 			esES = "GUARIDA ALANEGRA",
@@ -2124,6 +2255,7 @@ ns.Maps = {
 		{ id = "shadowwing", style = "label", lines = 2, -- Shadow Wing Lair
 		  x = 0.39648, y = 0.14056, w = 0.10352, h = 0.05564, cx = 0.44824, cy = 0.16837, mw = 0.09730,
 		  e = { 0.083008, 0.186523, 0.129883, 0.166992 },
+		  src = "SHADOW\nWING LAIR",
 		  text = {
 			deDE = "SCHATTENSCHWINGENUNTERSCHLUPF",
 			esES = "GUARDIA\nALASOMBRA",
@@ -2140,6 +2272,7 @@ ns.Maps = {
 		{ id = "dragonmaw", style = "label", lines = 2, -- Dragonmaw Garrison
 		  x = 0.50879, y = 0.53148, w = 0.09180, h = 0.05417, cx = 0.55469, cy = 0.55857, mw = 0.08629,
 		  e = { 0.333984, 0.425781, 0.242188, 0.278320 },
+		  src = "DRAGONMAW\nGARRISON",
 		  text = {
 			deDE = "GARNISON DES\nDRACHENMALS",
 			esES = "CUARTEL\nFAUCEDRACO",
@@ -2158,6 +2291,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
 		  x = 0.35449, y = 0.03953, w = 0.30469, h = 0.04978, cx = 0.50684, cy = 0.06442, mw = 0.28641,
 		  e = { 0.615234, 0.919922, 0.668945, 0.702148 },
+		  src = "BLACKWING LAIR",
 		  text = {
 			deDE = "PECHSCHWINGENHORT",
 			esES = "GUARIDA ALANEGRA",
@@ -2174,6 +2308,7 @@ ns.Maps = {
 		{ id = "halls", style = "label", lines = 2, -- Halls of Strife
 		  x = 0.31934, y = 0.54319, w = 0.05664, h = 0.07321, cx = 0.34766, cy = 0.57980, mw = 0.05324,
 		  e = { 0.000000, 0.056641, 0.000000, 0.048828 },
+		  src = "HALLS OF\nSTRIFE",
 		  text = {
 			deDE = "HALLEN DES\nZWISTS",
 			esES = "SALAS DE LOS\nCONFLICTOS",
@@ -2192,6 +2327,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
 		  x = 0.35449, y = 0.03953, w = 0.30469, h = 0.04978, cx = 0.50684, cy = 0.06442, mw = 0.28641,
 		  e = { 0.000000, 0.304688, 0.703125, 0.736328 },
+		  src = "BLACKWING LAIR",
 		  text = {
 			deDE = "PECHSCHWINGENHORT",
 			esES = "GUARIDA ALANEGRA",
@@ -2210,6 +2346,7 @@ ns.Maps = {
 		{ id = "title", style = "title", en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
 		  x = 0.35449, y = 0.06589, w = 0.30469, h = 0.04978, cx = 0.50684, cy = 0.09078, mw = 0.28641,
 		  e = { 0.305664, 0.610352, 0.703125, 0.736328 },
+		  src = "BLACKWING LAIR",
 		  text = {
 			deDE = "PECHSCHWINGENHORT",
 			esES = "GUARIDA ALANEGRA",
@@ -2226,6 +2363,7 @@ ns.Maps = {
 		{ id = "nefarian", style = "label", -- Nefarian's Lair
 		  x = 0.64941, y = 0.50805, w = 0.11035, h = 0.03807, cx = 0.70459, cy = 0.52709, mw = 0.10373,
 		  e = { 0.773438, 0.883789, 0.890625, 0.916016 },
+		  src = "NEFARIAN'S LAIR",
 		  text = {
 			deDE = "NEFARIANS UNTERSCHLUPF",
 			esES = "GUARIDA DE NEFARIAN",
@@ -2244,6 +2382,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Gordok Commons
 		  x = 0.50000, y = 0.05857, w = 0.35645, h = 0.05271, cx = 0.67822, cy = 0.08492, mw = 0.33506,
 		  e = { 0.275391, 0.631836, 0.388672, 0.423828 },
+		  src = "GORDOK COMMONS",
 		  text = {
 			deDE = "GORDOKHALLEN", -- UNOFFICIAL: tools/unofficial_names.json
 			esES = "ÁGORA DE GORDOK", -- UNOFFICIAL: tools/unofficial_names.json
@@ -2261,6 +2400,7 @@ ns.Maps = {
 		{ id = "seat", style = "label", -- Gordok's Seat
 		  x = 0.41211, y = 0.18302, w = 0.10742, h = 0.03953, cx = 0.46582, cy = 0.20278, mw = 0.10098,
 		  e = { 0.734375, 0.841797, 0.863281, 0.889648 },
+		  src = "GORDOK'S SEAT",
 		  text = {
 			deDE = "GORDOKS SITZ",
 			esES = "TRONO DE GORDOK",
@@ -2277,6 +2417,7 @@ ns.Maps = {
 		{ id = "halls", style = "label", lines = 2, -- Halls of Destruction
 		  x = 0.09961, y = 0.57394, w = 0.09375, h = 0.05417, cx = 0.14648, cy = 0.60102, mw = 0.08812,
 		  e = { 0.426758, 0.520508, 0.242188, 0.278320 },
+		  src = "HALLS OF\nDESTRUCTION",
 		  text = {
 			deDE = "HALLEN DER\nZERSTÖRUNG",
 			esES = "SALAS DE LA\nDESTRUCCIÓN",
@@ -2295,6 +2436,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Capital Gardens
 		  x = 0.35645, y = 0.02928, w = 0.32617, h = 0.05124, cx = 0.51953, cy = 0.05490, mw = 0.30660,
 		  e = { 0.000000, 0.326172, 0.565430, 0.599609 },
+		  src = "CAPITAL GARDENS",
 		  text = {
 			deDE = "HAUPTSTADTGÄRTEN",
 			esES = "JARDINES DE LA CAPITAL",
@@ -2311,6 +2453,7 @@ ns.Maps = {
 		{ id = "court", style = "label", lines = 2, -- Court of the Highborne
 		  x = 0.30371, y = 0.25769, w = 0.09766, h = 0.05417, cx = 0.35254, cy = 0.28477, mw = 0.09180,
 		  e = { 0.521484, 0.619141, 0.242188, 0.278320 },
+		  src = "COURT OF THE\nHIGHBORNE",
 		  text = {
 			deDE = "HOF DER\nHOCHGEBORENEN",
 			esES = "CORTE DE LOS\nALTONATO",
@@ -2329,6 +2472,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Capital Gardens
 		  x = 0.34473, y = 0.02635, w = 0.32617, h = 0.05124, cx = 0.50781, cy = 0.05198, mw = 0.30660,
 		  e = { 0.327148, 0.653320, 0.565430, 0.599609 },
+		  src = "CAPITAL GARDENS",
 		  text = {
 			deDE = "HAUPTSTADTGÄRTEN",
 			esES = "JARDINES DE LA CAPITAL",
@@ -2345,6 +2489,7 @@ ns.Maps = {
 		{ id = "court", style = "label", lines = 2, -- Court of the Highborne
 		  x = 0.44629, y = 0.44656, w = 0.09570, h = 0.05417, cx = 0.49414, cy = 0.47365, mw = 0.08996,
 		  e = { 0.620117, 0.715820, 0.242188, 0.278320 },
+		  src = "COURT OF THE\nHIGHBORNE",
 		  text = {
 			deDE = "HOF DER\nHOCHGEBORENEN",
 			esES = "CORTE DE LOS\nALTONATO",
@@ -2363,6 +2508,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Capital Gardens
 		  x = 0.35156, y = 0.88726, w = 0.32422, h = 0.05124, cx = 0.51367, cy = 0.91288, mw = 0.30477,
 		  e = { 0.654297, 0.978516, 0.565430, 0.599609 },
+		  src = "CAPITAL GARDENS",
 		  text = {
 			deDE = "HAUPTSTADTGÄRTEN",
 			esES = "JARDINES DE LA CAPITAL",
@@ -2379,6 +2525,7 @@ ns.Maps = {
 		{ id = "athenaeum", style = "label", lines = 2, -- The Athenaeum
 		  x = 0.66992, y = 0.09663, w = 0.08887, h = 0.05417, cx = 0.71436, cy = 0.12372, mw = 0.08354,
 		  e = { 0.716797, 0.805664, 0.242188, 0.278320 },
+		  src = "THE\nATHENAEUM",
 		  text = {
 			deDE = "DAS\nATHENAEUM",
 			esES = "EL\nATHENAEUM",
@@ -2395,6 +2542,7 @@ ns.Maps = {
 		{ id = "prison", style = "label", lines = 2, -- Prison of Immol'thar
 		  x = 0.29980, y = 0.29868, w = 0.09375, h = 0.05564, cx = 0.34668, cy = 0.32650, mw = 0.08812,
 		  e = { 0.187500, 0.281250, 0.129883, 0.166992 },
+		  src = "PRISON OF\nIMMOL'THAR",
 		  text = {
 			deDE = "DAS GEFÄNGNIS\nVON IMMOL'THAR",
 			esES = "PRISIÓN DE\nIMMOL'THAR",
@@ -2413,6 +2561,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Warpwood Quarter
 		  x = 0.49121, y = 0.07321, w = 0.38477, h = 0.05417, cx = 0.68359, cy = 0.10029, mw = 0.36168,
 		  e = { 0.000000, 0.384766, 0.279297, 0.315430 },
+		  src = "WARPWOOD QUARTER",
 		  text = {
 			deDE = "WUCHERBORKENVIERTEL",
 			esES = "BARRIO ALABEO",
@@ -2429,6 +2578,7 @@ ns.Maps = {
 		{ id = "reach", style = "label", -- The Hidden Reach
 		  x = 0.59277, y = 0.23426, w = 0.12793, h = 0.04100, cx = 0.65674, cy = 0.25476, mw = 0.12025,
 		  e = { 0.653320, 0.781250, 0.834961, 0.862305 },
+		  src = "THE HIDDEN REACH",
 		  text = {
 			deDE = "DER VERSTECKTE ZUGANG",
 			esES = "EL TRAMO OCULTO",
@@ -2447,6 +2597,7 @@ ns.Maps = {
 		{ id = "title", style = "title", -- Warpwood Quarter
 		  x = 0.31445, y = 0.03367, w = 0.38574, h = 0.05564, cx = 0.50732, cy = 0.06149, mw = 0.36260,
 		  e = { 0.282227, 0.667969, 0.129883, 0.166992 },
+		  src = "WARPWOOD QUARTER",
 		  text = {
 			deDE = "WUCHERBORKENVIERTEL",
 			esES = "BARRIO ALABEO",
@@ -2463,6 +2614,7 @@ ns.Maps = {
 		{ id = "shrine", style = "label", lines = 2, -- The Shrine of Eldretharr
 		  x = 0.74707, y = 0.20937, w = 0.09863, h = 0.05417, cx = 0.79639, cy = 0.23646, mw = 0.09271,
 		  e = { 0.385742, 0.484375, 0.279297, 0.315430 },
+		  src = "THE SHRINE OF\nELDRETHARR",
 		  text = {
 			deDE = "DER SCHREIN\nVON ELDRETHARR",
 			esES = "SANTUARIO DE\nELDRETHARR",
@@ -2479,6 +2631,7 @@ ns.Maps = {
 		{ id = "conservatory", style = "label", lines = 2, -- The Conservatory
 		  x = 0.18555, y = 0.77745, w = 0.10645, h = 0.05564, cx = 0.23877, cy = 0.80527, mw = 0.10006,
 		  e = { 0.668945, 0.775391, 0.129883, 0.166992 },
+		  src = "THE\nCONSERVATORY",
 		  text = {
 			deDE = "DAS\nKONSERVATORIUM",
 			esES = "EL VIVERO",
@@ -2496,7 +2649,8 @@ ns.Maps = {
 	[306] = { iw = 1024, page = 2, -- Scholomance / The Reliquary
 		{ id = "title", style = "title", en = "Scholomance", area = { 2057 }, -- Scholomance
 		  x = 0.38086, y = 0.07321, w = 0.28027, h = 0.05710, cx = 0.52100, cy = 0.10176, mw = 0.26346,
-		  e = { 0.618164, 0.898438, 0.532227, 0.570312 },
+		  e = { 0.618164, 0.898438, 0.484375, 0.522461 },
+		  src = "SCHOLOMANCE",
 		  text = {
 			koKR = "스칼로맨스",
 			ptBR = "SCOLOMÂNTIA",
@@ -2507,7 +2661,8 @@ ns.Maps = {
 		},
 		{ id = "reliquary", style = "label", -- The Reliquary
 		  x = 0.67676, y = 0.42899, w = 0.10938, h = 0.04685, cx = 0.73145, cy = 0.45242, mw = 0.10281,
-		  e = { 0.873047, 0.982422, 0.826172, 0.857422 },
+		  e = { 0.873047, 0.982422, 0.814453, 0.845703 },
+		  src = "THE RELIQUARY",
 		  text = {
 			deDE = "DAS RELIQUIARIUM",
 			esES = "EL RELICARIO",
@@ -2525,7 +2680,8 @@ ns.Maps = {
 	[307] = { iw = 1024, page = 2, -- Scholomance / Chamber of Summoning
 		{ id = "title", style = "title", en = "Scholomance", area = { 2057 }, -- Scholomance
 		  x = 0.57227, y = 0.86530, w = 0.27637, h = 0.05417, cx = 0.71045, cy = 0.89239, mw = 0.25979,
-		  e = { 0.308594, 0.584961, 0.611328, 0.647461 },
+		  e = { 0.573242, 0.849609, 0.563477, 0.599609 },
+		  src = "SCHOLOMANCE",
 		  text = {
 			koKR = "스칼로맨스",
 			ptBR = "SCOLOMÂNTIA",
@@ -2536,7 +2692,8 @@ ns.Maps = {
 		},
 		{ id = "summoning", style = "label", lines = 2, -- Chamber of Summoning
 		  x = 0.37988, y = 0.10249, w = 0.09570, h = 0.06003, cx = 0.42773, cy = 0.13250, mw = 0.08996,
-		  e = { 0.384766, 0.480469, 0.328125, 0.368164 },
+		  e = { 0.901367, 0.997070, 0.278320, 0.318359 },
+		  src = "CHAMBER OF\nSUMMONING",
 		  text = {
 			deDE = "KAMMER DER\nBESCHWÖRUNG",
 			esES = "CÁMARA DE LA\nINVOCACIÓN",
@@ -2552,7 +2709,8 @@ ns.Maps = {
 		},
 		{ id = "ossuary", style = "label", lines = 2, -- The Great Ossuary
 		  x = 0.15723, y = 0.66911, w = 0.07910, h = 0.06003, cx = 0.19678, cy = 0.69912, mw = 0.07436,
-		  e = { 0.481445, 0.560547, 0.328125, 0.368164 },
+		  e = { 0.000000, 0.079102, 0.322266, 0.362305 },
+		  src = "THE GREAT\nOSSUARY",
 		  text = {
 			deDE = "DAS GROSSE\nOSSUARIUM",
 			esES = "EL GRAN\nOSARIO",
@@ -2568,7 +2726,8 @@ ns.Maps = {
 		},
 		{ id = "viewing", style = "label", lines = 2, -- The Viewing Room
 		  x = 0.57715, y = 0.74085, w = 0.09082, h = 0.06149, cx = 0.62256, cy = 0.77160, mw = 0.08537,
-		  e = { 0.774414, 0.865234, 0.284180, 0.325195 },
+		  e = { 0.517578, 0.608398, 0.278320, 0.319336 },
+		  src = "THE VIEWING\nROOM",
 		  text = {
 			deDE = "DER\nVORFÜHRRAUM",
 			esES = "LA SALA DE\nLA VISIÓN",
@@ -2586,7 +2745,8 @@ ns.Maps = {
 	[308] = { iw = 1024, page = 2, -- Scholomance / The Upper Study
 		{ id = "title", style = "title", en = "Scholomance", area = { 2057 }, -- Scholomance
 		  x = 0.29395, y = 0.03221, w = 0.27734, h = 0.05417, cx = 0.43262, cy = 0.05930, mw = 0.26070,
-		  e = { 0.585938, 0.863281, 0.611328, 0.647461 },
+		  e = { 0.000000, 0.277344, 0.601562, 0.637695 },
+		  src = "SCHOLOMANCE",
 		  text = {
 			koKR = "스칼로맨스",
 			ptBR = "SCOLOMÂNTIA",
@@ -2597,7 +2757,8 @@ ns.Maps = {
 		},
 		{ id = "secrets", style = "label", lines = 2, -- Hall of Secrets
 		  x = 0.74609, y = 0.06296, w = 0.06641, h = 0.06003, cx = 0.77930, cy = 0.09297, mw = 0.06242,
-		  e = { 0.561523, 0.627930, 0.328125, 0.368164 },
+		  e = { 0.080078, 0.146484, 0.322266, 0.362305 },
+		  src = "HALL OF\nSECRETS",
 		  text = {
 			deDE = "HALLE DER\nGEHEIMNISSE",
 			esES = "SALA DE LOS\nSECRETOS",
@@ -2613,7 +2774,8 @@ ns.Maps = {
 		},
 		{ id = "study", style = "label", lines = 2, -- Headmaster's Study
 		  x = 0.54785, y = 0.31625, w = 0.13086, h = 0.06149, cx = 0.61328, cy = 0.34700, mw = 0.12301,
-		  e = { 0.866211, 0.997070, 0.284180, 0.325195 },
+		  e = { 0.609375, 0.740234, 0.278320, 0.319336 },
+		  src = "HEADMASTER'S\nSTUDY",
 		  text = {
 			deDE = "ARBEITSZIMMER\nDES DIREKTORS",
 			esES = "SALA\nRECTORAL",
@@ -2629,7 +2791,8 @@ ns.Maps = {
 		},
 		{ id = "ossuary", style = "label", lines = 2, -- The Great Ossuary
 		  x = 0.27051, y = 0.45974, w = 0.07910, h = 0.06149, cx = 0.31006, cy = 0.49048, mw = 0.07436,
-		  e = { 0.000000, 0.079102, 0.328125, 0.369141 },
+		  e = { 0.741211, 0.820312, 0.278320, 0.319336 },
+		  src = "THE GREAT\nOSSUARY",
 		  text = {
 			deDE = "DAS GROSSE\nOSSUARIUM",
 			esES = "EL GRAN\nOSARIO",
@@ -2645,7 +2808,8 @@ ns.Maps = {
 		},
 		{ id = "damned", style = "label", lines = 2, -- Hall of the Damned
 		  x = 0.84277, y = 0.54612, w = 0.08984, h = 0.05857, cx = 0.88770, cy = 0.57540, mw = 0.08445,
-		  e = { 0.618164, 0.708008, 0.411133, 0.450195 },
+		  e = { 0.619141, 0.708984, 0.363281, 0.402344 },
+		  src = "HALL OF\nTHE DAMNED",
 		  text = {
 			deDE = "HALLE DER\nVERDAMMTEN",
 			esES = "SALA DE LOS\nCONDENADOS",
@@ -2661,7 +2825,8 @@ ns.Maps = {
 		},
 		{ id = "coven", style = "label", lines = 2, -- The Coven
 		  x = 0.62402, y = 0.69107, w = 0.06152, h = 0.05857, cx = 0.65479, cy = 0.72035, mw = 0.05783,
-		  e = { 0.708984, 0.770508, 0.411133, 0.450195 },
+		  e = { 0.709961, 0.771484, 0.363281, 0.402344 },
+		  src = "THE COVEN",
 		  text = {
 			deDE = "DER KOVEN",
 			esES = "EL\nAQUELARRE",
@@ -2679,7 +2844,8 @@ ns.Maps = {
 	[309] = { iw = 1024, page = 2, -- Scholomance / Headmaster's Study
 		{ id = "title", style = "title", en = "Scholomance", area = { 2057 }, -- Scholomance
 		  x = 0.23047, y = 0.05271, w = 0.27637, h = 0.05124, cx = 0.36865, cy = 0.07833, mw = 0.25979,
-		  e = { 0.000000, 0.276367, 0.686523, 0.720703 },
+		  e = { 0.000000, 0.276367, 0.674805, 0.708984 },
+		  src = "SCHOLOMANCE",
 		  text = {
 			koKR = "스칼로맨스",
 			ptBR = "SCOLOMÂNTIA",
@@ -2690,7 +2856,8 @@ ns.Maps = {
 		},
 		{ id = "shadow", style = "label", lines = 2, -- The Shadow Vault
 		  x = 0.69922, y = 0.06296, w = 0.09473, h = 0.05857, cx = 0.74658, cy = 0.09224, mw = 0.08904,
-		  e = { 0.771484, 0.866211, 0.411133, 0.450195 },
+		  e = { 0.772461, 0.867188, 0.363281, 0.402344 },
+		  src = "THE SHADOW\nVAULT",
 		  text = {
 			deDE = "DAS\nSCHATTENGEWÖLBE",
 			esES = "LA CÁMARA DE\nLAS SOMBRAS",
@@ -2706,7 +2873,8 @@ ns.Maps = {
 		},
 		{ id = "barov", style = "label", lines = 2, -- Barov Family Vault
 		  x = 0.79688, y = 0.34846, w = 0.09961, h = 0.05710, cx = 0.84668, cy = 0.37701, mw = 0.09363,
-		  e = { 0.899414, 0.999023, 0.532227, 0.570312 },
+		  e = { 0.899414, 0.999023, 0.484375, 0.522461 },
+		  src = "BAROV FAMILY\nVAULT",
 		  text = {
 			deDE = "GRUFT DER\nFAMILIE BAROV",
 			esES = "CRIPTA DE LA\nFAMILIA BAROV",
@@ -2722,7 +2890,8 @@ ns.Maps = {
 		},
 		{ id = "ravenian", style = "label", lines = 2, -- Vault of the Ravenian
 		  x = 0.53125, y = 0.40703, w = 0.09668, h = 0.06003, cx = 0.57959, cy = 0.43704, mw = 0.09088,
-		  e = { 0.628906, 0.725586, 0.328125, 0.368164 },
+		  e = { 0.147461, 0.244141, 0.322266, 0.362305 },
+		  src = "VAULT OF THE\nRAVENIAN",
 		  text = {
 			deDE = "GEWÖLBE DES\nRAVENIERS",
 			esES = "CÁMARA DEL\nDEVORADOR",
@@ -2738,7 +2907,8 @@ ns.Maps = {
 		},
 		{ id = "laboratory", style = "label", lines = 2, -- The Laboratory
 		  x = 0.45801, y = 0.76720, w = 0.09668, h = 0.06003, cx = 0.50635, cy = 0.79722, mw = 0.09088,
-		  e = { 0.726562, 0.823242, 0.328125, 0.368164 },
+		  e = { 0.245117, 0.341797, 0.322266, 0.362305 },
+		  src = "THE\nLABORATORY",
 		  text = {
 			deDE = "DAS LABOR",
 			esES = "EL\nLABORATORIO",
@@ -2756,7 +2926,8 @@ ns.Maps = {
 	[317] = { iw = 1024, page = 2, -- Stratholme / Crusader's Square
 		{ id = "title", style = "title", en = "Stratholme", area = { 2017, 2279 }, -- Stratholme
 		  x = 0.41406, y = 0.05564, w = 0.22461, h = 0.04978, cx = 0.52637, cy = 0.08126, mw = 0.21113,
-		  e = { 0.764648, 0.989258, 0.756836, 0.790039 },
+		  e = { 0.764648, 0.989258, 0.745117, 0.778320 },
+		  src = "STRATHOLME",
 		  text = {
 			koKR = "스트라솔름",
 			ruRU = "СТРАТХОЛЬМ",
@@ -2766,7 +2937,8 @@ ns.Maps = {
 		},
 		{ id = "crusade", style = "label", -- Crusaders' Square
 		  x = 0.28027, y = 0.18594, w = 0.13379, h = 0.03221, cx = 0.34717, cy = 0.20205, mw = 0.12576,
-		  e = { 0.341797, 0.475586, 0.948242, 0.969727 },
+		  e = { 0.661133, 0.794922, 0.966797, 0.988281 },
+		  src = "CRUSADERS' SQUARE",
 		  text = {
 			deDE = "KREUZZÜGLERPLATZ",
 			esES = "PLAZA DE LOS CRUZADOS",
@@ -2782,7 +2954,8 @@ ns.Maps = {
 		},
 		{ id = "market", style = "label", -- Market Row
 		  x = 0.55859, y = 0.18887, w = 0.09082, h = 0.03367, cx = 0.60400, cy = 0.20571, mw = 0.08537,
-		  e = { 0.168945, 0.259766, 0.948242, 0.970703 },
+		  e = { 0.268555, 0.359375, 0.966797, 0.989258 },
+		  src = "MARKET ROW",
 		  text = {
 			deDE = "MARKTGASSE",
 			esES = "FILA DEL MERCADO",
@@ -2798,7 +2971,8 @@ ns.Maps = {
 		},
 		{ id = "festival", style = "label", -- Festival Lane
 		  x = 0.85449, y = 0.24012, w = 0.09570, h = 0.03514, cx = 0.90234, cy = 0.25769, mw = 0.08996,
-		  e = { 0.903320, 0.999023, 0.921875, 0.945312 },
+		  e = { 0.863281, 0.958984, 0.940430, 0.963867 },
+		  src = "FESTIVAL LANE",
 		  text = {
 			deDE = "FESTSTRASSE",
 			esES = "CALLE DEL FESTIVAL",
@@ -2814,7 +2988,8 @@ ns.Maps = {
 		},
 		{ id = "king", style = "label", -- King's Square
 		  x = 0.63477, y = 0.48170, w = 0.10059, h = 0.03514, cx = 0.68506, cy = 0.49927, mw = 0.09455,
-		  e = { 0.000000, 0.100586, 0.948242, 0.971680 },
+		  e = { 0.000000, 0.100586, 0.966797, 0.990234 },
+		  src = "KING'S SQUARE",
 		  text = {
 			deDE = "KÖNIGSPLATZ",
 			esES = "PLAZA DEL REY",
@@ -2830,7 +3005,8 @@ ns.Maps = {
 		},
 		{ id = "hoard", style = "label", -- The Hoard
 		  x = 0.04395, y = 0.41435, w = 0.08008, h = 0.03367, cx = 0.08398, cy = 0.43119, mw = 0.07527,
-		  e = { 0.260742, 0.340820, 0.948242, 0.970703 },
+		  e = { 0.360352, 0.440430, 0.966797, 0.989258 },
+		  src = "THE HOARD",
 		  text = {
 			deDE = "DER HORT",
 			esES = "EL TESORO OCULTO",
@@ -2846,7 +3022,8 @@ ns.Maps = {
 		},
 		{ id = "throne", style = "label", lines = 2, -- The Crimson Throne
 		  x = 0.23438, y = 0.83309, w = 0.09473, h = 0.05417, cx = 0.28174, cy = 0.86018, mw = 0.08904,
-		  e = { 0.864258, 0.958984, 0.611328, 0.647461 },
+		  e = { 0.278320, 0.373047, 0.601562, 0.637695 },
+		  src = "THE CRIMSON\nTHRONE",
 		  text = {
 			deDE = "DER\nPURPURTHRON",
 			esES = "EL TRONO\nCARMESÍ",
@@ -2864,7 +3041,8 @@ ns.Maps = {
 	[318] = { iw = 1024, page = 2, -- Stratholme / The Gauntlet
 		{ id = "title", style = "title", en = "Stratholme", area = { 2017, 2279 }, -- Stratholme
 		  x = 0.13184, y = 0.81113, w = 0.21680, h = 0.04832, cx = 0.24023, cy = 0.83529, mw = 0.20379,
-		  e = { 0.293945, 0.510742, 0.826172, 0.858398 },
+		  e = { 0.293945, 0.510742, 0.814453, 0.846680 },
+		  src = "STRATHOLME",
 		  text = {
 			koKR = "스트라솔름",
 			ruRU = "СТРАТХОЛЬМ",
@@ -2874,7 +3052,8 @@ ns.Maps = {
 		},
 		{ id = "slaughter", style = "label", -- Slaughter Square
 		  x = 0.38281, y = 0.05124, w = 0.12598, h = 0.03807, cx = 0.44580, cy = 0.07028, mw = 0.11842,
-		  e = { 0.000000, 0.125977, 0.921875, 0.947266 },
+		  e = { 0.833008, 0.958984, 0.912109, 0.937500 },
+		  src = "SLAUGHTER SQUARE",
 		  text = {
 			deDE = "SCHLÄCHTERPLATZ",
 			esES = "PLAZA DEGOLLADERO",
@@ -2890,7 +3069,8 @@ ns.Maps = {
 		},
 		{ id = "gauntlet", style = "label", lines = 2, -- The Gauntlet
 		  x = 0.60645, y = 0.34114, w = 0.07617, h = 0.05417, cx = 0.64453, cy = 0.36823, mw = 0.07160,
-		  e = { 0.000000, 0.076172, 0.649414, 0.685547 },
+		  e = { 0.374023, 0.450195, 0.601562, 0.637695 },
+		  src = "THE\nGAUNTLET",
 		  text = {
 			deDE = "DER\nSPIESSRUTENLAUF",
 			esES = "EL\nGUANTELETE",
@@ -2906,7 +3086,8 @@ ns.Maps = {
 		},
 		{ id = "elders", style = "label", -- Elders' Square
 		  x = 0.52051, y = 0.68082, w = 0.11133, h = 0.03807, cx = 0.57617, cy = 0.69985, mw = 0.10465,
-		  e = { 0.126953, 0.238281, 0.921875, 0.947266 },
+		  e = { 0.000000, 0.111328, 0.940430, 0.965820 },
+		  src = "ELDERS' SQUARE",
 		  text = {
 			deDE = "ÄLTESTENPLATZ",
 			esES = "PLAZA DE LOS ANCESTROS",
@@ -2924,7 +3105,8 @@ ns.Maps = {
 	[233] = { iw = 1024, page = 2, -- Zul'Gurub / -
 		{ id = "title", style = "title", en = "Zul'Gurub", area = { 19, 1977, 16129 }, -- Zul'Gurub
 		  x = 0.65820, y = 0.04392, w = 0.19824, h = 0.05124, cx = 0.75732, cy = 0.06955, mw = 0.18635,
-		  e = { 0.277344, 0.475586, 0.686523, 0.720703 },
+		  e = { 0.277344, 0.475586, 0.674805, 0.708984 },
+		  src = "ZUL'GURUB",
 		  text = {
 			frFR = "ZUL’GURUB",
 			koKR = "줄구룹",
@@ -2935,7 +3117,8 @@ ns.Maps = {
 		},
 		{ id = "devil", style = "label", lines = 2, -- The Devil's Terrace
 		  x = 0.27246, y = 0.13616, w = 0.07910, h = 0.05417, cx = 0.31201, cy = 0.16325, mw = 0.07436,
-		  e = { 0.077148, 0.156250, 0.649414, 0.685547 },
+		  e = { 0.451172, 0.530273, 0.601562, 0.637695 },
+		  src = "THE DEVIL'S\nTERRACE",
 		  text = {
 			deDE = "DIE TERRASSE\nDES TEUFELS",
 			esES = "EL ALTAR\nDEMONIACO",
@@ -2951,7 +3134,8 @@ ns.Maps = {
 		},
 		{ id = "bethekk", style = "label", lines = 2, en = "Temple of Bethekk", area = { 3382 }, -- Temple of Bethekk
 		  x = 0.43848, y = 0.12152, w = 0.07715, h = 0.05124, cx = 0.47705, cy = 0.14714, mw = 0.07252,
-		  e = { 0.476562, 0.553711, 0.686523, 0.720703 },
+		  e = { 0.476562, 0.553711, 0.674805, 0.708984 },
+		  src = "TEMPLE OF\nBETHEKK",
 		  text = {
 			deDE = "TEMPEL VON\nBETHEKK",
 			esES = "TEMPLO DE\nBETHEKK",
@@ -2967,7 +3151,8 @@ ns.Maps = {
 		},
 		{ id = "cache", style = "label", lines = 2, -- The Cache of Madness
 		  x = 0.62207, y = 0.36603, w = 0.09082, h = 0.05271, cx = 0.66748, cy = 0.39239, mw = 0.08537,
-		  e = { 0.157227, 0.248047, 0.649414, 0.684570 },
+		  e = { 0.000000, 0.090820, 0.638672, 0.673828 },
+		  src = "THE CACHE\nOF MADNESS",
 		  text = {
 			deDE = "DER HORT DES\nWAHNSINNS",
 			esES = "EL EXTREMO\nDE LA LOCURA",
@@ -2983,7 +3168,8 @@ ns.Maps = {
 		},
 		{ id = "coil", style = "label", en = "The Coil", area = { 3377 }, -- The Coil
 		  x = 0.47168, y = 0.46266, w = 0.06641, h = 0.03514, cx = 0.50488, cy = 0.48023, mw = 0.06242,
-		  e = { 0.101562, 0.167969, 0.948242, 0.971680 },
+		  e = { 0.101562, 0.167969, 0.966797, 0.990234 },
+		  src = "THE COIL",
 		  text = {
 			deDE = "DIE WINDUNG",
 			esES = "EL SERPENTEO",
@@ -2999,7 +3185,8 @@ ns.Maps = {
 		},
 		{ id = "mandokir", style = "label", lines = 2, -- Mandokir's Domain
 		  x = 0.55957, y = 0.84041, w = 0.09180, h = 0.05271, cx = 0.60547, cy = 0.86676, mw = 0.08629,
-		  e = { 0.249023, 0.340820, 0.649414, 0.684570 },
+		  e = { 0.091797, 0.183594, 0.638672, 0.673828 },
+		  src = "MANDOKIR'S\nDOMAIN",
 		  text = {
 			deDE = "MANDOKIRS\nREICH",
 			esES = "DOMINIOS DE\nMANDOKIR",
@@ -3017,7 +3204,8 @@ ns.Maps = {
 	[248] = { iw = 1024, page = 2, -- Onyxia's Lair / -
 		{ id = "title", style = "title", en = "Onyxia's Lair", area = { 2159 }, -- Onyxia's Lair
 		  x = 0.37500, y = 0.03514, w = 0.26562, h = 0.04685, cx = 0.50781, cy = 0.05857, mw = 0.24969,
-		  e = { 0.000000, 0.265625, 0.860352, 0.891602 },
+		  e = { 0.000000, 0.265625, 0.848633, 0.879883 },
+		  src = "ONYXIA'S LAIR",
 		  text = {
 			deDE = "ONYXIAS HORT",
 			esES = "GUARIDA DE ONYXIA",
@@ -3035,7 +3223,8 @@ ns.Maps = {
 	[247] = { iw = 1024, page = 2, -- Ruins of Ahn'Qiraj / -
 		{ id = "title", style = "title", en = "Ruins of Ahn'Qiraj", area = { 3429, 3454 }, -- Ruins of Ahn'Qiraj
 		  x = 0.31250, y = 0.03221, w = 0.38184, h = 0.06003, cx = 0.50342, cy = 0.06223, mw = 0.35893,
-		  e = { 0.000000, 0.381836, 0.370117, 0.410156 },
+		  e = { 0.342773, 0.724609, 0.322266, 0.362305 },
+		  src = "RUINS OF AHN'QIRAJ",
 		  text = {
 			deDE = "RUINEN VON AHN'QIRAJ",
 			esES = "RUINAS DE AHN'QIRAJ",
@@ -3051,7 +3240,8 @@ ns.Maps = {
 		},
 		{ id = "scarab", style = "label", lines = 2, en = "Scarab Terrace", area = { 3448 }, -- Scarab Terrace
 		  x = 0.48242, y = 0.15227, w = 0.06543, h = 0.05564, cx = 0.51514, cy = 0.18009, mw = 0.06150,
-		  e = { 0.341797, 0.407227, 0.572266, 0.609375 },
+		  e = { 0.649414, 0.714844, 0.524414, 0.561523 },
+		  src = "SCARAB\nTERRACE",
 		  text = {
 			deDE = "SKARABÄUSTERRASSE",
 			esES = "BANCAL DEL\nESCARABAJO",
@@ -3067,7 +3257,8 @@ ns.Maps = {
 		},
 		{ id = "reservoir", style = "label", lines = 2, en = "The Reservoir", area = { 3450 }, -- The Reservoir
 		  x = 0.35547, y = 0.24890, w = 0.07910, h = 0.06149, cx = 0.39502, cy = 0.27965, mw = 0.07436,
-		  e = { 0.080078, 0.159180, 0.328125, 0.369141 },
+		  e = { 0.821289, 0.900391, 0.278320, 0.319336 },
+		  src = "THE\nRESERVOIR",
 		  text = {
 			deDE = "DAS\nRESERVOIR",
 			esES = "LA PRESA",
@@ -3083,7 +3274,8 @@ ns.Maps = {
 		},
 		{ id = "general", style = "label", lines = 2, en = "General's Terrace", area = { 3449 }, -- General's Terrace
 		  x = 0.54199, y = 0.55783, w = 0.07715, h = 0.05564, cx = 0.58057, cy = 0.58565, mw = 0.07252,
-		  e = { 0.408203, 0.485352, 0.572266, 0.609375 },
+		  e = { 0.715820, 0.792969, 0.524414, 0.561523 },
+		  src = "GENERAL'S\nTERRACE",
 		  text = {
 			deDE = "TERRASSE DES\nGENERALS",
 			esES = "BANCAL DEL\nGENERAL",
@@ -3099,7 +3291,8 @@ ns.Maps = {
 		},
 		{ id = "watchers", style = "label", lines = 2, en = "Watchers' Terrace", area = { 3453 }, -- Watchers' Terrace
 		  x = 0.28906, y = 0.67936, w = 0.07910, h = 0.05564, cx = 0.32861, cy = 0.70717, mw = 0.07436,
-		  e = { 0.486328, 0.565430, 0.572266, 0.609375 },
+		  e = { 0.793945, 0.873047, 0.524414, 0.561523 },
+		  src = "WATCHERS'\nTERRACE",
 		  text = {
 			deDE = "TERRASSE\nDER WÄCHTER",
 			esES = "BANCAL DE LOS\nOTEADORES",
@@ -3115,7 +3308,8 @@ ns.Maps = {
 		},
 		{ id = "hatchery", style = "label", lines = 2, en = "The Hatchery", area = { 3451 }, -- The Hatchery
 		  x = 0.75781, y = 0.60908, w = 0.07324, h = 0.05271, cx = 0.79443, cy = 0.63543, mw = 0.06885,
-		  e = { 0.341797, 0.415039, 0.649414, 0.684570 },
+		  e = { 0.184570, 0.257812, 0.638672, 0.673828 },
+		  src = "THE\nHATCHERY",
 		  text = {
 			deDE = "DIE\nBRUTSTÄTTE",
 			esES = "EL CRIADERO",
@@ -3131,7 +3325,8 @@ ns.Maps = {
 		},
 		{ id = "comb", style = "label", en = "The Comb", area = { 3452 }, -- The Comb
 		  x = 0.63770, y = 0.83016, w = 0.07422, h = 0.04100, cx = 0.67480, cy = 0.85066, mw = 0.06977,
-		  e = { 0.264648, 0.338867, 0.892578, 0.919922 },
+		  e = { 0.798828, 0.873047, 0.880859, 0.908203 },
+		  src = "THE COMB",
 		  text = {
 			deDE = "DIE WABENKAMMER",
 			esES = "EL PANAL",
@@ -3149,7 +3344,8 @@ ns.Maps = {
 	[319] = { iw = 1024, page = 2, -- Temple of Ahn'Qiraj / The Hive Undergrounds
 		{ id = "title", style = "title", en = "Temple of Ahn'Qiraj", area = { 16076 }, -- Temple of Ahn'Qiraj
 		  x = 0.30859, y = 0.04246, w = 0.39746, h = 0.05857, cx = 0.50732, cy = 0.07174, mw = 0.37361,
-		  e = { 0.000000, 0.397461, 0.452148, 0.491211 },
+		  e = { 0.000000, 0.397461, 0.404297, 0.443359 },
+		  src = "TEMPLE OF AHN'QIRAJ",
 		  text = {
 			deDE = "TEMPEL VON AHN'QIRAJ",
 			esES = "TEMPLO DE AHN'QIRAJ",
@@ -3167,7 +3363,8 @@ ns.Maps = {
 	[320] = { iw = 1024, page = 2, -- Temple of Ahn'Qiraj / The Temple Gates
 		{ id = "title", style = "title", en = "Temple of Ahn'Qiraj", area = { 16076 }, -- Temple of Ahn'Qiraj
 		  x = 0.30859, y = 0.04246, w = 0.39746, h = 0.05857, cx = 0.50732, cy = 0.07174, mw = 0.37361,
-		  e = { 0.398438, 0.795898, 0.452148, 0.491211 },
+		  e = { 0.398438, 0.795898, 0.404297, 0.443359 },
+		  src = "TEMPLE OF AHN'QIRAJ",
 		  text = {
 			deDE = "TEMPEL VON AHN'QIRAJ",
 			esES = "TEMPLO DE AHN'QIRAJ",
@@ -3185,7 +3382,8 @@ ns.Maps = {
 	[321] = { iw = 1024, page = 2, -- Temple of Ahn'Qiraj / Vault of C'Thun
 		{ id = "title", style = "title", en = "Temple of Ahn'Qiraj", area = { 16076 }, -- Temple of Ahn'Qiraj
 		  x = 0.30859, y = 0.04246, w = 0.39746, h = 0.05857, cx = 0.50732, cy = 0.07174, mw = 0.37361,
-		  e = { 0.000000, 0.397461, 0.492188, 0.531250 },
+		  e = { 0.000000, 0.397461, 0.444336, 0.483398 },
+		  src = "TEMPLE OF AHN'QIRAJ",
 		  text = {
 			deDE = "TEMPEL VON AHN'QIRAJ",
 			esES = "TEMPLO DE AHN'QIRAJ",
@@ -3203,7 +3401,8 @@ ns.Maps = {
 	[162] = { iw = 1024, page = 2, -- Naxxramas / The Construct Quarter
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.42383, y = 0.86969, w = 0.21094, h = 0.05124, cx = 0.52930, cy = 0.89531, mw = 0.19828,
-		  e = { 0.554688, 0.765625, 0.686523, 0.720703 },
+		  e = { 0.554688, 0.765625, 0.674805, 0.708984 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3213,7 +3412,8 @@ ns.Maps = {
 		},
 		{ id = "halls", style = "label", lines = 2, -- The Halls of Reanimation
 		  x = 0.16504, y = 0.21376, w = 0.09961, h = 0.06881, cx = 0.21484, cy = 0.24817, mw = 0.09363,
-		  e = { 0.452148, 0.551758, 0.189453, 0.235352 },
+		  e = { 0.570312, 0.669922, 0.183594, 0.229492 },
+		  src = "THE HALLS OF\nREANIMATION",
 		  text = {
 			deDE = "DIE HALLEN DER\nWIEDERBELEBUNG",
 			esES = "LAS SALAS DE\nLA REANIMACIÓN",
@@ -3229,7 +3429,8 @@ ns.Maps = {
 		},
 		{ id = "outer", style = "label", -- The Outer Ring
 		  x = 0.44531, y = 0.28258, w = 0.11035, h = 0.03953, cx = 0.50049, cy = 0.30234, mw = 0.10373,
-		  e = { 0.786133, 0.896484, 0.892578, 0.918945 },
+		  e = { 0.619141, 0.729492, 0.912109, 0.938477 },
+		  src = "THE OUTER RING",
 		  text = {
 			deDE = "DER ÄUSSERE RING",
 			esES = "EL ANILLO EXTERIOR",
@@ -3246,6 +3447,7 @@ ns.Maps = {
 		{ id = "arach", style = "label", lines = 2, -- The Arachnid Quarter
 		  x = 0.72949, y = 0.18594, w = 0.12109, h = 0.09956, cx = 0.79004, cy = 0.23572, mw = 0.11383,
 		  e = { 0.601562, 0.722656, 0.000000, 0.066406 },
+		  src = "THE ARACHNID\nQUARTER",
 		  text = {
 			deDE = "DAS\nARACHNIDENVIERTEL",
 			esES = "EL ARRABAL\nARÁCNIDO",
@@ -3261,7 +3463,8 @@ ns.Maps = {
 		},
 		{ id = "construct", style = "label", lines = 2, -- The Construct Quarter
 		  x = 0.64941, y = 0.57540, w = 0.13867, h = 0.05271, cx = 0.71875, cy = 0.60176, mw = 0.13035,
-		  e = { 0.416016, 0.554688, 0.649414, 0.684570 },
+		  e = { 0.258789, 0.397461, 0.638672, 0.673828 },
+		  src = "THE CONSTRUCT\nQUARTER",
 		  text = {
 			deDE = "DAS\nKONSTRUKTVIERTEL",
 			esES = "EL ARRABAL DE\nLOS ENSAMBLAJES",
@@ -3277,7 +3480,8 @@ ns.Maps = {
 		},
 		{ id = "center", style = "label", -- Center
 		  x = 0.70605, y = 0.78184, w = 0.09277, h = 0.04832, cx = 0.75244, cy = 0.80600, mw = 0.08721,
-		  e = { 0.511719, 0.604492, 0.826172, 0.858398 },
+		  e = { 0.511719, 0.604492, 0.814453, 0.846680 },
+		  src = "CENTER",
 		  text = {
 			koKR = "중앙", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -3286,6 +3490,7 @@ ns.Maps = {
 		{ id = "military", style = "label", lines = 2, -- The Military Quarter
 		  x = 0.22266, y = 0.85066, w = 0.11133, h = 0.09956, cx = 0.27832, cy = 0.90044, mw = 0.10465,
 		  e = { 0.723633, 0.834961, 0.000000, 0.066406 },
+		  src = "THE MILITARY\nQUARTER",
 		  text = {
 			deDE = "DAS\nMILITÄRVIERTEL",
 			esES = "EL ARRABAL\nMILITAR",
@@ -3303,7 +3508,8 @@ ns.Maps = {
 	[163] = { iw = 1024, page = 2, -- Naxxramas / The Arachnid Quarter
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.42383, y = 0.86969, w = 0.21094, h = 0.05124, cx = 0.52930, cy = 0.89531, mw = 0.19828,
-		  e = { 0.766602, 0.977539, 0.686523, 0.720703 },
+		  e = { 0.766602, 0.977539, 0.674805, 0.708984 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3313,7 +3519,8 @@ ns.Maps = {
 		},
 		{ id = "construct", style = "label", lines = 2, -- The Construct Quarter
 		  x = 0.11230, y = 0.15227, w = 0.18066, h = 0.07467, cx = 0.20264, cy = 0.18960, mw = 0.16982,
-		  e = { 0.000000, 0.180664, 0.138672, 0.188477 },
+		  e = { 0.567383, 0.748047, 0.079102, 0.128906 },
+		  src = "THE CONSTRUCT\nQUARTER",
 		  text = {
 			deDE = "DAS\nKONSTRUKTVIERTEL",
 			esES = "EL ARRABAL DE\nLOS ENSAMBLAJES",
@@ -3329,7 +3536,8 @@ ns.Maps = {
 		},
 		{ id = "maexxna", style = "label", -- Maexxna's Nest
 		  x = 0.71484, y = 0.18448, w = 0.11523, h = 0.03807, cx = 0.77246, cy = 0.20351, mw = 0.10832,
-		  e = { 0.239258, 0.354492, 0.921875, 0.947266 },
+		  e = { 0.112305, 0.227539, 0.940430, 0.965820 },
+		  src = "MAEXXNA'S NEST",
 		  text = {
 			deDE = "MAEXXNAS NEST",
 			esES = "NIDO DE MAEXXNA",
@@ -3345,7 +3553,8 @@ ns.Maps = {
 		},
 		{ id = "outer", style = "label", lines = 2, -- The Outer Ring
 		  x = 0.52930, y = 0.33675, w = 0.08496, h = 0.05271, cx = 0.57178, cy = 0.36310, mw = 0.07986,
-		  e = { 0.555664, 0.640625, 0.649414, 0.684570 },
+		  e = { 0.398438, 0.483398, 0.638672, 0.673828 },
+		  src = "THE OUTER\nRING",
 		  text = {
 			deDE = "DER ÄUSSERE\nRING",
 			esES = "EL ANILLO\nEXTERIOR",
@@ -3361,7 +3570,8 @@ ns.Maps = {
 		},
 		{ id = "center", style = "label", -- Center
 		  x = 0.21387, y = 0.80381, w = 0.09277, h = 0.04978, cx = 0.26025, cy = 0.82870, mw = 0.08721,
-		  e = { 0.000000, 0.092773, 0.791992, 0.825195 },
+		  e = { 0.000000, 0.092773, 0.780273, 0.813477 },
+		  src = "CENTER",
 		  text = {
 			koKR = "중앙", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -3369,7 +3579,8 @@ ns.Maps = {
 		},
 		{ id = "plague", style = "label", lines = 2, -- The Plague Quarter
 		  x = 0.69434, y = 0.79356, w = 0.14453, h = 0.07613, cx = 0.76660, cy = 0.83163, mw = 0.13586,
-		  e = { 0.780273, 0.924805, 0.079102, 0.129883 },
+		  e = { 0.421875, 0.566406, 0.079102, 0.129883 },
+		  src = "THE PLAGUE\nQUARTER",
 		  text = {
 			deDE = "DAS\nSEUCHENVIERTEL",
 			esES = "EL ARRABAL\nDE LA PESTE",
@@ -3387,7 +3598,8 @@ ns.Maps = {
 	[164] = { iw = 1024, page = 2, -- Naxxramas / The Military Quarter
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.42383, y = 0.86969, w = 0.21094, h = 0.05124, cx = 0.52930, cy = 0.89531, mw = 0.19828,
-		  e = { 0.000000, 0.210938, 0.721680, 0.755859 },
+		  e = { 0.000000, 0.210938, 0.709961, 0.744141 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3397,7 +3609,8 @@ ns.Maps = {
 		},
 		{ id = "construct", style = "label", lines = 2, -- The Construct Quarter
 		  x = 0.24121, y = 0.08638, w = 0.18066, h = 0.07028, cx = 0.33154, cy = 0.12152, mw = 0.16982,
-		  e = { 0.706055, 0.886719, 0.138672, 0.185547 },
+		  e = { 0.633789, 0.814453, 0.132812, 0.179688 },
+		  src = "THE CONSTRUCT\nQUARTER",
 		  text = {
 			deDE = "DAS\nKONSTRUKTVIERTEL",
 			esES = "EL ARRABAL DE\nLOS ENSAMBLAJES",
@@ -3413,7 +3626,8 @@ ns.Maps = {
 		},
 		{ id = "center", style = "label", -- Center
 		  x = 0.66797, y = 0.13909, w = 0.09570, h = 0.04539, cx = 0.71582, cy = 0.16179, mw = 0.08996,
-		  e = { 0.266602, 0.362305, 0.860352, 0.890625 },
+		  e = { 0.266602, 0.362305, 0.848633, 0.878906 },
+		  src = "CENTER",
 		  text = {
 			koKR = "중앙", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -3421,7 +3635,8 @@ ns.Maps = {
 		},
 		{ id = "outer", style = "label", lines = 2, -- The Outer Ring
 		  x = 0.44141, y = 0.61347, w = 0.08301, h = 0.04978, cx = 0.48291, cy = 0.63836, mw = 0.07803,
-		  e = { 0.093750, 0.176758, 0.791992, 0.825195 },
+		  e = { 0.093750, 0.176758, 0.780273, 0.813477 },
+		  src = "THE OUTER\nRING",
 		  text = {
 			deDE = "DER ÄUSSERE\nRING",
 			esES = "EL ANILLO\nEXTERIOR",
@@ -3437,7 +3652,8 @@ ns.Maps = {
 		},
 		{ id = "horsemen", style = "label", lines = 2, -- The Horsemen's Assembly
 		  x = 0.14551, y = 0.66618, w = 0.15039, h = 0.05271, cx = 0.22070, cy = 0.69253, mw = 0.14137,
-		  e = { 0.641602, 0.791992, 0.649414, 0.684570 },
+		  e = { 0.484375, 0.634766, 0.638672, 0.673828 },
+		  src = "THE HORSEMEN'S\nASSEMBLY",
 		  text = {
 			deDE = "DAS\nREITERKONZIL",
 			esES = "LA ASAMBLEA DE\nLOS JINETES",
@@ -3453,7 +3669,8 @@ ns.Maps = {
 		},
 		{ id = "plague", style = "label", lines = 2, -- The Plague Quarter
 		  x = 0.70215, y = 0.68814, w = 0.14453, h = 0.06881, cx = 0.77441, cy = 0.72255, mw = 0.13586,
-		  e = { 0.552734, 0.697266, 0.189453, 0.235352 },
+		  e = { 0.670898, 0.815430, 0.183594, 0.229492 },
+		  src = "THE PLAGUE\nQUARTER",
 		  text = {
 			deDE = "DAS\nSEUCHENVIERTEL",
 			esES = "EL ARRABAL\nDE LA PESTE",
@@ -3471,7 +3688,8 @@ ns.Maps = {
 	[165] = { iw = 1024, page = 2, -- Naxxramas / The Plague Quarter
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.42383, y = 0.86969, w = 0.21094, h = 0.05124, cx = 0.52930, cy = 0.89531, mw = 0.19828,
-		  e = { 0.211914, 0.422852, 0.721680, 0.755859 },
+		  e = { 0.211914, 0.422852, 0.709961, 0.744141 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3481,7 +3699,8 @@ ns.Maps = {
 		},
 		{ id = "arach", style = "label", lines = 2, -- The Arachnid Quarter
 		  x = 0.57520, y = 0.08053, w = 0.17090, h = 0.07467, cx = 0.66064, cy = 0.11786, mw = 0.16064,
-		  e = { 0.181641, 0.352539, 0.138672, 0.188477 },
+		  e = { 0.749023, 0.919922, 0.079102, 0.128906 },
+		  src = "THE ARACHNID\nQUARTER",
 		  text = {
 			deDE = "DAS\nARACHNIDENVIERTEL",
 			esES = "EL ARRABAL\nARÁCNIDO",
@@ -3497,7 +3716,8 @@ ns.Maps = {
 		},
 		{ id = "center", style = "label", -- Center
 		  x = 0.25293, y = 0.16105, w = 0.09375, h = 0.04392, cx = 0.29980, cy = 0.18302, mw = 0.08812,
-		  e = { 0.715820, 0.809570, 0.860352, 0.889648 },
+		  e = { 0.239258, 0.333008, 0.880859, 0.910156 },
+		  src = "CENTER",
 		  text = {
 			koKR = "중앙", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -3505,7 +3725,8 @@ ns.Maps = {
 		},
 		{ id = "necrotic", style = "label", lines = 2, -- The Necrotic Vault
 		  x = 0.70605, y = 0.34407, w = 0.11133, h = 0.05271, cx = 0.76172, cy = 0.37042, mw = 0.10465,
-		  e = { 0.792969, 0.904297, 0.649414, 0.684570 },
+		  e = { 0.635742, 0.747070, 0.638672, 0.673828 },
+		  src = "THE NECROTIC\nVAULT",
 		  text = {
 			deDE = "DIE NEKROTISCHE\nKAMMER",
 			esES = "LA CRIPTA\nNECRÓTICA",
@@ -3521,7 +3742,8 @@ ns.Maps = {
 		},
 		{ id = "outer", style = "label", lines = 2, -- The Outer Ring
 		  x = 0.48340, y = 0.52123, w = 0.08301, h = 0.05271, cx = 0.52490, cy = 0.54758, mw = 0.07803,
-		  e = { 0.905273, 0.988281, 0.649414, 0.684570 },
+		  e = { 0.748047, 0.831055, 0.638672, 0.673828 },
+		  src = "THE OUTER\nRING",
 		  text = {
 			deDE = "DER ÄUSSERE\nRING",
 			esES = "EL ANILLO\nEXTERIOR",
@@ -3537,7 +3759,8 @@ ns.Maps = {
 		},
 		{ id = "military", style = "label", lines = 2, -- The Military Quarter
 		  x = 0.13477, y = 0.68668, w = 0.15918, h = 0.07174, cx = 0.21436, cy = 0.72255, mw = 0.14963,
-		  e = { 0.545898, 0.705078, 0.138672, 0.186523 },
+		  e = { 0.362305, 0.521484, 0.132812, 0.180664 },
+		  src = "THE MILITARY\nQUARTER",
 		  text = {
 			deDE = "DAS\nMILITÄRVIERTEL",
 			esES = "EL ARRABAL\nMILITAR",
@@ -3555,7 +3778,8 @@ ns.Maps = {
 	[166] = { iw = 1024, page = 2, -- Naxxramas / The Lower Necropolis
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.42383, y = 0.86969, w = 0.21094, h = 0.05124, cx = 0.52930, cy = 0.89531, mw = 0.19828,
-		  e = { 0.423828, 0.634766, 0.721680, 0.755859 },
+		  e = { 0.423828, 0.634766, 0.709961, 0.744141 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3566,6 +3790,7 @@ ns.Maps = {
 		{ id = "construct", style = "label", -- The Construct Quarter
 		  x = 0.09668, y = 0.23719, w = 0.16699, h = 0.11420, cx = 0.18018, cy = 0.29429, mw = 0.15697,
 		  e = { 0.136719, 0.303711, 0.000000, 0.076172 },
+		  src = "THE CONSTRUCT QUARTER",
 		  text = {
 			deDE = "DAS KONSTRUKTVIERTEL",
 			esES = "EL ARRABAL DE LOS ENSAMBLAJES",
@@ -3582,6 +3807,7 @@ ns.Maps = {
 		{ id = "arach", style = "label", -- The Arachnid Quarter
 		  x = 0.80664, y = 0.21669, w = 0.15527, h = 0.11420, cx = 0.88428, cy = 0.27379, mw = 0.14596,
 		  e = { 0.304688, 0.459961, 0.000000, 0.076172 },
+		  src = "THE ARACHNID QUARTER",
 		  text = {
 			deDE = "DAS ARACHNIDENVIERTEL",
 			esES = "EL ARRABAL ARÁCNIDO",
@@ -3598,6 +3824,7 @@ ns.Maps = {
 		{ id = "military", style = "label", -- The Military Quarter
 		  x = 0.11816, y = 0.70717, w = 0.13965, h = 0.11127, cx = 0.18799, cy = 0.76281, mw = 0.13127,
 		  e = { 0.460938, 0.600586, 0.000000, 0.074219 },
+		  src = "THE MILITARY QUARTER",
 		  text = {
 			deDE = "DAS MILITÄRVIERTEL",
 			esES = "EL ARRABAL MILITAR",
@@ -3614,6 +3841,7 @@ ns.Maps = {
 		{ id = "plague", style = "label", -- The Plague Quarter
 		  x = 0.74219, y = 0.80673, w = 0.13574, h = 0.11713, cx = 0.81006, cy = 0.86530, mw = 0.12760,
 		  e = { 0.000000, 0.135742, 0.000000, 0.078125 },
+		  src = "THE PLAGUE QUARTER",
 		  text = {
 			deDE = "DAS SEUCHENVIERTEL",
 			esES = "EL ARRABAL DE LA PESTE",
@@ -3631,7 +3859,8 @@ ns.Maps = {
 	[167] = { iw = 1024, page = 2, -- Naxxramas / The Upper Necropolis
 		{ id = "title", style = "title", en = "Naxxramas", area = { 3456, 16394 }, -- Naxxramas
 		  x = 0.63672, y = 0.14202, w = 0.22949, h = 0.04978, cx = 0.75146, cy = 0.16691, mw = 0.21572,
-		  e = { 0.177734, 0.407227, 0.791992, 0.825195 },
+		  e = { 0.177734, 0.407227, 0.780273, 0.813477 },
+		  src = "NAXXRAMAS",
 		  text = {
 			koKR = "낙스라마스",
 			ruRU = "НАКСРАМАС",
@@ -3641,7 +3870,8 @@ ns.Maps = {
 		},
 		{ id = "kel", style = "label", lines = 2, -- Kel'Thuzad's Chamber
 		  x = 0.33691, y = 0.06589, w = 0.09473, h = 0.05124, cx = 0.38428, cy = 0.09151, mw = 0.08904,
-		  e = { 0.635742, 0.730469, 0.721680, 0.755859 },
+		  e = { 0.635742, 0.730469, 0.709961, 0.744141 },
+		  src = "KEL'THUZAD'S\nCHAMBER",
 		  text = {
 			deDE = "KEL'THUZADS\nGEMÄCHER",
 			esES = "CÁMARA DE\nKEL'THUZAD",
@@ -3657,7 +3887,8 @@ ns.Maps = {
 		},
 		{ id = "sapph", style = "label", -- Sapphiron's Lair
 		  x = 0.51074, y = 0.45242, w = 0.12012, h = 0.03807, cx = 0.57080, cy = 0.47145, mw = 0.11291,
-		  e = { 0.355469, 0.475586, 0.921875, 0.947266 },
+		  e = { 0.228516, 0.348633, 0.940430, 0.965820 },
+		  src = "SAPPHIRON'S LAIR",
 		  text = {
 			deDE = "SAPHIRONS HORT",
 			esES = "SALA VERMIS GÉLIDA",
@@ -3675,7 +3906,8 @@ ns.Maps = {
 	[2959] = { iw = 1024, page = 2, -- City of Dalaran / City of Dalaran
 		{ id = "title", style = "title", en = "City of Dalaran", area = { 16544, 16560 }, -- City of Dalaran
 		  x = 0.63281, y = 0.08785, w = 0.25293, h = 0.05124, cx = 0.75928, cy = 0.11347, mw = 0.23775,
-		  e = { 0.731445, 0.984375, 0.721680, 0.755859 },
+		  e = { 0.731445, 0.984375, 0.709961, 0.744141 },
+		  src = "CITY OF DALARAN",
 		  text = {
 			deDE = "DALARAN",
 			esES = "CIUDAD DE DALARAN",
@@ -3690,7 +3922,8 @@ ns.Maps = {
 		},
 		{ id = "citadel", style = "label", lines = 2, -- The Violet Citadel
 		  x = 0.39355, y = 0.16691, w = 0.12695, h = 0.07028, cx = 0.45703, cy = 0.20205, mw = 0.11934,
-		  e = { 0.000000, 0.126953, 0.189453, 0.236328 },
+		  e = { 0.815430, 0.942383, 0.132812, 0.179688 },
+		  src = "THE\nVIOLET CITADEL",
 		  text = {
 			deDE = "DIE VIOLETTE\nZITADELLE",
 			esES = "LA CIUDADELA\nVIOLETA",
@@ -3704,9 +3937,43 @@ ns.Maps = {
 			zhTW = "紫羅蘭城塞",
 		},
 		},
+		{ id = "atrium", style = "label", lines = 2, -- The Atrium of Fortune
+		  x = 0.35254, y = 0.40410, w = 0.08887, h = 0.05564, cx = 0.39697, cy = 0.43192, mw = 0.08354,
+		  e = { 0.874023, 0.962891, 0.524414, 0.561523 },
+		  src = "THE ATRIUM OF\nFORTUNE",
+		  text = {
+			deDE = "DAS ATRIUM\nDES GLÜCKS",
+			esES = "CLAUSTRO DE\nLA FORTUNA",
+			esMX = "EL ATRIO DE\nLA FORTUNA",
+			frFR = "L’ATRIUM DE\nLA FORTUNE",
+			koKR = "행운의\n안뜰",
+			ptBR = "ÁTRIO DA\nFORTUNA",
+			ruRU = "АТРИУМ\nСУДЬБЫ",
+			zhCN = "命运中庭",
+			zhTW = "機運中庭",
+		},
+		},
+		{ id = "magus", style = "label", lines = 2, -- Magus Commerce Exchange
+		  x = 0.60645, y = 0.39531, w = 0.13281, h = 0.05857, cx = 0.67285, cy = 0.42460, mw = 0.12484,
+		  e = { 0.398438, 0.531250, 0.444336, 0.483398 },
+		  src = "MAGUS COMMERCE\nEXCHANGE",
+		  text = {
+			deDE = "HANDELSMARKT\nDER MAGIER",
+			esES = "MERCADO\nDE MAGOS",
+			esMX = "MERCADO\nDE MAGOS",
+			frFR = "LA HALLE\nDES MAGES",
+			itIT = "DISTRETTO DEI\nCOMMERCIANTI",
+			koKR = "마법사\n교역소",
+			ptBR = "ÁREA COMERCIAL\nMAGUS",
+			ruRU = "ТОРГОВАЯ ПАЛАТА\nВОЛШЕБНИКОВ",
+			zhCN = "魔法商业区",
+			zhTW = "魔導師\n貿易區",
+		},
+		},
 		{ id = "runeweaver", style = "label", lines = 2, -- Runeweaver Square
-		  x = 0.51660, y = 0.49488, w = 0.11035, h = 0.06735, cx = 0.57178, cy = 0.52855, mw = 0.10373,
-		  e = { 0.125977, 0.236328, 0.237305, 0.282227 },
+		  x = 0.53027, y = 0.51391, w = 0.10547, h = 0.06296, cx = 0.58301, cy = 0.54539, mw = 0.09914,
+		  e = { 0.103516, 0.208984, 0.278320, 0.320312 },
+		  src = "RUNEWEAVER\nSQUARE",
 		  text = {
 			deDE = "DER\nRUNENWEBERPLATZ",
 			esES = "PLAZA\nTEJERRUNA",
@@ -3721,8 +3988,9 @@ ns.Maps = {
 		},
 		},
 		{ id = "eventide", style = "label", lines = 2, en = "The Eventide", area = { 17824 }, -- The Eventide
-		  x = 0.33301, y = 0.52416, w = 0.08105, h = 0.06735, cx = 0.37354, cy = 0.55783, mw = 0.07619,
-		  e = { 0.237305, 0.318359, 0.237305, 0.282227 },
+		  x = 0.33594, y = 0.52416, w = 0.07129, h = 0.06003, cx = 0.37158, cy = 0.55417, mw = 0.06701,
+		  e = { 0.725586, 0.796875, 0.322266, 0.362305 },
+		  src = "THE\nEVENTIDE",
 		  text = {
 			deDE = "DIE\nABENDRUH",
 			esES = "EL MANTO DE\nLA NOCHE",
@@ -3736,9 +4004,26 @@ ns.Maps = {
 			zhTW = "日暮區",
 		},
 		},
+		{ id = "presage", style = "label", -- Presage Plaza
+		  x = 0.60645, y = 0.66032, w = 0.09082, h = 0.03367, cx = 0.65186, cy = 0.67716, mw = 0.08537,
+		  e = { 0.441406, 0.532227, 0.966797, 0.989258 },
+		  src = "PRESAGE PLAZA",
+		  text = {
+			deDE = "PLAZA DER PROPHEZEIUNG",
+			esES = "PLAZA DEL PRESAGIO",
+			esMX = "PLAZA DEL PRESAGIO",
+			frFR = "PLACE DES PRÉSAGES",
+			koKR = "예언의 광장",
+			ptBR = "PRAÇA DO PRESSÁGIO",
+			ruRU = "ПЛОЩАДЬ ПРЕДВЕСТНИКА",
+			zhCN = "预兆广场",
+			zhTW = "預兆廣場",
+		},
+		},
 		{ id = "violethold", style = "label", lines = 2, -- The Violet Hold
-		  x = 0.22070, y = 0.83163, w = 0.11035, h = 0.06735, cx = 0.27588, cy = 0.86530, mw = 0.10373,
-		  e = { 0.319336, 0.429688, 0.237305, 0.282227 },
+		  x = 0.27930, y = 0.70425, w = 0.10742, h = 0.06735, cx = 0.33301, cy = 0.73792, mw = 0.10098,
+		  e = { 0.220703, 0.328125, 0.231445, 0.276367 },
+		  src = "THE\nVIOLET HOLD",
 		  text = {
 			deDE = "DIE VIOLETTE\nFESTUNG",
 			esES = "EL BASTIÓN\nVIOLETA",
@@ -3752,27 +4037,12 @@ ns.Maps = {
 			zhTW = "紫羅蘭堡",
 		},
 		},
-		{ id = "krasus", style = "label", lines = 2, -- Krasus' Landing
-		  x = 0.53711, y = 0.84187, w = 0.08105, h = 0.06881, cx = 0.57764, cy = 0.87628, mw = 0.07619,
-		  e = { 0.698242, 0.779297, 0.189453, 0.235352 },
-		  text = {
-			deDE = "KRASUS'\nLANDEPLATZ",
-			esES = "ALTO DE\nKRASUS",
-			esMX = "ALTO DE\nKRASUS",
-			frFR = "AIRE DE\nKRASUS",
-			itIT = "TERRAZZA\nDI KRASUS",
-			koKR = "크라서스\n착륙장",
-			ptBR = "PLATAFORMA\nDE KRASUS",
-			ruRU = "ПЛОЩАДКА\nКРАСА",
-			zhCN = "克拉苏\n斯平台",
-			zhTW = "卡薩斯平臺",
-		},
-		},
 	},
-	["2959_2"] = { iw = 1024, page = 2, -- City of Dalaran / City of Dalaran
+	["2959_2"] = { iw = 1024, page = 2, -- City of Dalaran / The Underbelly
 		{ id = "title", style = "title", en = "City of Dalaran", area = { 16544, 16560 }, -- City of Dalaran
 		  x = 0.16992, y = 0.08785, w = 0.25000, h = 0.05124, cx = 0.29492, cy = 0.11347, mw = 0.23500,
-		  e = { 0.000000, 0.250000, 0.756836, 0.791016 },
+		  e = { 0.000000, 0.250000, 0.745117, 0.779297 },
+		  src = "CITY OF DALARAN",
 		  text = {
 			deDE = "DALARAN",
 			esES = "CIUDAD DE DALARAN",
@@ -3787,7 +4057,8 @@ ns.Maps = {
 		},
 		{ id = "underbelly", style = "label", -- The Underbelly
 		  x = 0.58496, y = 0.51098, w = 0.13379, h = 0.03807, cx = 0.65186, cy = 0.53001, mw = 0.12576,
-		  e = { 0.476562, 0.610352, 0.921875, 0.947266 },
+		  e = { 0.349609, 0.483398, 0.940430, 0.965820 },
+		  src = "THE UNDERBELLY",
 		  text = {
 			deDE = "DIE SCHATTENSEITE",
 			esES = "LOS BAJOS FONDOS",
@@ -3803,7 +4074,8 @@ ns.Maps = {
 		},
 		{ id = "cantrips", style = "label", -- Cantrips & Crows
 		  x = 0.32227, y = 0.60322, w = 0.15625, h = 0.03807, cx = 0.40039, cy = 0.62225, mw = 0.14687,
-		  e = { 0.611328, 0.767578, 0.921875, 0.947266 },
+		  e = { 0.484375, 0.640625, 0.940430, 0.965820 },
+		  src = "CANTRIPS & CROWS",
 		  text = {
 			deDE = "ZUR ZAUBERKRÄHE",
 			esES = "TABERNA DE LOS CUERVOS",
@@ -3821,7 +4093,8 @@ ns.Maps = {
 	[2998] = { iw = 1024, page = 2, -- Excavation Site: Wetlands / -
 		{ id = "title", style = "title", en = "Excavation Site: Wetlands", area = { 16732, 17732 }, -- Excavation Site: Wetlands
 		  x = 0.32715, y = 0.06149, w = 0.49023, h = 0.06735, cx = 0.57227, cy = 0.09517, mw = 0.46082,
-		  e = { 0.430664, 0.920898, 0.237305, 0.282227 },
+		  e = { 0.329102, 0.819336, 0.231445, 0.276367 },
+		  src = "EXCAVATION SITE: WETLANDS",
 		  text = {
 			deDE = "AUSGRABUNGSSTÄTTE: SUMPFLAND",
 			esES = "EXCAVACIÓN: LOS HUMEDALES",
@@ -3836,7 +4109,8 @@ ns.Maps = {
 		},
 		{ id = "thicket", style = "label", lines = 2, en = "Stalker's Thicket", area = { 16878 }, -- Stalker's Thicket
 		  x = 0.29883, y = 0.37042, w = 0.09961, h = 0.07906, cx = 0.34863, cy = 0.40996, mw = 0.09363,
-		  e = { 0.358398, 0.458008, 0.079102, 0.131836 },
+		  e = { 0.000000, 0.099609, 0.079102, 0.131836 },
+		  src = "STALKER'S\nTHICKET",
 		  text = {
 			deDE = "PIRSCHERDICKICHT",
 			esES = "FRONDA DEL\nACECHADOR",
@@ -3851,7 +4125,8 @@ ns.Maps = {
 		},
 		{ id = "digsite", style = "label", lines = 2, en = "Lost Dig Site", area = { 16880 }, -- Lost Dig Site
 		  x = 0.08301, y = 0.46706, w = 0.09082, h = 0.07760, cx = 0.12842, cy = 0.50586, mw = 0.08537,
-		  e = { 0.688477, 0.779297, 0.079102, 0.130859 },
+		  e = { 0.330078, 0.420898, 0.079102, 0.130859 },
+		  src = "LOST DIG\nSITE",
 		  text = {
 			deDE = "VERGESSENE\nAUSGRABUNGSSTÄTTE",
 			esES = "EXCAVACIÓN\nOLVIDADA",
@@ -3866,7 +4141,8 @@ ns.Maps = {
 		},
 		{ id = "marsh", style = "label", en = "Lost Marsh", area = { 16877 }, -- Lost Marsh
 		  x = 0.52734, y = 0.45095, w = 0.13965, h = 0.05124, cx = 0.59717, cy = 0.47657, mw = 0.13127,
-		  e = { 0.250977, 0.390625, 0.756836, 0.791016 },
+		  e = { 0.250977, 0.390625, 0.745117, 0.779297 },
+		  src = "LOST MARSH",
 		  text = {
 			deDE = "VERLORENER MARSCH",
 			esES = "MARJAL PERDIDO",
@@ -3881,7 +4157,8 @@ ns.Maps = {
 		},
 		{ id = "guardian", style = "label", lines = 2, en = "Site of the Guardian", area = { 16879 }, -- Site of the Guardian
 		  x = 0.34082, y = 0.73499, w = 0.10840, h = 0.07906, cx = 0.39502, cy = 0.77452, mw = 0.10189,
-		  e = { 0.458984, 0.567383, 0.079102, 0.131836 },
+		  e = { 0.100586, 0.208984, 0.079102, 0.131836 },
+		  src = "SITE OF THE\nGUARDIAN",
 		  text = {
 			deDE = "STÄTTE DES\nWÄCHTERS",
 			esES = "LUGAR DEL\nGUARDIÁN",
@@ -3896,9 +4173,27 @@ ns.Maps = {
 		},
 	},
 	[2999] = { iw = 1024, page = 2, -- The Ruins of Lordaeron / -
+		{ id = "title", style = "title", en = "Ruins of Lordaeron", area = { 153, 16611 }, -- Ruins of Lordaeron
+		  x = 0.30664, y = 0.04539, w = 0.45312, h = 0.05417, cx = 0.53320, cy = 0.07247, mw = 0.42594,
+		  e = { 0.531250, 0.984375, 0.601562, 0.637695 },
+		  src = "RUINS OF LORDAERON",
+		  text = {
+			deDE = "RUINEN VON LORDAERON",
+			esES = "RUINAS DE LORDAERON",
+			esMX = "RUINAS DE LORDAERON",
+			frFR = "RUINES DE LORDAERON",
+			itIT = "ROVINE DI LORDAERON",
+			koKR = "로데론의 폐허",
+			ptBR = "RUÍNAS DE LORDAERON",
+			ruRU = "РУИНЫ ЛОРДЕРОНА",
+			zhCN = "洛丹伦废墟",
+			zhTW = "羅德隆廢墟",
+		},
+		},
 		{ id = "market", style = "label", en = "Market Street", area = { 16617 }, -- Market Street
 		  x = 0.20898, y = 0.41581, w = 0.12207, h = 0.04246, cx = 0.27002, cy = 0.43704, mw = 0.11475,
-		  e = { 0.000000, 0.122070, 0.892578, 0.920898 },
+		  e = { 0.534180, 0.656250, 0.880859, 0.909180 },
+		  src = "MARKET STREET",
 		  text = {
 			deDE = "MARKTSTRASSE",
 			esES = "CALLE DEL MERCADO",
@@ -3913,7 +4208,8 @@ ns.Maps = {
 		},
 		{ id = "kings", style = "label", en = "King's Alley", area = { 16612 }, -- King's Alley
 		  x = 0.69629, y = 0.39239, w = 0.10938, h = 0.04100, cx = 0.75098, cy = 0.41288, mw = 0.10281,
-		  e = { 0.339844, 0.449219, 0.892578, 0.919922 },
+		  e = { 0.874023, 0.983398, 0.880859, 0.908203 },
+		  src = "KING'S ALLEY",
 		  text = {
 			deDE = "KÖNIGSGASSE",
 			esES = "CALLEJÓN DEL REY",
@@ -3928,7 +4224,8 @@ ns.Maps = {
 		},
 		{ id = "overlook", style = "label", lines = 2, en = "Lordamere Overlook", area = { 16615 }, -- Lordamere Overlook
 		  x = 0.49414, y = 0.62225, w = 0.10352, h = 0.07467, cx = 0.54590, cy = 0.65959, mw = 0.09730,
-		  e = { 0.353516, 0.457031, 0.138672, 0.188477 },
+		  e = { 0.000000, 0.103516, 0.132812, 0.182617 },
+		  src = "LORDAMERE\nOVERLOOK",
 		  text = {
 			deDE = "WARTE\nLORDAMERE",
 			esES = "MIRADOR DE\nLORDAMERE",
@@ -3943,7 +4240,8 @@ ns.Maps = {
 		},
 		{ id = "graveyard", style = "label", lines = 2, en = "Lordaeron Graveyard", area = { 16614 }, -- Lordaeron Graveyard
 		  x = 0.31934, y = 0.70717, w = 0.10254, h = 0.06442, cx = 0.37061, cy = 0.73939, mw = 0.09639,
-		  e = { 0.000000, 0.102539, 0.284180, 0.327148 },
+		  e = { 0.000000, 0.102539, 0.278320, 0.321289 },
+		  src = "LORDAERON\nGRAVEYARD",
 		  text = {
 			deDE = "FRIEDHOF VON\nLORDAERON",
 			esES = "CEMENTERIO\nDE LORDAERON",
@@ -3960,7 +4258,8 @@ ns.Maps = {
 	[3065] = { iw = 1024, page = 2, -- The Hall of Thanes / -
 		{ id = "title", style = "title", -- Hall of Thanes
 		  x = 0.38770, y = 0.04539, w = 0.26367, h = 0.05564, cx = 0.51953, cy = 0.07321, mw = 0.24785,
-		  e = { 0.566406, 0.830078, 0.572266, 0.609375 },
+		  e = { 0.000000, 0.263672, 0.563477, 0.600586 },
+		  src = "HALL OF THANES",
 		  text = {
 			deDE = "HALLE DER THANEN",
 			esES = "SALÓN DE LOS FEUDALES",
@@ -3975,7 +4274,8 @@ ns.Maps = {
 		},
 		{ id = "reliquary", style = "label", lines = 2, -- Reliquary of Kings
 		  x = 0.54590, y = 0.18448, w = 0.09863, h = 0.07028, cx = 0.59521, cy = 0.21962, mw = 0.09271,
-		  e = { 0.127930, 0.226562, 0.189453, 0.236328 },
+		  e = { 0.000000, 0.098633, 0.183594, 0.230469 },
+		  src = "RELIQUARY\nOF KINGS",
 		  text = {
 			deDE = "DAS RELIQUIAR\nDER KÖNIGE",
 			esES = "RELICARIO DE\nLOS REYES",
@@ -3990,7 +4290,8 @@ ns.Maps = {
 		},
 		{ id = "darkiron", style = "label", lines = 2, -- Dark Iron Ingress
 		  x = 0.62891, y = 0.41288, w = 0.09668, h = 0.06881, cx = 0.67725, cy = 0.44729, mw = 0.09088,
-		  e = { 0.780273, 0.876953, 0.189453, 0.235352 },
+		  e = { 0.816406, 0.913086, 0.183594, 0.229492 },
+		  src = "DARK IRON\nINGRESS",
 		  text = {
 			deDE = "DER\nDUNKELEISENVORSTOSS",
 			esES = "ACCESO\nHIERRO NEGRO",
@@ -4005,7 +4306,8 @@ ns.Maps = {
 		},
 		{ id = "anvilmar", style = "label", lines = 2, -- Anvilmar's Rest
 		  x = 0.40332, y = 0.69253, w = 0.10840, h = 0.07028, cx = 0.45752, cy = 0.72767, mw = 0.10189,
-		  e = { 0.227539, 0.335938, 0.189453, 0.236328 },
+		  e = { 0.099609, 0.208008, 0.183594, 0.230469 },
+		  src = "ANVILMAR'S\nREST",
 		  text = {
 			deDE = "ANVILMARS\nRAST",
 			esES = "REPOSO DE\nYUNQUEMAR",
@@ -4019,10 +4321,11 @@ ns.Maps = {
 		},
 		},
 	},
-	[2970] = { iw = 1024, page = 2, -- The Drowned City / -
+	[2970] = { iw = 1024, page = 2, -- The Drowned City / The Drowned City
 		{ id = "title", style = "title", en = "The Drowned City", area = { 16550 }, -- The Drowned City
 		  x = 0.36230, y = 0.06735, w = 0.34082, h = 0.05710, cx = 0.53271, cy = 0.09590, mw = 0.32037,
-		  e = { 0.000000, 0.340820, 0.572266, 0.610352 },
+		  e = { 0.000000, 0.340820, 0.524414, 0.562500 },
+		  src = "THE DROWNED CITY",
 		  text = {
 			deDE = "DIE VERSUNKENE STADT",
 			esES = "LA CIUDAD SUMERGIDA",
@@ -4037,7 +4340,8 @@ ns.Maps = {
 		},
 		{ id = "altar", style = "label", lines = 2, en = "Altar of the Serpent", area = { 17040 }, -- Altar of the Serpent
 		  x = 0.42090, y = 0.21816, w = 0.11426, h = 0.07028, cx = 0.47803, cy = 0.25329, mw = 0.10740,
-		  e = { 0.336914, 0.451172, 0.189453, 0.236328 },
+		  e = { 0.208984, 0.323242, 0.183594, 0.230469 },
+		  src = "ALTAR OF\nTHE SERPENT",
 		  text = {
 			deDE = "ALTAR DER\nSCHLANGE",
 			esES = "ALTAR DE LA\nSERPIENTE",
@@ -4052,7 +4356,8 @@ ns.Maps = {
 		},
 		{ id = "amphitheater", style = "label", lines = 2, en = "Eternal Amphitheater", area = { 17041 }, -- Eternal Amphitheater
 		  x = 0.26953, y = 0.43045, w = 0.12500, h = 0.06881, cx = 0.33203, cy = 0.46486, mw = 0.11750,
-		  e = { 0.000000, 0.125000, 0.237305, 0.283203 },
+		  e = { 0.000000, 0.125000, 0.231445, 0.277344 },
+		  src = "ETERNAL\nAMPHITHEATER",
 		  text = {
 			deDE = "EWIGES\nAMPHITHEATER",
 			esES = "ANFITEATRO\nETERNO",
@@ -4067,7 +4372,8 @@ ns.Maps = {
 		},
 		{ id = "dais", style = "label", en = "Abyssal Dais", area = { 17042 }, -- Abyssal Dais
 		  x = 0.07617, y = 0.57833, w = 0.11621, h = 0.05124, cx = 0.13428, cy = 0.60395, mw = 0.10924,
-		  e = { 0.391602, 0.507812, 0.756836, 0.791016 },
+		  e = { 0.391602, 0.507812, 0.745117, 0.779297 },
+		  src = "ABYSSAL DAIS",
 		  text = {
 			deDE = "ABGRUNDPODIUM",
 			esES = "ESTRADO ABISAL",
@@ -4082,7 +4388,8 @@ ns.Maps = {
 		},
 		{ id = "hollow", style = "label", en = "Sunken Hollow", area = { 17037, 17853 }, -- Sunken Hollow
 		  x = 0.71094, y = 0.53587, w = 0.14062, h = 0.04246, cx = 0.78125, cy = 0.55710, mw = 0.13219,
-		  e = { 0.123047, 0.263672, 0.892578, 0.920898 },
+		  e = { 0.657227, 0.797852, 0.880859, 0.909180 },
+		  src = "SUNKEN HOLLOW",
 		  text = {
 			deDE = "VERSUNKENE HÖHLE",
 			esES = "HOYA HUNDIDA",
@@ -4097,7 +4404,8 @@ ns.Maps = {
 		},
 		{ id = "archives", style = "label", lines = 2, en = "Deep Archives", area = { 17039 }, -- Deep Archives
 		  x = 0.57910, y = 0.72328, w = 0.08691, h = 0.07467, cx = 0.62256, cy = 0.76061, mw = 0.08170,
-		  e = { 0.458008, 0.544922, 0.138672, 0.188477 },
+		  e = { 0.104492, 0.191406, 0.132812, 0.182617 },
+		  src = "DEEP\nARCHIVES",
 		  text = {
 			deDE = "ARCHIVE\nDER TIEFE",
 			esES = "ARCHIVOS DE LAS\nPROFUNDIDADES",
@@ -4114,7 +4422,8 @@ ns.Maps = {
 	[3039] = { iw = 1024, page = 2, -- Krol'dok Stronghold / -
 		{ id = "title", style = "title", en = "Krol'dok Stronghold", area = { 16842, 17780 }, -- Krol'dok Stronghold
 		  x = 0.10156, y = 0.07760, w = 0.41211, h = 0.04978, cx = 0.30762, cy = 0.10249, mw = 0.38738,
-		  e = { 0.408203, 0.820312, 0.791992, 0.825195 },
+		  e = { 0.408203, 0.820312, 0.780273, 0.813477 },
+		  src = "KROL'DOK STRONGHOLD",
 		  text = {
 			deDE = "FESTE KROL'DOK",
 			esES = "BASTIÓN KROL'DOK",
@@ -4128,10 +4437,11 @@ ns.Maps = {
 		},
 		},
 	},
-	[2994] = { iw = 1024, page = 2, -- Alcaz Prison / -
+	[2994] = { iw = 1024, page = 2, -- Alcaz Prison / Main Unit
 		{ id = "title", style = "title", en = "Alcaz Prison", area = { 16620 }, -- Alcaz Prison
 		  x = 0.55762, y = 0.82723, w = 0.29199, h = 0.05857, cx = 0.70361, cy = 0.85652, mw = 0.27447,
-		  e = { 0.398438, 0.690430, 0.492188, 0.531250 },
+		  e = { 0.532227, 0.824219, 0.444336, 0.483398 },
+		  src = "ALCAZ PRISON",
 		  text = {
 			deDE = "DAS GEFÄNGNIS VON ALCAZ",
 			esES = "PRISIÓN DE ALCAZ",
@@ -4146,7 +4456,8 @@ ns.Maps = {
 		},
 		{ id = "main", style = "label", -- Main Unit
 		  x = 0.44141, y = 0.12152, w = 0.11230, h = 0.04539, cx = 0.49756, cy = 0.14422, mw = 0.10557,
-		  e = { 0.363281, 0.475586, 0.860352, 0.890625 },
+		  e = { 0.363281, 0.475586, 0.848633, 0.878906 },
+		  src = "MAIN UNIT",
 		  text = {
 			koKR = "주 수용동", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4154,17 +4465,19 @@ ns.Maps = {
 		},
 		{ id = "matarius", style = "label", -- Matarius Cell
 		  x = 0.68555, y = 0.39239, w = 0.11426, h = 0.04100, cx = 0.74268, cy = 0.41288, mw = 0.10740,
-		  e = { 0.450195, 0.564453, 0.892578, 0.919922 },
+		  e = { 0.000000, 0.114258, 0.912109, 0.939453 },
+		  src = "MATARIUS CELL",
 		  text = {
 			koKR = "마타리우스 감방", -- UNOFFICIAL: tools/unofficial_names.json
 		},
 		  unofficial = { koKR = true },
 		},
 	},
-	[3001] = { iw = 1024, page = 2, -- The Shaper's Terrace / -
+	[3001] = { iw = 1024, page = 2, -- The Shaper's Terrace / Shaper's Terrace
 		{ id = "title", style = "title", -- Shaper's Terrace
 		  x = 0.55371, y = 0.08346, w = 0.30957, h = 0.05857, cx = 0.70850, cy = 0.11274, mw = 0.29100,
-		  e = { 0.000000, 0.309570, 0.532227, 0.571289 },
+		  e = { 0.000000, 0.309570, 0.484375, 0.523438 },
+		  src = "SHAPER'S TERRACE",
 		  text = {
 			deDE = "TERRASSE DES FORMERS",
 			esES = "BANCAL DEL CREADOR",
@@ -4179,8 +4492,9 @@ ns.Maps = {
 		},
 		},
 		{ id = "tribunal", style = "label", lines = 2, -- The Tribunal of Ages
-		  x = 0.08887, y = 0.07760, w = 0.10742, h = 0.06149, cx = 0.14258, cy = 0.10835, mw = 0.10098,
-		  e = { 0.160156, 0.267578, 0.328125, 0.369141 },
+		  x = 0.08887, y = 0.03075, w = 0.10547, h = 0.07321, cx = 0.14160, cy = 0.06735, mw = 0.09914,
+		  e = { 0.192383, 0.297852, 0.132812, 0.181641 },
+		  src = "TRIBUNAL OF\nAGES",
 		  text = {
 			deDE = "DAS TRIBUNAL\nDER ZEITALTER",
 			esES = "EL TRIBUNAL DE\nLOS TIEMPOS",
@@ -4194,9 +4508,58 @@ ns.Maps = {
 			zhTW = "歲月議庭",
 		},
 		},
+		{ id = "wash", style = "label", -- The Hidden Wash
+		  x = 0.10547, y = 0.11713, w = 0.10938, h = 0.03660, cx = 0.16016, cy = 0.13543, mw = 0.10281,
+		  e = { 0.752930, 0.862305, 0.940430, 0.964844 },
+		  src = "THE HIDDEN WASH",
+		  text = {
+			deDE = "DIE VERSTECKTE HÖHLUNG",
+			esES = "EL LAVADERO CLANDESTINO",
+			esMX = "LA ESTELA OCULTA",
+			frFR = "L’OMBRE DE LA CASCADE",
+			koKR = "숨겨진 침식굴",
+			ptBR = "ALUVIÃO OCULTO",
+			ruRU = "ТАЙНЫЙ ОВРАГ",
+			zhCN = "隐秘水蚀洞",
+			zhTW = "隱藏水道",
+		},
+		},
+		{ id = "verdant", style = "label", en = "The Verdant Plains", area = { 16930 }, -- The Verdant Plains
+		  x = 0.14453, y = 0.32650, w = 0.19922, h = 0.04392, cx = 0.24414, cy = 0.34846, mw = 0.18727,
+		  e = { 0.333984, 0.533203, 0.880859, 0.910156 },
+		  src = "THE VERDANT PLAINS",
+		  text = {
+			deDE = "DIE SAFTGRÜNEN EBENEN",
+			esES = "LLANURAS FRONDOSAS",
+			esMX = "LAS LLANURAS VERDEANTES",
+			frFR = "LES PLAINES VERDOYANTES",
+			koKR = "신록의 평원",
+			ptBR = "PLANÍCIES VERDEJANTES",
+			ruRU = "ЗЕЛЕНЕЮЩИЕ РАВНИНЫ",
+			zhCN = "青翠平原",
+			zhTW = "翠綠平原",
+		},
+		},
+		{ id = "causeway", style = "label", lines = 2, en = "The Highlands Causeway", area = { 16934 }, -- The Highlands Causeway
+		  x = 0.01074, y = 0.44070, w = 0.12891, h = 0.07028, cx = 0.07520, cy = 0.47584, mw = 0.12117,
+		  e = { 0.324219, 0.453125, 0.183594, 0.230469 },
+		  src = "THE HIGHLANDS\nCAUSEWAY",
+		  text = {
+			deDE = "DER\nHOCHLANDDAMM",
+			esES = "CALZADA DE LAS\nTIERRAS ALTAS",
+			esMX = "LA CALZADA DE\nTIERRAS ALTAS",
+			frFR = "LA CHAUSSÉE DES\nHAUTES-TERRES",
+			koKR = "고원 둑길",
+			ptBR = "PASSEIO DO\nPLANALTO",
+			ruRU = "МОСТ\nНАГОРЬЯ",
+			zhCN = "高地堤道",
+			zhTW = "高地堤路",
+		},
+		},
 		{ id = "regrowth", style = "label", lines = 2, -- Regrowth Vestibule
-		  x = 0.48340, y = 0.20937, w = 0.09375, h = 0.06296, cx = 0.53027, cy = 0.24085, mw = 0.08812,
-		  e = { 0.296875, 0.390625, 0.284180, 0.326172 },
+		  x = 0.48340, y = 0.20644, w = 0.09375, h = 0.06881, cx = 0.53027, cy = 0.24085, mw = 0.08812,
+		  e = { 0.125977, 0.219727, 0.231445, 0.277344 },
+		  src = "REGROWTH\nVESTIBULE",
 		  text = {
 			deDE = "DAS VESTIBÜL DES\nNACHWACHSENS",
 			esES = "VESTÍBULO DEL\nRECRECIMIENTO",
@@ -4209,33 +4572,69 @@ ns.Maps = {
 			zhTW = "重生前廳",
 		},
 		},
-		{ id = "path", style = "label", lines = 2, -- The Path of the Shaper
-		  x = 0.14355, y = 0.32504, w = 0.12891, h = 0.06442, cx = 0.20801, cy = 0.35725, mw = 0.12117,
-		  e = { 0.103516, 0.232422, 0.284180, 0.327148 },
+		{ id = "communion", style = "label", lines = 2, en = "Walk of Communion", area = { 16933 }, -- Walk of Communion
+		  x = 0.64062, y = 0.35432, w = 0.11035, h = 0.07174, cx = 0.69580, cy = 0.39019, mw = 0.10373,
+		  e = { 0.522461, 0.632812, 0.132812, 0.180664 },
+		  src = "WALK OF\nCOMMUNION",
 		  text = {
-			koKR = "구체자의\n길", -- UNOFFICIAL: tools/unofficial_names.json
+			deDE = "PFAD DER\nZWIESPRACHE",
+			esES = "SENDERO DE\nCOMUNIÓN",
+			esMX = "CAMINATA DE\nCOMUNIÓN",
+			frFR = "PROMENADE DE\nLA COMMUNION",
+			koKR = "교감의 길",
+			ptBR = "PASSEIO DA\nCOMUNHÃO",
+			ruRU = "ПУТЬ\nЕДИНСТВА",
+			zhCN = "交融步道",
+			zhTW = "共融之道",
 		},
-		  unofficial = { koKR = true },
 		},
 		{ id = "tarpits", style = "label", lines = 2, -- Loris' Tar Pits
-		  x = 0.36230, y = 0.46120, w = 0.07422, h = 0.06296, cx = 0.39941, cy = 0.49268, mw = 0.06977,
-		  e = { 0.391602, 0.465820, 0.284180, 0.326172 },
+		  x = 0.36816, y = 0.45534, w = 0.06152, h = 0.06589, cx = 0.39893, cy = 0.48829, mw = 0.05783,
+		  e = { 0.932617, 0.994141, 0.231445, 0.275391 },
+		  src = "LORIS'\nTAR PITS",
 		  text = {
 			koKR = "로리스의\n타르 구덩이", -- UNOFFICIAL: tools/unofficial_names.json
 		},
 		  unofficial = { koKR = true },
 		},
 		{ id = "isiz", style = "label", lines = 2, -- Isiz's Pillar
-		  x = 0.84766, y = 0.49488, w = 0.06250, h = 0.06442, cx = 0.87891, cy = 0.52709, mw = 0.05875,
-		  e = { 0.233398, 0.295898, 0.284180, 0.327148 },
+		  x = 0.84766, y = 0.49195, w = 0.06250, h = 0.07321, cx = 0.87891, cy = 0.52855, mw = 0.05875,
+		  e = { 0.298828, 0.361328, 0.132812, 0.181641 },
+		  src = "ISIZ'S\nPILLAR",
 		  text = {
 			koKR = "이시즈의\n기둥", -- UNOFFICIAL: tools/unofficial_names.json
 		},
 		  unofficial = { koKR = true },
 		},
+		{ id = "path", style = "label", lines = 2, -- The Path of the Shaper
+		  x = 0.28613, y = 0.55930, w = 0.11133, h = 0.06735, cx = 0.34180, cy = 0.59297, mw = 0.10465,
+		  e = { 0.820312, 0.931641, 0.231445, 0.276367 },
+		  src = "THE PATH OF THE\nSHAPER",
+		  text = {
+			koKR = "구체자의\n길", -- UNOFFICIAL: tools/unofficial_names.json
+		},
+		  unofficial = { koKR = true },
+		},
+		{ id = "ruby", style = "label", en = "Ruby Spring", area = { 16932 }, -- Ruby Spring
+		  x = 0.12012, y = 0.59004, w = 0.10156, h = 0.03953, cx = 0.17090, cy = 0.60981, mw = 0.09547,
+		  e = { 0.730469, 0.832031, 0.912109, 0.938477 },
+		  src = "RUBY SPRING",
+		  text = {
+			deDE = "RUBINQUELL",
+			esES = "PRIMAVERA RUBÍ",
+			esMX = "MANANTIAL RUBÍ",
+			frFR = "SOURCE RUBIS",
+			koKR = "루비 샘",
+			ptBR = "FONTE DO RUBI",
+			ruRU = "РУБИНОВЫЙ ИСТОЧНИК",
+			zhCN = "红宝石之泉",
+			zhTW = "晶紅之泉",
+		},
+		},
 		{ id = "assim", style = "label", lines = 2, en = "Pillar of Assimilation", area = { 16929, 16986 }, -- Pillar of Assimilation
-		  x = 0.60156, y = 0.65154, w = 0.11523, h = 0.06149, cx = 0.65918, cy = 0.68228, mw = 0.10832,
-		  e = { 0.268555, 0.383789, 0.328125, 0.369141 },
+		  x = 0.60156, y = 0.64861, w = 0.11523, h = 0.07028, cx = 0.65918, cy = 0.68375, mw = 0.10832,
+		  e = { 0.454102, 0.569336, 0.183594, 0.230469 },
+		  src = "PILLAR OF\nASSIMILATION",
 		  text = {
 			deDE = "SÄULE DER\nASSIMILIERUNG",
 			esES = "PILAR DE\nASIMILACIÓN",
@@ -4248,9 +4647,93 @@ ns.Maps = {
 			zhTW = "同化之柱",
 		},
 		},
+		{ id = "overlook", style = "label", -- Terrace Overlook
+		  x = 0.19824, y = 0.72474, w = 0.15039, h = 0.04100, cx = 0.27344, cy = 0.74524, mw = 0.14137,
+		  e = { 0.115234, 0.265625, 0.912109, 0.939453 },
+		  src = "TERRACE OVERLOOK",
+		  text = {
+			deDE = "TERRASSENWARTE",
+			esES = "MIRADOR DEL BANCAL",
+			esMX = "MIRADOR DE LA TERRAZA",
+			frFR = "SURPLOMB DE LA TERRASSE",
+			koKR = "정원 전망대",
+			ptBR = "MIRANTE DO TERRAÇO",
+			ruRU = "ОБЗОРНАЯ ПЛОЩАДКА ТЕРРАСЫ СОЗДАТЕЛЯ",
+			zhCN = "露台瞰台",
+			zhTW = "殿堂瞰臺",
+		},
+		},
+		{ id = "botanical", style = "label", en = "Botanical Grounds", area = { 16937 }, -- Botanical Grounds
+		  x = 0.46680, y = 0.73646, w = 0.12695, h = 0.03367, cx = 0.53027, cy = 0.75329, mw = 0.11934,
+		  e = { 0.533203, 0.660156, 0.966797, 0.989258 },
+		  src = "BOTANICAL GROUNDS",
+		  text = {
+			deDE = "BOTANISCHE GÄRTEN",
+			esES = "TERRENOS BOTÁNICOS",
+			esMX = "TERRENOS BOTÁNICOS",
+			frFR = "CHAMP BOTANIQUE",
+			koKR = "식물 지대",
+			ptBR = "CAMPOS BOTÂNICOS",
+			ruRU = "БОТАНИЧЕСКАЯ ПЛОЩАДКА",
+			zhCN = "植物园",
+			zhTW = "植物栽培場",
+		},
+		},
 		{ id = "talus", style = "label", -- Prismatic Talus
-		  x = 0.81055, y = 0.84334, w = 0.13379, h = 0.03660, cx = 0.87744, cy = 0.86164, mw = 0.12576,
-		  e = { 0.768555, 0.902344, 0.921875, 0.946289 },
+		  x = 0.81250, y = 0.84041, w = 0.13086, h = 0.04100, cx = 0.87793, cy = 0.86091, mw = 0.12301,
+		  e = { 0.266602, 0.397461, 0.912109, 0.939453 },
+		  src = "PRISMATIC TALUS",
+		  text = {
+			deDE = "DER PRISMATISCHE TALUS",
+			esES = "TALUS PRISMÁTICO",
+			esMX = "TALUD PRISMÁTICO",
+			frFR = "TALUS PRISMATIQUE",
+			koKR = "오색 돌무지",
+			ptBR = "TÁLUS PRISMÁTICO",
+			ruRU = "ПРИЗМАТИЧЕСКАЯ ОСЫПЬ",
+			zhCN = "棱光斜坡",
+			zhTW = "棱石崖錐",
+		},
+		},
+		{ id = "plateau", style = "label", en = "Shaper's Plateau", area = { 16928 }, -- Shaper's Plateau
+		  x = 0.66797, y = 0.86384, w = 0.11035, h = 0.03807, cx = 0.72314, cy = 0.88287, mw = 0.10373,
+		  e = { 0.641602, 0.751953, 0.940430, 0.965820 },
+		  src = "SHAPER'S PLATEAU",
+		  text = {
+			deDE = "PLATEAU DES FORMERS",
+			esES = "MESETA DEL CREADOR",
+			esMX = "MESETA DEL CREADOR",
+			frFR = "PLATEAU DU FAÇONNEUR",
+			koKR = "구체자의 고원",
+			ptBR = "PLATÔ DO MOLDADOR",
+			ruRU = "ПЛАТО СОЗДАТЕЛЯ",
+			zhCN = "塑造者高地",
+			zhTW = "塑造者高原",
+		},
+		},
+	},
+	["3001_2"] = { iw = 1024, page = 2, -- The Shaper's Terrace / Prismatic Talus
+		{ id = "title", style = "title", -- Shaper's Terrace
+		  x = 0.14551, y = 0.78624, w = 0.30664, h = 0.05710, cx = 0.29883, cy = 0.81479, mw = 0.28824,
+		  e = { 0.341797, 0.648438, 0.524414, 0.562500 },
+		  src = "SHAPER'S TERRACE",
+		  text = {
+			deDE = "TERRASSE DES FORMERS",
+			esES = "BANCAL DEL CREADOR",
+			esMX = "TERRAZA DEL CREADOR",
+			frFR = "TERRASSE DU FAÇONNEUR",
+			itIT = "TERRAZZA DEL MODELLATORE",
+			koKR = "구체자의 정원",
+			ptBR = "TERRAÇO DO MOLDADOR",
+			ruRU = "ТЕРРАСА СОЗДАТЕЛЯ",
+			zhCN = "塑造者之台",
+			zhTW = "塑造者殿堂",
+		},
+		},
+		{ id = "talus", style = "label", -- Prismatic Talus
+		  x = 0.68555, y = 0.40849, w = 0.19141, h = 0.04539, cx = 0.78125, cy = 0.43119, mw = 0.17992,
+		  e = { 0.476562, 0.667969, 0.848633, 0.878906 },
+		  src = "PRISMATIC TALUS",
 		  text = {
 			deDE = "DER PRISMATISCHE TALUS",
 			esES = "TALUS PRISMÁTICO",
@@ -4267,7 +4750,8 @@ ns.Maps = {
 	[2974] = { iw = 1024, page = 2, -- Blackmaw Hold / Blackmaw Grove
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.53906, y = 0.08346, w = 0.30664, h = 0.06296, cx = 0.69238, cy = 0.11493, mw = 0.28824,
-		  e = { 0.466797, 0.773438, 0.284180, 0.326172 },
+		  e = { 0.209961, 0.516602, 0.278320, 0.320312 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4283,7 +4767,8 @@ ns.Maps = {
 		},
 		{ id = "stillwater", style = "label", lines = 2, en = "Blackmaw Stillwater", area = { 17312 }, -- Blackmaw Stillwater
 		  x = 0.13672, y = 0.31040, w = 0.11914, h = 0.07906, cx = 0.19629, cy = 0.34993, mw = 0.11199,
-		  e = { 0.568359, 0.687500, 0.079102, 0.131836 },
+		  e = { 0.209961, 0.329102, 0.079102, 0.131836 },
+		  src = "BLACKMAW\nSTILLWATER",
 		  text = {
 			deDE = "DAS\nSCHWARZSCHLUNDSTILLWASSER",
 			esES = "AGUASERENA\nFAUCENEGRA",
@@ -4297,8 +4782,9 @@ ns.Maps = {
 		},
 		},
 		{ id = "grotto", style = "label", en = "Festering Grotto", area = { 17310 }, -- Festering Grotto
-		  x = 0.33105, y = 0.24890, w = 0.18457, h = 0.04392, cx = 0.42334, cy = 0.27086, mw = 0.17350,
-		  e = { 0.810547, 0.995117, 0.860352, 0.889648 },
+		  x = 0.47461, y = 0.23865, w = 0.18164, h = 0.04539, cx = 0.56543, cy = 0.26135, mw = 0.17074,
+		  e = { 0.668945, 0.850586, 0.848633, 0.878906 },
+		  src = "FESTERING GROTTO",
 		  text = {
 			deDE = "DIE EITERGROTTE",
 			esES = "GRUTA PURULENTA",
@@ -4311,9 +4797,19 @@ ns.Maps = {
 			zhTW = "腐潰岩洞",
 		},
 		},
+		{ id = "zedrik", style = "label", -- Zedrik's Rest
+		  x = 0.77930, y = 0.39971, w = 0.09863, h = 0.03514, cx = 0.82861, cy = 0.41728, mw = 0.09271,
+		  e = { 0.168945, 0.267578, 0.966797, 0.990234 },
+		  src = "ZEDRIK'S REST",
+		  text = {
+			koKR = "제드릭의 안식처", -- UNOFFICIAL: tools/unofficial_names.json
+		},
+		  unofficial = { koKR = true },
+		},
 		{ id = "grove", style = "label", en = "Blackmaw Grove", area = { 17311 }, -- Blackmaw Grove
 		  x = 0.20117, y = 0.61054, w = 0.23828, h = 0.04539, cx = 0.32031, cy = 0.63324, mw = 0.22398,
-		  e = { 0.476562, 0.714844, 0.860352, 0.890625 },
+		  e = { 0.000000, 0.238281, 0.880859, 0.911133 },
+		  src = "BLACKMAW GROVE",
 		  text = {
 			deDE = "DER SCHWARZSCHLUNDHAIN",
 			esES = "ARBOLEDA FAUCENEGRA",
@@ -4328,7 +4824,8 @@ ns.Maps = {
 		},
 		{ id = "thicket", style = "label", en = "Bonesnout's Thicket", area = { 17313 }, -- Bonesnout's Thicket
 		  x = 0.69434, y = 0.58565, w = 0.21973, h = 0.04100, cx = 0.80420, cy = 0.60615, mw = 0.20654,
-		  e = { 0.565430, 0.785156, 0.892578, 0.919922 },
+		  e = { 0.398438, 0.618164, 0.912109, 0.939453 },
+		  src = "BONESNOUT'S THICKET",
 		  text = {
 			deDE = "KNOCHENSCHNAUZES DICKICHT",
 			esES = "FRONDA MORROHUESO",
@@ -4345,7 +4842,8 @@ ns.Maps = {
 	["2974_2"] = { iw = 1024, page = 2, -- Blackmaw Hold / Festering Grotto
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.15137, y = 0.81259, w = 0.30664, h = 0.05857, cx = 0.30469, cy = 0.84187, mw = 0.28824,
-		  e = { 0.310547, 0.617188, 0.532227, 0.571289 },
+		  e = { 0.310547, 0.617188, 0.484375, 0.523438 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4361,7 +4859,8 @@ ns.Maps = {
 		},
 		{ id = "grotto", style = "label", en = "Festering Grotto", area = { 17310 }, -- Festering Grotto
 		  x = 0.21094, y = 0.22255, w = 0.25488, h = 0.05124, cx = 0.33838, cy = 0.24817, mw = 0.23959,
-		  e = { 0.508789, 0.763672, 0.756836, 0.791016 },
+		  e = { 0.508789, 0.763672, 0.745117, 0.779297 },
+		  src = "FESTERING GROTTO",
 		  text = {
 			deDE = "DIE EITERGROTTE",
 			esES = "GRUTA PURULENTA",
@@ -4378,7 +4877,8 @@ ns.Maps = {
 	["2974_3"] = { iw = 1024, page = 2, -- Blackmaw Hold / Depths of the Fallen Grove
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.52832, y = 0.82138, w = 0.30762, h = 0.05564, cx = 0.68213, cy = 0.84919, mw = 0.28916,
-		  e = { 0.000000, 0.307617, 0.611328, 0.648438 },
+		  e = { 0.264648, 0.572266, 0.563477, 0.600586 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4394,7 +4894,8 @@ ns.Maps = {
 		},
 		{ id = "grove", style = "label", lines = 2, -- Depths of the Fallen Grove
 		  x = 0.12988, y = 0.30307, w = 0.16211, h = 0.08638, cx = 0.21094, cy = 0.34627, mw = 0.15238,
-		  e = { 0.195312, 0.357422, 0.079102, 0.136719 },
+		  e = { 0.835938, 0.998047, 0.000000, 0.057617 },
+		  src = "DEPTHS OF THE\nFALLEN GROVE",
 		  text = {
 			koKR = "쓰러진\n숲의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4404,7 +4905,8 @@ ns.Maps = {
 	["2974_4"] = { iw = 1024, page = 2, -- Blackmaw Hold / Depths of the Elders
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.15039, y = 0.08346, w = 0.30762, h = 0.06003, cx = 0.30420, cy = 0.11347, mw = 0.28916,
-		  e = { 0.382812, 0.690430, 0.370117, 0.410156 },
+		  e = { 0.000000, 0.307617, 0.363281, 0.403320 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4420,7 +4922,8 @@ ns.Maps = {
 		},
 		{ id = "elders", style = "label", -- Depths of the Elders
 		  x = 0.53613, y = 0.49195, w = 0.26660, h = 0.04832, cx = 0.66943, cy = 0.51611, mw = 0.25061,
-		  e = { 0.605469, 0.872070, 0.826172, 0.858398 },
+		  e = { 0.605469, 0.872070, 0.814453, 0.846680 },
+		  src = "DEPTHS OF THE ELDERS",
 		  text = {
 			koKR = "장로의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4430,7 +4933,8 @@ ns.Maps = {
 	["2974_5"] = { iw = 1024, page = 2, -- Blackmaw Hold / Depths of the Burrow
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.38770, y = 0.07028, w = 0.30957, h = 0.06003, cx = 0.54248, cy = 0.10029, mw = 0.29100,
-		  e = { 0.000000, 0.309570, 0.411133, 0.451172 },
+		  e = { 0.308594, 0.618164, 0.363281, 0.403320 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4446,17 +4950,19 @@ ns.Maps = {
 		},
 		{ id = "burrow", style = "label", -- Depths of the Burrow
 		  x = 0.16602, y = 0.52709, w = 0.29297, h = 0.04978, cx = 0.31250, cy = 0.55198, mw = 0.27539,
-		  e = { 0.000000, 0.292969, 0.826172, 0.859375 },
+		  e = { 0.000000, 0.292969, 0.814453, 0.847656 },
+		  src = "DEPTHS OF THE BURROW",
 		  text = {
 			koKR = "굴의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
 		  unofficial = { koKR = true },
 		},
 	},
-	["2974_6"] = { iw = 1024, page = 2, -- Blackmaw Hold / Depths of Forbidden Magic
+	["2974_6"] = { iw = 1024, page = 3, -- Blackmaw Hold / Depths of Forbidden Magic
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.53711, y = 0.08053, w = 0.30664, h = 0.06003, cx = 0.69043, cy = 0.11054, mw = 0.28824,
-		  e = { 0.310547, 0.617188, 0.411133, 0.451172 },
+		  e = { 0.295898, 0.602539, 0.193359, 0.233398 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4472,7 +4978,8 @@ ns.Maps = {
 		},
 		{ id = "magic", style = "label", lines = 2, -- Depths of Forbidden Magic
 		  x = 0.57129, y = 0.32796, w = 0.19434, h = 0.08785, cx = 0.66846, cy = 0.37189, mw = 0.18268,
-		  e = { 0.000000, 0.194336, 0.079102, 0.137695 },
+		  e = { 0.000000, 0.194336, 0.000000, 0.058594 },
+		  src = "DEPTHS OF\nFORBIDDEN MAGIC",
 		  text = {
 			koKR = "금지된\n마법의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4482,7 +4989,8 @@ ns.Maps = {
 	["dqa:ALCAZ"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas ALCAZ
 		{ id = "title", style = "title", en = "Alcaz Prison", area = { 16620 }, -- Alcaz Prison
 		  x = 0.55190, y = 0.82635, w = 0.26248, h = 0.05988, cx = 0.68313, cy = 0.85629, mw = 0.24673,
-		  e = { 0.386719, 0.643555, 0.192383, 0.231445 },
+		  e = { 0.000000, 0.256836, 0.235352, 0.274414 },
+		  src = "ALCAZ PRISON",
 		  text = {
 			deDE = "DAS GEFÄNGNIS VON ALCAZ",
 			esES = "PRISIÓN DE ALCAZ",
@@ -4497,7 +5005,8 @@ ns.Maps = {
 		},
 		{ id = "main", style = "label", -- Main Unit
 		  x = 0.44711, y = 0.14222, w = 0.10180, h = 0.04192, cx = 0.49800, cy = 0.16317, mw = 0.09569,
-		  e = { 0.107422, 0.207031, 0.526367, 0.553711 },
+		  e = { 0.326172, 0.425781, 0.775391, 0.802734 },
+		  src = "MAIN UNIT",
 		  text = {
 			koKR = "주 수용동", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4505,7 +5014,8 @@ ns.Maps = {
 		},
 		{ id = "matarius", style = "label", -- Matarius Cell
 		  x = 0.66667, y = 0.39671, w = 0.10180, h = 0.03892, cx = 0.71756, cy = 0.41617, mw = 0.09569,
-		  e = { 0.766602, 0.866211, 0.526367, 0.551758 },
+		  e = { 0.236328, 0.335938, 0.804688, 0.830078 },
+		  src = "MATARIUS CELL",
 		  text = {
 			koKR = "마타리우스 감방", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4515,7 +5025,8 @@ ns.Maps = {
 	["dqa:ALCAZ2"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas ALCAZ2
 		{ id = "title", style = "title", en = "Alcaz Prison", area = { 16620 }, -- Alcaz Prison
 		  x = 0.20259, y = 0.14820, w = 0.26547, h = 0.05689, cx = 0.33533, cy = 0.17665, mw = 0.24954,
-		  e = { 0.333984, 0.593750, 0.273438, 0.310547 },
+		  e = { 0.333984, 0.593750, 0.315430, 0.352539 },
+		  src = "ALCAZ PRISON",
 		  text = {
 			deDE = "DAS GEFÄNGNIS VON ALCAZ",
 			esES = "PRISIÓN DE ALCAZ",
@@ -4530,7 +5041,8 @@ ns.Maps = {
 		},
 		{ id = "maxsec", style = "label", lines = 2, -- Maximum Security
 		  x = 0.47405, y = 0.44012, w = 0.18263, h = 0.07335, cx = 0.56537, cy = 0.47680, mw = 0.17168,
-		  e = { 0.553711, 0.732422, 0.000000, 0.047852 },
+		  e = { 0.749023, 0.927734, 0.000000, 0.047852 },
+		  src = "MAXIMUM SECURITY\nUNIT",
 		  text = {
 			deDE = "DER\nHOCHSICHERHEITSTRAKT",
 			esES = "MÁXIMA\nSEGURIDAD",
@@ -4547,7 +5059,8 @@ ns.Maps = {
 	["dqa:BLACKMAW2"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas BLACKMAW2
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.19760, y = 0.79641, w = 0.26946, h = 0.05539, cx = 0.33134, cy = 0.82410, mw = 0.25329,
-		  e = { 0.000000, 0.263672, 0.388672, 0.424805 },
+		  e = { 0.000000, 0.263672, 0.430664, 0.466797 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4563,7 +5076,8 @@ ns.Maps = {
 		},
 		{ id = "grotto", style = "label", en = "Festering Grotto", area = { 17310 }, -- Festering Grotto
 		  x = 0.24451, y = 0.21856, w = 0.23253, h = 0.05090, cx = 0.36078, cy = 0.24401, mw = 0.21858,
-		  e = { 0.243164, 0.470703, 0.425781, 0.458984 },
+		  e = { 0.000000, 0.227539, 0.575195, 0.608398 },
+		  src = "FESTERING GROTTO",
 		  text = {
 			deDE = "DIE EITERGROTTE",
 			esES = "GRUTA PURULENTA",
@@ -4580,7 +5094,8 @@ ns.Maps = {
 	["dqa:BLACKMAW3"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas BLACKMAW3
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.52695, y = 0.81587, w = 0.30938, h = 0.05689, cx = 0.68214, cy = 0.84431, mw = 0.29082,
-		  e = { 0.594727, 0.897461, 0.273438, 0.310547 },
+		  e = { 0.594727, 0.897461, 0.315430, 0.352539 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4596,7 +5111,8 @@ ns.Maps = {
 		},
 		{ id = "grove", style = "label", lines = 2, -- Depths of the Fallen Grove
 		  x = 0.13174, y = 0.30090, w = 0.16168, h = 0.08383, cx = 0.21257, cy = 0.34281, mw = 0.15198,
-		  e = { 0.205078, 0.363281, 0.000000, 0.054688 },
+		  e = { 0.400391, 0.558594, 0.000000, 0.054688 },
+		  src = "DEPTHS OF THE\nFALLEN GROVE",
 		  text = {
 			koKR = "쓰러진\n숲의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4606,7 +5122,8 @@ ns.Maps = {
 	["dqa:BLACKMAW4"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas BLACKMAW4
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.19361, y = 0.08683, w = 0.26347, h = 0.05838, cx = 0.32585, cy = 0.11602, mw = 0.24766,
-		  e = { 0.344727, 0.602539, 0.233398, 0.271484 },
+		  e = { 0.477539, 0.735352, 0.275391, 0.313477 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4622,7 +5139,8 @@ ns.Maps = {
 		},
 		{ id = "elders", style = "label", -- Depths of the Elders
 		  x = 0.53194, y = 0.49251, w = 0.24351, h = 0.04940, cx = 0.65369, cy = 0.51722, mw = 0.22890,
-		  e = { 0.000000, 0.238281, 0.461914, 0.494141 },
+		  e = { 0.679688, 0.917969, 0.643555, 0.675781 },
+		  src = "DEPTHS OF THE ELDERS",
 		  text = {
 			koKR = "장로의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4632,7 +5150,8 @@ ns.Maps = {
 	["dqa:BLACKMAW5"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas BLACKMAW5
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.19361, y = 0.08683, w = 0.26347, h = 0.05838, cx = 0.32585, cy = 0.11602, mw = 0.24766,
-		  e = { 0.603516, 0.861328, 0.233398, 0.271484 },
+		  e = { 0.736328, 0.994141, 0.275391, 0.313477 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4648,7 +5167,8 @@ ns.Maps = {
 		},
 		{ id = "burrow", style = "label", -- Depths of the Burrow
 		  x = 0.20259, y = 0.52545, w = 0.27445, h = 0.04940, cx = 0.33982, cy = 0.55015, mw = 0.25798,
-		  e = { 0.239258, 0.507812, 0.461914, 0.494141 },
+		  e = { 0.000000, 0.268555, 0.677734, 0.709961 },
+		  src = "DEPTHS OF THE BURROW",
 		  text = {
 			koKR = "굴의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4658,7 +5178,8 @@ ns.Maps = {
 	["dqa:BLACKMAW6"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas BLACKMAW6
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.53693, y = 0.07934, w = 0.30539, h = 0.05689, cx = 0.69062, cy = 0.10778, mw = 0.28707,
-		  e = { 0.000000, 0.298828, 0.312500, 0.349609 },
+		  e = { 0.000000, 0.298828, 0.354492, 0.391602 },
+		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
 			esES = "BASTIÓN FAUCENEGRA",
@@ -4674,7 +5195,8 @@ ns.Maps = {
 		},
 		{ id = "magic", style = "label", lines = 2, -- Depths of Forbidden Magic
 		  x = 0.57186, y = 0.33084, w = 0.19261, h = 0.08234, cx = 0.66816, cy = 0.37201, mw = 0.18106,
-		  e = { 0.364258, 0.552734, 0.000000, 0.053711 },
+		  e = { 0.559570, 0.748047, 0.000000, 0.053711 },
+		  src = "DEPTHS OF\nFORBIDDEN MAGIC",
 		  text = {
 			koKR = "금지된\n마법의 심연", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -4684,7 +5206,8 @@ ns.Maps = {
 	["dqa:DALARAN1"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas DALARAN1
 		{ id = "title", style = "title", en = "City of Dalaran", area = { 16544, 16560 }, -- City of Dalaran
 		  x = 0.16766, y = 0.08832, w = 0.25150, h = 0.05090, cx = 0.29341, cy = 0.11377, mw = 0.23641,
-		  e = { 0.471680, 0.717773, 0.425781, 0.458984 },
+		  e = { 0.228516, 0.474609, 0.575195, 0.608398 },
+		  src = "CITY OF DALARAN",
 		  text = {
 			deDE = "DALARAN",
 			esES = "CIUDAD DE DALARAN",
@@ -4699,7 +5222,8 @@ ns.Maps = {
 		},
 		{ id = "underbelly", style = "label", -- The Underbelly
 		  x = 0.58383, y = 0.50898, w = 0.13573, h = 0.04341, cx = 0.65170, cy = 0.53069, mw = 0.12758,
-		  e = { 0.524414, 0.657227, 0.495117, 0.523438 },
+		  e = { 0.400391, 0.533203, 0.744141, 0.772461 },
+		  src = "THE UNDERBELLY",
 		  text = {
 			deDE = "DIE SCHATTENSEITE",
 			esES = "LOS BAJOS FONDOS",
@@ -4715,7 +5239,8 @@ ns.Maps = {
 		},
 		{ id = "cantrips", style = "label", -- Cantrips & Crows
 		  x = 0.32335, y = 0.60180, w = 0.15269, h = 0.04042, cx = 0.39970, cy = 0.62201, mw = 0.14353,
-		  e = { 0.616211, 0.765625, 0.526367, 0.552734 },
+		  e = { 0.834961, 0.984375, 0.775391, 0.801758 },
+		  src = "CANTRIPS & CROWS",
 		  text = {
 			deDE = "ZUR ZAUBERKRÄHE",
 			esES = "TABERNA DE LOS CUERVOS",
@@ -4733,7 +5258,8 @@ ns.Maps = {
 	["dqa:DALARAN2"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas DALARAN2
 		{ id = "title", style = "title", en = "City of Dalaran", area = { 16544, 16560 }, -- City of Dalaran
 		  x = 0.63473, y = 0.08832, w = 0.24750, h = 0.05090, cx = 0.75898, cy = 0.11377, mw = 0.23265,
-		  e = { 0.718750, 0.960938, 0.425781, 0.458984 },
+		  e = { 0.475586, 0.717773, 0.575195, 0.608398 },
+		  src = "CITY OF DALARAN",
 		  text = {
 			deDE = "DALARAN",
 			esES = "CIUDAD DE DALARAN",
@@ -4748,7 +5274,8 @@ ns.Maps = {
 		},
 		{ id = "citadel", style = "label", lines = 2, -- The Violet Citadel
 		  x = 0.39421, y = 0.16916, w = 0.12675, h = 0.06587, cx = 0.45758, cy = 0.20210, mw = 0.11914,
-		  e = { 0.781250, 0.905273, 0.058594, 0.101562 },
+		  e = { 0.000000, 0.124023, 0.106445, 0.149414 },
+		  src = "THE\nVIOLET CITADEL",
 		  text = {
 			deDE = "DIE VIOLETTE\nZITADELLE",
 			esES = "LA CIUDADELA\nVIOLETA",
@@ -4764,7 +5291,8 @@ ns.Maps = {
 		},
 		{ id = "runeweaver", style = "label", lines = 2, -- Runeweaver Square
 		  x = 0.51597, y = 0.49401, w = 0.11078, h = 0.06587, cx = 0.57136, cy = 0.52695, mw = 0.10413,
-		  e = { 0.000000, 0.108398, 0.105469, 0.148438 },
+		  e = { 0.125000, 0.233398, 0.106445, 0.149414 },
+		  src = "RUNEWEAVER\nSQUARE",
 		  text = {
 			deDE = "DER\nRUNENWEBERPLATZ",
 			esES = "PLAZA\nTEJERRUNA",
@@ -4780,7 +5308,8 @@ ns.Maps = {
 		},
 		{ id = "eventide", style = "label", lines = 2, en = "The Eventide", area = { 17824 }, -- The Eventide
 		  x = 0.33034, y = 0.52395, w = 0.08283, h = 0.06737, cx = 0.37176, cy = 0.55763, mw = 0.07786,
-		  e = { 0.599609, 0.680664, 0.058594, 0.102539 },
+		  e = { 0.795898, 0.876953, 0.059570, 0.103516 },
+		  src = "THE\nEVENTIDE",
 		  text = {
 			deDE = "DIE\nABENDRUH",
 			esES = "EL MANTO DE\nLA NOCHE",
@@ -4796,7 +5325,8 @@ ns.Maps = {
 		},
 		{ id = "violethold", style = "label", lines = 2, -- The Violet Hold
 		  x = 0.22056, y = 0.83084, w = 0.11078, h = 0.07036, cx = 0.27595, cy = 0.86602, mw = 0.10413,
-		  e = { 0.733398, 0.841797, 0.000000, 0.045898 },
+		  e = { 0.000000, 0.108398, 0.059570, 0.105469 },
+		  src = "THE\nVIOLET HOLD",
 		  text = {
 			deDE = "DIE VIOLETTE\nFESTUNG",
 			esES = "EL BASTIÓN\nVIOLETA",
@@ -4812,7 +5342,8 @@ ns.Maps = {
 		},
 		{ id = "krasus", style = "label", lines = 2, -- Krasus' Landing
 		  x = 0.53593, y = 0.84132, w = 0.08184, h = 0.06886, cx = 0.57685, cy = 0.87575, mw = 0.07693,
-		  e = { 0.283203, 0.363281, 0.058594, 0.103516 },
+		  e = { 0.479492, 0.559570, 0.059570, 0.104492 },
+		  src = "KRASUS\nLANDING",
 		  text = {
 			deDE = "KRASUS'\nLANDEPLATZ",
 			esES = "ALTO DE\nKRASUS",
@@ -4830,7 +5361,8 @@ ns.Maps = {
 	["dqa:DROWNED"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas DROWNED
 		{ id = "title", style = "title", en = "The Drowned City", area = { 16550 }, -- The Drowned City
 		  x = 0.36228, y = 0.06737, w = 0.34032, h = 0.05838, cx = 0.53244, cy = 0.09656, mw = 0.31990,
-		  e = { 0.000000, 0.333008, 0.273438, 0.311523 },
+		  e = { 0.000000, 0.333008, 0.315430, 0.353516 },
+		  src = "THE DROWNED CITY",
 		  text = {
 			deDE = "DIE VERSUNKENE STADT",
 			esES = "LA CIUDAD SUMERGIDA",
@@ -4845,7 +5377,8 @@ ns.Maps = {
 		},
 		{ id = "altar", style = "label", lines = 2, en = "Altar of the Serpent", area = { 17040 }, -- Altar of the Serpent
 		  x = 0.42116, y = 0.21856, w = 0.11277, h = 0.06886, cx = 0.47754, cy = 0.25299, mw = 0.10601,
-		  e = { 0.364258, 0.474609, 0.058594, 0.103516 },
+		  e = { 0.560547, 0.670898, 0.059570, 0.104492 },
+		  src = "ALTAR OF\nTHE SERPENT",
 		  text = {
 			deDE = "ALTAR DER\nSCHLANGE",
 			esES = "ALTAR DE LA\nSERPIENTE",
@@ -4860,7 +5393,8 @@ ns.Maps = {
 		},
 		{ id = "amphitheater", style = "label", lines = 2, en = "Eternal Amphitheater", area = { 17041 }, -- Eternal Amphitheater
 		  x = 0.26946, y = 0.43114, w = 0.12575, h = 0.06886, cx = 0.33234, cy = 0.46557, mw = 0.11820,
-		  e = { 0.475586, 0.598633, 0.058594, 0.103516 },
+		  e = { 0.671875, 0.794922, 0.059570, 0.104492 },
+		  src = "ETERNAL\nAMPHITHEATER",
 		  text = {
 			deDE = "EWIGES\nAMPHITHEATER",
 			esES = "ANFITEATRO\nETERNO",
@@ -4875,7 +5409,8 @@ ns.Maps = {
 		},
 		{ id = "dais", style = "label", en = "Abyssal Dais", area = { 17042 }, -- Abyssal Dais
 		  x = 0.07685, y = 0.57784, w = 0.11477, h = 0.04341, cx = 0.13423, cy = 0.59955, mw = 0.10788,
-		  e = { 0.658203, 0.770508, 0.495117, 0.523438 },
+		  e = { 0.534180, 0.646484, 0.744141, 0.772461 },
+		  src = "ABYSSAL DAIS",
 		  text = {
 			deDE = "ABGRUNDPODIUM",
 			esES = "ESTRADO ABISAL",
@@ -4890,7 +5425,8 @@ ns.Maps = {
 		},
 		{ id = "hollow", style = "label", en = "Sunken Hollow", area = { 17037, 17853 }, -- Sunken Hollow
 		  x = 0.71058, y = 0.53593, w = 0.14172, h = 0.04192, cx = 0.78144, cy = 0.55689, mw = 0.13321,
-		  e = { 0.208008, 0.346680, 0.526367, 0.553711 },
+		  e = { 0.426758, 0.565430, 0.775391, 0.802734 },
+		  src = "SUNKEN HOLLOW",
 		  text = {
 			deDE = "VERSUNKENE HÖHLE",
 			esES = "HOYA HUNDIDA",
@@ -4905,7 +5441,8 @@ ns.Maps = {
 		},
 		{ id = "archives", style = "label", lines = 2, en = "Deep Archives", area = { 17039 }, -- Deep Archives
 		  x = 0.57984, y = 0.72754, w = 0.08782, h = 0.07036, cx = 0.62375, cy = 0.76272, mw = 0.08255,
-		  e = { 0.842773, 0.928711, 0.000000, 0.045898 },
+		  e = { 0.109375, 0.195312, 0.059570, 0.105469 },
+		  src = "DEEP\nARCHIVES",
 		  text = {
 			deDE = "ARCHIVE\nDER TIEFE",
 			esES = "ARCHIVOS DE LAS\nPROFUNDIDADES",
@@ -4922,7 +5459,8 @@ ns.Maps = {
 	["dqa:DROWNED2"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas DROWNED2
 		{ id = "title", style = "title", en = "The Drowned City", area = { 16550 }, -- The Drowned City
 		  x = 0.54990, y = 0.81138, w = 0.34132, h = 0.05539, cx = 0.72056, cy = 0.83907, mw = 0.32084,
-		  e = { 0.264648, 0.598633, 0.388672, 0.424805 },
+		  e = { 0.264648, 0.598633, 0.430664, 0.466797 },
+		  src = "THE DROWNED CITY",
 		  text = {
 			deDE = "DIE VERSUNKENE STADT",
 			esES = "LA CIUDAD SUMERGIDA",
@@ -4937,7 +5475,8 @@ ns.Maps = {
 		},
 		{ id = "atalbyzal", style = "label", -- Atal'Byzal
 		  x = 0.67066, y = 0.42216, w = 0.11477, h = 0.04192, cx = 0.72804, cy = 0.44311, mw = 0.10788,
-		  e = { 0.347656, 0.459961, 0.526367, 0.553711 },
+		  e = { 0.566406, 0.678711, 0.775391, 0.802734 },
+		  src = "ATAL'BYZAL",
 		  text = {
 			frFR = "ATAL’BYZAL",
 			koKR = "아탈바이잘",
@@ -4950,7 +5489,8 @@ ns.Maps = {
 	["dqa:EXCAVATION"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas EXCAVATION
 		{ id = "title", style = "title", en = "Excavation Site: Wetlands", area = { 16732, 17732 }, -- Excavation Site: Wetlands
 		  x = 0.32834, y = 0.06437, w = 0.48902, h = 0.05689, cx = 0.57335, cy = 0.09356, mw = 0.45968,
-		  e = { 0.299805, 0.778320, 0.312500, 0.349609 },
+		  e = { 0.299805, 0.778320, 0.354492, 0.391602 },
+		  src = "EXCAVATION SITE: WETLANDS",
 		  text = {
 			deDE = "AUSGRABUNGSSTÄTTE: SUMPFLAND",
 			esES = "EXCAVACIÓN: LOS HUMEDALES",
@@ -4965,7 +5505,8 @@ ns.Maps = {
 		},
 		{ id = "thicket", style = "label", lines = 2, en = "Stalker's Thicket", area = { 16878 }, -- Stalker's Thicket
 		  x = 0.30040, y = 0.37725, w = 0.09481, h = 0.07036, cx = 0.34780, cy = 0.41243, mw = 0.08912,
-		  e = { 0.000000, 0.092773, 0.058594, 0.104492 },
+		  e = { 0.196289, 0.289062, 0.059570, 0.105469 },
+		  src = "STALKER'S\nTHICKET",
 		  text = {
 			deDE = "PIRSCHERDICKICHT",
 			esES = "FRONDA DEL\nACECHADOR",
@@ -4980,7 +5521,8 @@ ns.Maps = {
 		},
 		{ id = "digsite", style = "label", lines = 2, en = "Lost Dig Site", area = { 16880 }, -- Lost Dig Site
 		  x = 0.08283, y = 0.47156, w = 0.08782, h = 0.07036, cx = 0.12675, cy = 0.50674, mw = 0.08255,
-		  e = { 0.093750, 0.179688, 0.058594, 0.104492 },
+		  e = { 0.290039, 0.375977, 0.059570, 0.105469 },
+		  src = "LOST DIG\nSITE",
 		  text = {
 			deDE = "VERGESSENE\nAUSGRABUNGSSTÄTTE",
 			esES = "EXCAVACIÓN\nOLVIDADA",
@@ -4995,7 +5537,8 @@ ns.Maps = {
 		},
 		{ id = "marsh", style = "label", en = "Lost Marsh", area = { 16877 }, -- Lost Marsh
 		  x = 0.52894, y = 0.45659, w = 0.13673, h = 0.04341, cx = 0.59731, cy = 0.47829, mw = 0.12852,
-		  e = { 0.771484, 0.905273, 0.495117, 0.523438 },
+		  e = { 0.647461, 0.781250, 0.744141, 0.772461 },
+		  src = "LOST MARSH",
 		  text = {
 			deDE = "VERLORENER MARSCH",
 			esES = "MARJAL PERDIDO",
@@ -5010,7 +5553,8 @@ ns.Maps = {
 		},
 		{ id = "guardian", style = "label", lines = 2, en = "Site of the Guardian", area = { 16879 }, -- Site of the Guardian
 		  x = 0.34232, y = 0.74102, w = 0.10379, h = 0.07036, cx = 0.39421, cy = 0.77620, mw = 0.09756,
-		  e = { 0.180664, 0.282227, 0.058594, 0.104492 },
+		  e = { 0.376953, 0.478516, 0.059570, 0.105469 },
+		  src = "SITE OF THE\nGUARDIAN",
 		  text = {
 			deDE = "STÄTTE DES\nWÄCHTERS",
 			esES = "LUGAR DEL\nGUARDIÁN",
@@ -5027,7 +5571,8 @@ ns.Maps = {
 	["dqa:KROLDOK"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas KROLDOK
 		{ id = "title", style = "title", en = "Krol'dok Stronghold", area = { 16842, 17780 }, -- Krol'dok Stronghold
 		  x = 0.10080, y = 0.07485, w = 0.41517, h = 0.05689, cx = 0.30838, cy = 0.10329, mw = 0.39026,
-		  e = { 0.000000, 0.406250, 0.350586, 0.387695 },
+		  e = { 0.000000, 0.406250, 0.392578, 0.429688 },
+		  src = "KROL'DOK STRONGHOLD",
 		  text = {
 			deDE = "FESTE KROL'DOK",
 			esES = "BASTIÓN KROL'DOK",
@@ -5044,7 +5589,8 @@ ns.Maps = {
 	["dqa:LORDAERON"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas LORDAERON
 		{ id = "market", style = "label", en = "Market Street", area = { 16617 }, -- Market Street
 		  x = 0.21058, y = 0.40868, w = 0.12475, h = 0.03743, cx = 0.27295, cy = 0.42740, mw = 0.11727,
-		  e = { 0.000000, 0.122070, 0.555664, 0.580078 },
+		  e = { 0.631836, 0.753906, 0.804688, 0.829102 },
+		  src = "MARKET STREET",
 		  text = {
 			deDE = "MARKTSTRASSE",
 			esES = "CALLE DEL MERCADO",
@@ -5059,7 +5605,8 @@ ns.Maps = {
 		},
 		{ id = "kings", style = "label", en = "King's Alley", area = { 16612 }, -- King's Alley
 		  x = 0.69162, y = 0.38323, w = 0.10878, h = 0.03892, cx = 0.74601, cy = 0.40269, mw = 0.10226,
-		  e = { 0.867188, 0.973633, 0.526367, 0.551758 },
+		  e = { 0.336914, 0.443359, 0.804688, 0.830078 },
+		  src = "KING'S ALLEY",
 		  text = {
 			deDE = "KÖNIGSGASSE",
 			esES = "CALLEJÓN DEL REY",
@@ -5074,7 +5621,8 @@ ns.Maps = {
 		},
 		{ id = "overlook", style = "label", lines = 2, en = "Lordamere Overlook", area = { 16615 }, -- Lordamere Overlook
 		  x = 0.49301, y = 0.61078, w = 0.10080, h = 0.06737, cx = 0.54341, cy = 0.64446, mw = 0.09475,
-		  e = { 0.681641, 0.780273, 0.058594, 0.102539 },
+		  e = { 0.877930, 0.976562, 0.059570, 0.103516 },
+		  src = "LORDAMERE\nOVERLOOK",
 		  text = {
 			deDE = "WARTE\nLORDAMERE",
 			esES = "MIRADOR DE\nLORDAMERE",
@@ -5089,7 +5637,8 @@ ns.Maps = {
 		},
 		{ id = "graveyard", style = "label", lines = 2, en = "Lordaeron Graveyard", area = { 16614 }, -- Lordaeron Graveyard
 		  x = 0.32136, y = 0.69311, w = 0.10180, h = 0.06437, cx = 0.37226, cy = 0.72530, mw = 0.09569,
-		  e = { 0.686523, 0.786133, 0.105469, 0.147461 },
+		  e = { 0.811523, 0.911133, 0.106445, 0.148438 },
+		  src = "LORDAERON\nGRAVEYARD",
 		  text = {
 			deDE = "FRIEDHOF VON\nLORDAERON",
 			esES = "CEMENTERIO\nDE LORDAERON",
@@ -5106,7 +5655,8 @@ ns.Maps = {
 	["dqa:SHAPERS"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas SHAPERS
 		{ id = "title", style = "title", -- Shaper's Terrace
 		  x = 0.51697, y = 0.06287, w = 0.25250, h = 0.04940, cx = 0.64222, cy = 0.08757, mw = 0.23735,
-		  e = { 0.508789, 0.755859, 0.461914, 0.494141 },
+		  e = { 0.269531, 0.516602, 0.677734, 0.709961 },
+		  src = "SHAPER'S TERRACE",
 		  text = {
 			deDE = "TERRASSE DES FORMERS",
 			esES = "BANCAL DEL CREADOR",
@@ -5122,7 +5672,8 @@ ns.Maps = {
 		},
 		{ id = "tribunal", style = "label", lines = 2, -- The Tribunal of Ages
 		  x = 0.14172, y = 0.11228, w = 0.09980, h = 0.06138, cx = 0.19162, cy = 0.14296, mw = 0.09381,
-		  e = { 0.000000, 0.097656, 0.192383, 0.232422 },
+		  e = { 0.603516, 0.701172, 0.193359, 0.233398 },
+		  src = "THE TRIBUNAL\nOF AGES",
 		  text = {
 			deDE = "DAS TRIBUNAL\nDER ZEITALTER",
 			esES = "EL TRIBUNAL DE\nLOS TIEMPOS",
@@ -5138,7 +5689,8 @@ ns.Maps = {
 		},
 		{ id = "regrowth", style = "label", lines = 2, -- Regrowth Vestibule
 		  x = 0.50100, y = 0.23204, w = 0.08882, h = 0.06138, cx = 0.54541, cy = 0.26272, mw = 0.08349,
-		  e = { 0.098633, 0.185547, 0.192383, 0.232422 },
+		  e = { 0.702148, 0.789062, 0.193359, 0.233398 },
+		  src = "REGROWTH\nVESTIBULE",
 		  text = {
 			deDE = "DAS VESTIBÜL DES\nNACHWACHSENS",
 			esES = "VESTÍBULO DEL\nRECRECIMIENTO",
@@ -5153,7 +5705,8 @@ ns.Maps = {
 		},
 		{ id = "path", style = "label", lines = 2, -- The Path of the Shaper
 		  x = 0.19162, y = 0.33832, w = 0.12275, h = 0.06287, cx = 0.25299, cy = 0.36976, mw = 0.11539,
-		  e = { 0.360352, 0.480469, 0.149414, 0.190430 },
+		  e = { 0.465820, 0.585938, 0.150391, 0.191406 },
+		  src = "THE PATH OF\nTHE SHAPER",
 		  text = {
 			koKR = "구체자의\n길", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -5161,7 +5714,8 @@ ns.Maps = {
 		},
 		{ id = "tarpits", style = "label", lines = 2, -- Loris' Tar Pits
 		  x = 0.39122, y = 0.46707, w = 0.07086, h = 0.05988, cx = 0.42665, cy = 0.49701, mw = 0.06661,
-		  e = { 0.644531, 0.713867, 0.192383, 0.231445 },
+		  e = { 0.257812, 0.327148, 0.235352, 0.274414 },
+		  src = "LORIS'\nTAR PITS",
 		  text = {
 			koKR = "로리스의\n타르 구덩이", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -5169,7 +5723,8 @@ ns.Maps = {
 		},
 		{ id = "isiz", style = "label", lines = 2, -- Isiz's Pillar
 		  x = 0.82535, y = 0.50000, w = 0.06188, h = 0.06287, cx = 0.85629, cy = 0.53144, mw = 0.05816,
-		  e = { 0.481445, 0.541992, 0.149414, 0.190430 },
+		  e = { 0.586914, 0.647461, 0.150391, 0.191406 },
+		  src = "ISIZ'S\nPILLAR",
 		  text = {
 			koKR = "이시즈의\n기둥", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -5177,7 +5732,8 @@ ns.Maps = {
 		},
 		{ id = "assim", style = "label", lines = 2, en = "Pillar of Assimilation", area = { 16929, 16986 }, -- Pillar of Assimilation
 		  x = 0.60479, y = 0.64222, w = 0.10878, h = 0.06138, cx = 0.65918, cy = 0.67290, mw = 0.10226,
-		  e = { 0.186523, 0.292969, 0.192383, 0.232422 },
+		  e = { 0.790039, 0.896484, 0.193359, 0.233398 },
+		  src = "PILLAR OF\nASSIMILATION",
 		  text = {
 			deDE = "SÄULE DER\nASSIMILIERUNG",
 			esES = "PILAR DE\nASIMILACIÓN",
@@ -5192,7 +5748,8 @@ ns.Maps = {
 		},
 		{ id = "talus", style = "label", -- Prismatic Talus
 		  x = 0.79042, y = 0.82784, w = 0.12774, h = 0.03593, cx = 0.85429, cy = 0.84581, mw = 0.12008,
-		  e = { 0.123047, 0.248047, 0.555664, 0.579102 },
+		  e = { 0.754883, 0.879883, 0.804688, 0.828125 },
+		  src = "PRISMATIC TALUS",
 		  text = {
 			deDE = "DER PRISMATISCHE TALUS",
 			esES = "TALUS PRISMÁTICO",
@@ -5209,7 +5766,8 @@ ns.Maps = {
 	["dqa:THANES"] = { iw = 1002, page = 3, -- Dungeon Quest Atlas THANES
 		{ id = "title", style = "title", -- Hall of Thanes
 		  x = 0.38822, y = 0.04491, w = 0.26547, h = 0.05689, cx = 0.52096, cy = 0.07335, mw = 0.24954,
-		  e = { 0.407227, 0.666992, 0.350586, 0.387695 },
+		  e = { 0.407227, 0.666992, 0.392578, 0.429688 },
+		  src = "HALL OF THANES",
 		  text = {
 			deDE = "HALLE DER THANEN",
 			esES = "SALÓN DE LOS FEUDALES",
@@ -5224,7 +5782,8 @@ ns.Maps = {
 		},
 		{ id = "reliquary", style = "label", lines = 2, -- Reliquary of Kings
 		  x = 0.54691, y = 0.18713, w = 0.09481, h = 0.06587, cx = 0.59431, cy = 0.22006, mw = 0.08912,
-		  e = { 0.109375, 0.202148, 0.105469, 0.148438 },
+		  e = { 0.234375, 0.327148, 0.106445, 0.149414 },
+		  src = "RELIQUARY\nOF KINGS",
 		  text = {
 			deDE = "DAS RELIQUIAR\nDER KÖNIGE",
 			esES = "RELICARIO DE\nLOS REYES",
@@ -5239,7 +5798,8 @@ ns.Maps = {
 		},
 		{ id = "darkiron", style = "label", lines = 2, -- Dark Iron Ingress
 		  x = 0.63074, y = 0.41617, w = 0.09381, h = 0.06138, cx = 0.67764, cy = 0.44686, mw = 0.08818,
-		  e = { 0.293945, 0.385742, 0.192383, 0.232422 },
+		  e = { 0.897461, 0.989258, 0.193359, 0.233398 },
+		  src = "DARK IRON\nINGRESS",
 		  text = {
 			deDE = "DER\nDUNKELEISENVORSTOSS",
 			esES = "ACCESO\nHIERRO NEGRO",
@@ -5254,7 +5814,8 @@ ns.Maps = {
 		},
 		{ id = "anvilmar", style = "label", lines = 2, -- Anvilmar's Rest
 		  x = 0.40619, y = 0.69611, w = 0.10679, h = 0.06437, cx = 0.45958, cy = 0.72829, mw = 0.10038,
-		  e = { 0.787109, 0.891602, 0.105469, 0.147461 },
+		  e = { 0.000000, 0.104492, 0.150391, 0.192383 },
+		  src = "ANVILMAR'S\nREST",
 		  text = {
 			deDE = "ANVILMARS\nRAST",
 			esES = "REPOSO DE\nYUNQUEMAR",
@@ -5271,7 +5832,8 @@ ns.Maps = {
 	["dj:UpperBlackrockSpireMap"] = { iw = 1024, page = 3, -- DungeonJournal UpperBlackrockSpireMap
 		{ id = "title", style = "title", en = "Blackrock Spire", area = { 1583, 17804 }, -- Blackrock Spire
 		  x = 0.48730, y = 0.16837, w = 0.35938, h = 0.06296, cx = 0.66699, cy = 0.19985, mw = 0.33781,
-		  e = { 0.000000, 0.359375, 0.149414, 0.191406 },
+		  e = { 0.105469, 0.464844, 0.150391, 0.192383 },
+		  src = "BLACKROCK SPIRE",
 		  text = {
 			deDE = "SCHWARZFELSSPITZE",
 			esES = "CUMBRE DE ROCA NEGRA",
@@ -5287,7 +5849,8 @@ ns.Maps = {
 		},
 		{ id = "binding", style = "label", lines = 2, -- Hall of Binding
 		  x = 0.04492, y = 0.18009, w = 0.07812, h = 0.05564, cx = 0.08398, cy = 0.20791, mw = 0.07344,
-		  e = { 0.667969, 0.746094, 0.350586, 0.387695 },
+		  e = { 0.667969, 0.746094, 0.392578, 0.429688 },
+		  src = "HALL OF\nBINDING",
 		  text = {
 			deDE = "HALLE DER\nBINDUNG",
 			esES = "SALA DE\nVÍNCULOS",
@@ -5303,7 +5866,8 @@ ns.Maps = {
 		},
 		{ id = "stadium", style = "label", -- Blackrock Stadium
 		  x = 0.53711, y = 0.25329, w = 0.15430, h = 0.04100, cx = 0.61426, cy = 0.27379, mw = 0.14504,
-		  e = { 0.460938, 0.615234, 0.526367, 0.553711 },
+		  e = { 0.679688, 0.833984, 0.775391, 0.802734 },
+		  src = "BLACKROCK STADIUM",
 		  text = {
 			deDE = "SCHWARZFELSSTADION",
 			esES = "ESTADIO DE ROCA NEGRA",
@@ -5319,7 +5883,8 @@ ns.Maps = {
 		},
 		{ id = "blackhand", style = "label", lines = 2, -- Hall of Blackhand
 		  x = 0.40137, y = 0.33529, w = 0.09961, h = 0.06149, cx = 0.45117, cy = 0.36603, mw = 0.09363,
-		  e = { 0.542969, 0.642578, 0.149414, 0.190430 },
+		  e = { 0.648438, 0.748047, 0.150391, 0.191406 },
+		  src = "HALL OF\nBLACKHAND",
 		  text = {
 			deDE = "SCHWARZFAUSTHALLE",
 			esES = "SALA DE\nPUÑO NEGRO",
@@ -5335,7 +5900,8 @@ ns.Maps = {
 		},
 		{ id = "blackwing", style = "label", lines = 2, en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
 		  x = 0.66602, y = 0.32357, w = 0.09863, h = 0.05857, cx = 0.71533, cy = 0.35286, mw = 0.09271,
-		  e = { 0.714844, 0.813477, 0.192383, 0.231445 },
+		  e = { 0.328125, 0.426758, 0.235352, 0.274414 },
+		  src = "BLACKWING\nLAIR",
 		  text = {
 			deDE = "PECHSCHWINGENHORT",
 			esES = "GUARIDA\nALANEGRA",
@@ -5351,7 +5917,8 @@ ns.Maps = {
 		},
 		{ id = "rookery", style = "label", -- The Rookery
 		  x = 0.11621, y = 0.39531, w = 0.10645, h = 0.04246, cx = 0.16943, cy = 0.41654, mw = 0.10006,
-		  e = { 0.000000, 0.106445, 0.526367, 0.554688 },
+		  e = { 0.782227, 0.888672, 0.744141, 0.772461 },
+		  src = "THE ROOKERY",
 		  text = {
 			deDE = "DIE BRUTSTÄTTE",
 			esES = "EL GRAJERO",
@@ -5367,7 +5934,8 @@ ns.Maps = {
 		},
 		{ id = "furnace", style = "label", -- The Furnace
 		  x = 0.71484, y = 0.57687, w = 0.10449, h = 0.04685, cx = 0.76709, cy = 0.60029, mw = 0.09822,
-		  e = { 0.756836, 0.861328, 0.461914, 0.493164 },
+		  e = { 0.208984, 0.313477, 0.710938, 0.742188 },
+		  src = "THE FURNACE",
 		  text = {
 			deDE = "DER SCHMELZOFEN",
 			esES = "EL HORNO",
@@ -5383,7 +5951,8 @@ ns.Maps = {
 		},
 		{ id = "dragonspire", style = "label", lines = 2, -- Dragonspire Hall
 		  x = 0.05762, y = 0.71889, w = 0.10156, h = 0.05857, cx = 0.10840, cy = 0.74817, mw = 0.09547,
-		  e = { 0.814453, 0.916016, 0.192383, 0.231445 },
+		  e = { 0.427734, 0.529297, 0.235352, 0.274414 },
+		  src = "DRAGONSPIRE\nHALL",
 		  text = {
 			deDE = "DRACHENSPITZHALLE",
 			esES = "SALA\nDRACOPICO",
@@ -5399,7 +5968,8 @@ ns.Maps = {
 		},
 		{ id = "throne", style = "label", -- Spire Throne
 		  x = 0.40234, y = 0.78331, w = 0.10840, h = 0.04685, cx = 0.45654, cy = 0.80673, mw = 0.10189,
-		  e = { 0.862305, 0.970703, 0.461914, 0.493164 },
+		  e = { 0.314453, 0.422852, 0.710938, 0.742188 },
+		  src = "SPIRE THRONE",
 		  text = {
 			deDE = "SPITZENTHRON",
 			esES = "TRONO ESPIRAL",
@@ -5417,7 +5987,8 @@ ns.Maps = {
 	["dj:ShadowfangKeep313Fresh"] = { iw = 1002, page = 3, -- DungeonJournal ShadowfangKeep313Fresh
 		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
 		  x = 0.33832, y = 0.03892, w = 0.35030, h = 0.05539, cx = 0.51347, cy = 0.06662, mw = 0.32928,
-		  e = { 0.599609, 0.942383, 0.388672, 0.424805 },
+		  e = { 0.599609, 0.942383, 0.430664, 0.466797 },
+		  src = "SHADOWFANG KEEP",
 		  text = {
 			deDE = "BURG SCHATTENFANG",
 			esES = "CASTILLO DE COLMILLO OSCURO",
@@ -5432,10 +6003,11 @@ ns.Maps = {
 		},
 		},
 	},
-	["dj:AlcazPrisonMap2"] = { iw = 1024, page = 3, -- DungeonJournal AlcazPrisonMap2
+	["2994_2"] = { iw = 1024, page = 3, -- Alcaz Prison / Maximum Security Unit
 		{ id = "title", style = "title", en = "Alcaz Prison", area = { 16620 }, -- Alcaz Prison
 		  x = 0.16699, y = 0.12445, w = 0.29492, h = 0.06149, cx = 0.31445, cy = 0.15520, mw = 0.27723,
-		  e = { 0.643555, 0.938477, 0.149414, 0.190430 },
+		  e = { 0.000000, 0.294922, 0.193359, 0.234375 },
+		  src = "ALCAZ PRISON",
 		  text = {
 			deDE = "DAS GEFÄNGNIS VON ALCAZ",
 			esES = "PRISIÓN DE ALCAZ",
@@ -5450,7 +6022,8 @@ ns.Maps = {
 		},
 		{ id = "maxsec", style = "label", lines = 2, -- Maximum Security
 		  x = 0.46875, y = 0.43192, w = 0.20410, h = 0.08638, cx = 0.57080, cy = 0.47511, mw = 0.19186,
-		  e = { 0.000000, 0.204102, 0.000000, 0.057617 },
+		  e = { 0.195312, 0.399414, 0.000000, 0.057617 },
+		  src = "MAXIMUM SECURITY\nUNIT",
 		  text = {
 			deDE = "DER\nHOCHSICHERHEITSTRAKT",
 			esES = "MÁXIMA\nSEGURIDAD",
@@ -5464,10 +6037,11 @@ ns.Maps = {
 		},
 		},
 	},
-	["dj:DrownedCityAtalByzalMap"] = { iw = 1024, page = 3, -- DungeonJournal DrownedCityAtalByzalMap
+	["2970_2"] = { iw = 1024, page = 3, -- The Drowned City / Atal'Byzal
 		{ id = "title", style = "title", en = "The Drowned City", area = { 16550 }, -- The Drowned City
 		  x = 0.54980, y = 0.80966, w = 0.34375, h = 0.05857, cx = 0.72168, cy = 0.83895, mw = 0.32312,
-		  e = { 0.000000, 0.343750, 0.233398, 0.272461 },
+		  e = { 0.530273, 0.874023, 0.235352, 0.274414 },
+		  src = "THE DROWNED CITY",
 		  text = {
 			deDE = "DIE VERSUNKENE STADT",
 			esES = "LA CIUDAD SUMERGIDA",
@@ -5482,7 +6056,8 @@ ns.Maps = {
 		},
 		{ id = "atalbyzal", style = "label", -- Atal'Byzal
 		  x = 0.66992, y = 0.42460, w = 0.12305, h = 0.04539, cx = 0.73145, cy = 0.44729, mw = 0.11566,
-		  e = { 0.000000, 0.123047, 0.495117, 0.525391 },
+		  e = { 0.629883, 0.752930, 0.710938, 0.741211 },
+		  src = "ATAL'BYZAL",
 		  text = {
 			frFR = "ATAL’BYZAL",
 			koKR = "아탈바이잘",
@@ -5495,7 +6070,8 @@ ns.Maps = {
 	["dj:SunkenTempleMap"] = { iw = 1024, page = 3, -- DungeonJournal SunkenTempleMap
 		{ id = "title", style = "title", en = "The Temple of Atal'Hakkar", area = { 1477 }, -- The Temple of Atal'Hakkar
 		  x = 0.30762, y = 0.02928, w = 0.39941, h = 0.04539, cx = 0.50732, cy = 0.05198, mw = 0.37545,
-		  e = { 0.124023, 0.523438, 0.495117, 0.525391 },
+		  e = { 0.000000, 0.399414, 0.744141, 0.774414 },
+		  src = "THE TEMPLE OF ATAL'HAKKAR",
 		  text = {
 			deDE = "DER TEMPEL VON ATAL'HAKKAR",
 			esES = "EL TEMPLO DE ATAL'HAKKAR",
@@ -5510,10 +6086,495 @@ ns.Maps = {
 		},
 		},
 	},
+	["fdr:213"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 213
+		{ id = "title", style = "title", en = "Ragefire Chasm", area = { 2437 }, -- Ragefire Chasm
+		  x = 0.16667, y = 0.07186, w = 0.30938, h = 0.05240, cx = 0.32136, cy = 0.09805, mw = 0.29082,
+		  e = { 0.625977, 0.928711, 0.467773, 0.501953 },
+		  src = "RAGEFIRE CHASM",
+		  text = {
+			deDE = "DER FLAMMENSCHLUND",
+			esES = "SIMA ÍGNEA",
+			esMX = "SIMA ÍGNEA",
+			frFR = "GOUFFRE DE RAGEFEU",
+			itIT = "BARATRO DI FIAMMA FURENTE",
+			koKR = "성난불길 협곡",
+			ptBR = "CAVERNAS ÍGNEAS",
+			ruRU = "ОГНЕННАЯ ПРОПАСТЬ",
+			zhCN = "怒焰裂谷",
+			zhTW = "怒焰裂谷",
+		},
+		},
+	},
+	["fdr:221"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 221
+		{ id = "title", style = "title", en = "Blackfathom Deeps", area = { 719, 2797 }, -- Blackfathom Deeps
+		  x = 0.34431, y = 0.03593, w = 0.38124, h = 0.04940, cx = 0.53493, cy = 0.06063, mw = 0.35836,
+		  e = { 0.517578, 0.890625, 0.677734, 0.709961 },
+		  src = "BLACKFATHOM DEEPS",
+		  text = {
+			deDE = "TIEFSCHWARZE GROTTE",
+			esES = "CAVERNAS DE BRAZANEGRA",
+			esMX = "CAVERNAS DE BRAZANEGRA",
+			frFR = "PROFONDEURS DE BRASSENOIRE",
+			itIT = "ABISSI DI FONDOCUPO",
+			koKR = "검은심연 나락",
+			ptBR = "PROFUNDEZAS NEGRAS",
+			ruRU = "НЕПРОГЛЯДНАЯ ПУЧИНА",
+			zhCN = "黑暗深渊",
+			zhTW = "黑澗深淵",
+		},
+		},
+		{ id = "sacellum", style = "label", lines = 2, -- The Drowned Sacellum
+		  x = 0.56088, y = 0.27395, w = 0.13972, h = 0.05389, cx = 0.63074, cy = 0.30090, mw = 0.13134,
+		  e = { 0.089844, 0.226562, 0.467773, 0.502930 },
+		  src = "THE DROWNED\nSACELLUM",
+		  text = {
+			deDE = "DIE VERSUNKENE\nWEIHEKAMMER",
+			esES = "EL TEMPLETE\nSUMERGIDO",
+			esMX = "EL TEMPLETE\nSUMERGIDO",
+			frFR = "LE SACELLUM\nENGLOUTI",
+			itIT = "TEMPIO\nSOMMERSO",
+			koKR = "가라앉은\n제단",
+			ptBR = "O SACELO\nINUNDADO",
+			ruRU = "ЗАТОПЛЕННАЯ\nЧАСОВНЯ",
+			zhCN = "水下庙宇",
+			zhTW = "水下廟宇",
+		},
+		},
+		{ id = "askar", style = "label", lines = 2, -- The Pool of Ask'ar
+		  x = 0.27445, y = 0.46856, w = 0.09581, h = 0.05689, cx = 0.32236, cy = 0.49701, mw = 0.09006,
+		  e = { 0.747070, 0.840820, 0.392578, 0.429688 },
+		  src = "THE POOL\nOF ASK'AR",
+		  text = {
+			deDE = "DER TEICH\nVON ASK'AR",
+			esES = "LA ALBERCA\nDE ASK'AR",
+			esMX = "LA ALBERCA\nDE ASK'AR",
+			frFR = "LE BASSIN\nD'ASK'AR",
+			itIT = "STAGNO DI\nASK'AR",
+			koKR = "아스카르\n연못",
+			ptBR = "O POÇO DE\nASK'AR",
+			ruRU = "ПРУД\nАСК'АРА",
+			zhCN = "阿斯卡之池",
+			zhTW = "阿斯卡之池",
+		},
+		},
+	},
+	["fdr:291"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 291
+		{ id = "title", style = "title", -- Deadmines
+		  x = 0.43713, y = 0.05389, w = 0.20958, h = 0.04790, cx = 0.54192, cy = 0.07784, mw = 0.19701,
+		  e = { 0.423828, 0.628906, 0.710938, 0.742188 },
+		  src = "DEADMINES",
+		  text = {
+			deDE = "TODESMINEN",
+			esES = "MINAS DE LA MUERTE",
+			esMX = "MINAS DE LA MUERTE",
+			frFR = "MORTEMINES",
+			itIT = "MINIERE DELLA MORTE",
+			koKR = "죽음의 폐광",
+			ptBR = "MINAS MORTAS",
+			ruRU = "МЕРТВЫЕ КОПИ",
+			zhCN = "死亡矿井",
+			zhTW = "死亡礦坑",
+		},
+		},
+		{ id = "foundry", style = "label", -- Goblin Foundry
+		  x = 0.55289, y = 0.49551, w = 0.11976, h = 0.04341, cx = 0.61277, cy = 0.51722, mw = 0.11257,
+		  e = { 0.000000, 0.117188, 0.775391, 0.803711 },
+		  src = "GOBLIN FOUNDRY",
+		  text = {
+			deDE = "GOBLINGIESSEREI",
+			esES = "FUNDICIÓN GOBLIN",
+			esMX = "FUNDICIÓN GOBLIN",
+			frFR = "FONDERIE DES GOBELINS",
+			itIT = "FONDERIA DEI GOBLIN",
+			koKR = "고블린 주물 공장",
+			ptBR = "FUNDIÇÃO DOS GOBLINS",
+			ruRU = "ГОБЛИНСКИЙ ЦЕХ",
+			zhCN = "地精锻造厂",
+			zhTW = "哥布林鍛造廠",
+		},
+		},
+		{ id = "mast", style = "label", -- Mast Room
+		  x = 0.32535, y = 0.82485, w = 0.08982, h = 0.04341, cx = 0.37026, cy = 0.84656, mw = 0.08443,
+		  e = { 0.118164, 0.206055, 0.775391, 0.803711 },
+		  src = "MAST ROOM",
+		  text = {
+			deDE = "MASTRAUM",
+			esES = "SALA DEL MÁSTIL",
+			esMX = "SALA DEL MÁSTIL",
+			frFR = "SALLE DU MÂT",
+			itIT = "SALA DEL PENNONE",
+			koKR = "목재 작업장",
+			ptBR = "SALA DO MASTRO",
+			ruRU = "МАЧТОВАЯ МАСТЕРСКАЯ",
+			zhCN = "船桅室",
+			zhTW = "船桅室",
+		},
+		},
+	},
+	["fdr:292"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 292
+		{ id = "title", style = "title", -- Deadmines
+		  x = 0.40120, y = 0.05240, w = 0.21257, h = 0.04940, cx = 0.50749, cy = 0.07710, mw = 0.19982,
+		  e = { 0.000000, 0.208008, 0.710938, 0.743164 },
+		  src = "DEADMINES",
+		  text = {
+			deDE = "TODESMINEN",
+			esES = "MINAS DE LA MUERTE",
+			esMX = "MINAS DE LA MUERTE",
+			frFR = "MORTEMINES",
+			itIT = "MINIERE DELLA MORTE",
+			koKR = "죽음의 폐광",
+			ptBR = "MINAS MORTAS",
+			ruRU = "МЕРТВЫЕ КОПИ",
+			zhCN = "死亡矿井",
+			zhTW = "死亡礦坑",
+		},
+		},
+		{ id = "foundry", style = "label", -- Goblin Foundry
+		  x = 0.15868, y = 0.67066, w = 0.12076, h = 0.04341, cx = 0.21906, cy = 0.69237, mw = 0.11351,
+		  e = { 0.207031, 0.325195, 0.775391, 0.803711 },
+		  src = "GOBLIN FOUNDRY",
+		  text = {
+			deDE = "GOBLINGIESSEREI",
+			esES = "FUNDICIÓN GOBLIN",
+			esMX = "FUNDICIÓN GOBLIN",
+			frFR = "FONDERIE DES GOBELINS",
+			itIT = "FONDERIA DEI GOBLIN",
+			koKR = "고블린 주물 공장",
+			ptBR = "FUNDIÇÃO DOS GOBLINS",
+			ruRU = "ГОБЛИНСКИЙ ЦЕХ",
+			zhCN = "地精锻造厂",
+			zhTW = "哥布林鍛造廠",
+		},
+		},
+		{ id = "cove", style = "label", lines = 2, en = "Ironclad Cove", area = { 1582 }, -- Ironclad Cove
+		  x = 0.44711, y = 0.64371, w = 0.08184, h = 0.05988, cx = 0.48802, cy = 0.67365, mw = 0.07693,
+		  e = { 0.875000, 0.955078, 0.235352, 0.274414 },
+		  src = "IRONCLAD\nCOVE",
+		  text = {
+			deDE = "EISERNE\nBUCHT",
+			esES = "CALA DEL\nACORAZADO",
+			esMX = "CALA DEL\nACORAZADO",
+			frFR = "CRIQUE DU\nCUIRASSÉ",
+			itIT = "BAIA DELLA\nCORAZZATA",
+			koKR = "철갑 동굴",
+			ptBR = "COVIL\nENCOURAÇADO",
+			ruRU = "ПОТАЙНАЯ\nБУХТА",
+			zhCN = "铁甲湾",
+			zhTW = "鐵甲灣",
+		},
+		},
+	},
+	["fdr:279"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 279
+		{ id = "title", style = "title", en = "Wailing Caverns", area = { 718 }, -- Wailing Caverns
+		  x = 0.54990, y = 0.07635, w = 0.32635, h = 0.05240, cx = 0.71307, cy = 0.10254, mw = 0.30677,
+		  e = { 0.000000, 0.319336, 0.504883, 0.539062 },
+		  src = "WAILING CAVERNS",
+		  text = {
+			deDE = "HÖHLEN DES WEHKLAGENS",
+			esES = "CUEVAS DE LOS LAMENTOS",
+			esMX = "CUEVAS DE LOS LAMENTOS",
+			frFR = "CAVERNES DES LAMENTATIONS",
+			itIT = "CAVERNA DEI LAMENTI",
+			koKR = "통곡의 동굴",
+			ptBR = "CAVERNA ULULANTE",
+			ruRU = "ПЕЩЕРЫ СТЕНАНИЙ",
+			zhCN = "哀嚎洞穴",
+			zhTW = "哀嚎洞穴",
+		},
+		},
+	},
+	["fdr:311"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 311
+		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
+		  x = 0.34032, y = 0.87126, w = 0.34631, h = 0.05090, cx = 0.51347, cy = 0.89671, mw = 0.32553,
+		  e = { 0.000000, 0.338867, 0.609375, 0.642578 },
+		  src = "SHADOWFANG KEEP",
+		  text = {
+			deDE = "BURG SCHATTENFANG",
+			esES = "CASTILLO DE COLMILLO OSCURO",
+			esMX = "CASTILLO DE COLMILLO OSCURO",
+			frFR = "DONJON D’OMBRECROC",
+			itIT = "FORTE DI ZANNASCURA",
+			koKR = "그림자송곳니 성채",
+			ptBR = "BASTILHA DA PRESA NEGRA",
+			ruRU = "КРЕПОСТЬ ТЕМНОГО КЛЫКА",
+			zhCN = "影牙城堡",
+			zhTW = "影牙城堡",
+		},
+		},
+	},
+	["fdr:312"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 312
+		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
+		  x = 0.34032, y = 0.04192, w = 0.34631, h = 0.05090, cx = 0.51347, cy = 0.06737, mw = 0.32553,
+		  e = { 0.339844, 0.678711, 0.609375, 0.642578 },
+		  src = "SHADOWFANG KEEP",
+		  text = {
+			deDE = "BURG SCHATTENFANG",
+			esES = "CASTILLO DE COLMILLO OSCURO",
+			esMX = "CASTILLO DE COLMILLO OSCURO",
+			frFR = "DONJON D’OMBRECROC",
+			itIT = "FORTE DI ZANNASCURA",
+			koKR = "그림자송곳니 성채",
+			ptBR = "BASTILHA DA PRESA NEGRA",
+			ruRU = "КРЕПОСТЬ ТЕМНОГО КЛЫКА",
+			zhCN = "影牙城堡",
+			zhTW = "影牙城堡",
+		},
+		},
+	},
+	["fdr:313"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 313
+		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
+		  x = 0.34032, y = 0.04192, w = 0.34631, h = 0.05090, cx = 0.51347, cy = 0.06737, mw = 0.32553,
+		  e = { 0.000000, 0.338867, 0.643555, 0.676758 },
+		  src = "SHADOWFANG KEEP",
+		  text = {
+			deDE = "BURG SCHATTENFANG",
+			esES = "CASTILLO DE COLMILLO OSCURO",
+			esMX = "CASTILLO DE COLMILLO OSCURO",
+			frFR = "DONJON D’OMBRECROC",
+			itIT = "FORTE DI ZANNASCURA",
+			koKR = "그림자송곳니 성채",
+			ptBR = "BASTILHA DA PRESA NEGRA",
+			ruRU = "КРЕПОСТЬ ТЕМНОГО КЛЫКА",
+			zhCN = "影牙城堡",
+			zhTW = "影牙城堡",
+		},
+		},
+	},
+	["fdr:314"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 314
+		{ id = "title", style = "title", en = "Shadowfang Keep", area = { 209, 236 }, -- Shadowfang Keep
+		  x = 0.34032, y = 0.04192, w = 0.34631, h = 0.05090, cx = 0.51347, cy = 0.06737, mw = 0.32553,
+		  e = { 0.339844, 0.678711, 0.643555, 0.676758 },
+		  src = "SHADOWFANG KEEP",
+		  text = {
+			deDE = "BURG SCHATTENFANG",
+			esES = "CASTILLO DE COLMILLO OSCURO",
+			esMX = "CASTILLO DE COLMILLO OSCURO",
+			frFR = "DONJON D’OMBRECROC",
+			itIT = "FORTE DI ZANNASCURA",
+			koKR = "그림자송곳니 성채",
+			ptBR = "BASTILHA DA PRESA NEGRA",
+			ruRU = "КРЕПОСТЬ ТЕМНОГО КЛЫКА",
+			zhCN = "影牙城堡",
+			zhTW = "影牙城堡",
+		},
+		},
+	},
+	["fdr:1002297"] = { iw = 1002, page = 3, -- Forever Dungeon Routes floor 1002297
+		{ id = "title", style = "title", en = "Blackrock Spire", area = { 1583, 17804 }, -- Blackrock Spire
+		  x = 0.37425, y = 0.02994, w = 0.31437, h = 0.05240, cx = 0.53144, cy = 0.05614, mw = 0.29551,
+		  e = { 0.320312, 0.627930, 0.504883, 0.539062 },
+		  src = "BLACKROCK SPIRE",
+		  text = {
+			deDE = "SCHWARZFELSSPITZE",
+			esES = "CUMBRE DE ROCA NEGRA",
+			esMX = "CUMBRE DE ROCA NEGRA",
+			frFR = "PIC ROCHENOIRE",
+			itIT = "BASTIONI DI ROCCIANERA",
+			koKR = "검은바위 첨탑",
+			ptBR = "PICO DA ROCHA NEGRA",
+			ruRU = "ВЕРШИНА ЧЕРНОЙ ГОРЫ",
+			zhCN = "黑石塔",
+			zhTW = "黑石塔",
+		},
+		},
+		{ id = "stadium", style = "label", -- Blackrock Stadium
+		  x = 0.41617, y = 0.09880, w = 0.14072, h = 0.04042, cx = 0.48653, cy = 0.11901, mw = 0.13228,
+		  e = { 0.000000, 0.137695, 0.804688, 0.831055 },
+		  src = "BLACKROCK STADIUM",
+		  text = {
+			deDE = "SCHWARZFELSSTADION",
+			esES = "ESTADIO DE ROCA NEGRA",
+			esMX = "ESTADIO DE ROCA NEGRA",
+			frFR = "STADE ROCHENOIRE",
+			itIT = "STADIO DI ROCCIANERA",
+			koKR = "검은바위 투기장",
+			ptBR = "ESTÁDIO ROCHA NEGRA",
+			ruRU = "СТАДИОН ЧЕРНОЙ ГОРЫ",
+			zhCN = "黑石竞技场",
+			zhTW = "黑石競技場",
+		},
+		},
+		{ id = "blackhand", style = "label", lines = 2, -- Hall of Blackhand
+		  x = 0.29741, y = 0.17066, w = 0.09082, h = 0.05539, cx = 0.34281, cy = 0.19835, mw = 0.08537,
+		  e = { 0.000000, 0.088867, 0.467773, 0.503906 },
+		  src = "HALL OF\nBLACKHAND",
+		  text = {
+			deDE = "SCHWARZFAUSTHALLE",
+			esES = "SALA DE\nPUÑO NEGRO",
+			esMX = "SALA DE\nPUÑO NEGRO",
+			frFR = "SALLE DE\nMAIN-NOIRE",
+			itIT = "SALA DI\nMANONERA",
+			koKR = "검은손\n전당",
+			ptBR = "SALÃO DO\nMÃO NEGRA",
+			ruRU = "ЗАЛ\nЧЕРНОРУКА",
+			zhCN = "黑手大厅",
+			zhTW = "黑手大廳",
+		},
+		},
+		{ id = "blackwing", style = "label", lines = 2, en = "Blackwing Lair", area = { 2677 }, -- Blackwing Lair
+		  x = 0.53194, y = 0.15868, w = 0.09082, h = 0.05389, cx = 0.57735, cy = 0.18563, mw = 0.08537,
+		  e = { 0.227539, 0.316406, 0.467773, 0.502930 },
+		  src = "BLACKWING\nLAIR",
+		  text = {
+			deDE = "PECHSCHWINGENHORT",
+			esES = "GUARIDA\nALANEGRA",
+			esMX = "GUARIDA DE\nALANEGRA",
+			frFR = "REPAIRE DE\nL’AILE NOIRE",
+			itIT = "FORTEZZA\nDELL'ALA NERA",
+			koKR = "검은날개\n둥지",
+			ptBR = "COVIL ASA\nNEGRA",
+			ruRU = "ЛОГОВО\nКРЫЛА ТЬМЫ",
+			zhCN = "黑翼之巢",
+			zhTW = "黑翼之巢",
+		},
+		},
+		{ id = "furnace", style = "label", -- The Furnace
+		  x = 0.57385, y = 0.37575, w = 0.09880, h = 0.04042, cx = 0.62325, cy = 0.39596, mw = 0.09287,
+		  e = { 0.138672, 0.235352, 0.804688, 0.831055 },
+		  src = "THE FURNACE",
+		  text = {
+			deDE = "DER SCHMELZOFEN",
+			esES = "EL HORNO",
+			esMX = "EL HORNO",
+			frFR = "LA FOURNAISE",
+			itIT = "FORNACE ARDENTE",
+			koKR = "용광로",
+			ptBR = "A FORNALHA",
+			ruRU = "ГОРН",
+			zhCN = "熔炉",
+			zhTW = "熔爐",
+		},
+		},
+		{ id = "throne", style = "label", -- Spire Throne
+		  x = 0.29840, y = 0.54790, w = 0.09880, h = 0.03892, cx = 0.34780, cy = 0.56737, mw = 0.09287,
+		  e = { 0.444336, 0.541016, 0.804688, 0.830078 },
+		  src = "SPIRE THRONE",
+		  text = {
+			deDE = "SPITZENTHRON",
+			esES = "TRONO ESPIRAL",
+			esMX = "TRONO ESPIRAL",
+			frFR = "TRÔNE DU PIC",
+			itIT = "TRONO DEI BASTIONI",
+			koKR = "첨탑 사령실",
+			ptBR = "TRONO DA ESPÍCULA",
+			ruRU = "ВЕРХОВНЫЙ ТРОН",
+			zhCN = "尖塔王座",
+			zhTW = "尖塔王座",
+		},
+		},
+	},
+	["nr:ExcavationSite"] = { iw = 1002, page = 3, -- NeedRoll ExcavationSite
+		{ id = "title", style = "title", en = "Excavation Site: Wetlands", area = { 16732, 17732 }, -- Excavation Site: Wetlands
+		  x = 0.13074, y = 0.79042, w = 0.48703, h = 0.05988, cx = 0.37425, cy = 0.82036, mw = 0.45780,
+		  e = { 0.000000, 0.476562, 0.275391, 0.314453 },
+		  src = "EXCAVATION SITE: WETLANDS",
+		  text = {
+			deDE = "AUSGRABUNGSSTÄTTE: SUMPFLAND",
+			esES = "EXCAVACIÓN: LOS HUMEDALES",
+			esMX = "SITIO DE EXCAVACIÓN: LOS HUMEDALES",
+			frFR = "EXCAVATIONS : LES PALUNS",
+			koKR = "발굴 현장: 저습지",
+			ptBR = "SÍTIO DE ESCAVAÇÃO: PANTANAL",
+			ruRU = "РАСКОПКИ: БОЛОТИНА",
+			zhCN = "挖掘场：湿地",
+			zhTW = "挖掘場：濕地",
+		},
+		},
+	},
+	["nr:UpperBlackrockSpire1"] = { iw = 1002, page = 3, -- NeedRoll UpperBlackrockSpire1
+		{ id = "title", style = "title", -- Upper Blackrock Spire
+		  x = 0.31437, y = 0.02695, w = 0.43413, h = 0.05240, cx = 0.53144, cy = 0.05314, mw = 0.40808,
+		  e = { 0.000000, 0.424805, 0.540039, 0.574219 },
+		  src = "UPPER BLACKROCK SPIRE",
+		  text = {
+			deDE = "OBERE SCHWARZFELSSPITZE",
+			esES = "CUMBRE DE ROCA NEGRA SUPERIOR",
+			esMX = "CUMBRE DE ROCA NEGRA SUPERIOR",
+			frFR = "SOMMET DU PIC ROCHENOIRE",
+			itIT = "BASTIONI DI ROCCIANERA SUPERIORI",
+			koKR = "검은바위 첨탑 상층",
+			ptBR = "PICO DA ROCHA NEGRA SUPERIOR",
+			ruRU = "ВЕРХНЯЯ ЧАСТЬ ПИКА ЧЕРНОЙ ГОРЫ",
+			zhCN = "黑石塔上层",
+			zhTW = "黑石塔上層",
+		},
+		},
+		{ id = "dragonspire", style = "label", lines = 2, -- Dragonspire Hall
+		  x = 0.25948, y = 0.20509, w = 0.09581, h = 0.05240, cx = 0.30739, cy = 0.23129, mw = 0.09006,
+		  e = { 0.425781, 0.519531, 0.540039, 0.574219 },
+		  src = "DRAGONSPIRE\nHALL",
+		  text = {
+			deDE = "DRACHENSPITZHALLE",
+			esES = "SALA\nDRACOPICO",
+			esMX = "SALA\nDRACOPICO",
+			frFR = "HALL DE LA FLÈCHE\nDES DRAGONS",
+			itIT = "BASTIONE\nDEI DRAGHI",
+			koKR = "용첨탑\n전당",
+			ptBR = "SALÃO DO\nESPINODRAGO",
+			ruRU = "ЗАЛ\nДРАКОНОВ",
+			zhCN = "龙塔大厅",
+			zhTW = "龍塔大廳",
+		},
+		},
+	},
+	["nr:UpperBlackrockSpire2"] = { iw = 1002, page = 3, -- NeedRoll UpperBlackrockSpire2
+		{ id = "title", style = "title", -- Upper Blackrock Spire
+		  x = 0.31437, y = 0.02695, w = 0.43413, h = 0.05240, cx = 0.53144, cy = 0.05314, mw = 0.40808,
+		  e = { 0.520508, 0.945312, 0.540039, 0.574219 },
+		  src = "UPPER BLACKROCK SPIRE",
+		  text = {
+			deDE = "OBERE SCHWARZFELSSPITZE",
+			esES = "CUMBRE DE ROCA NEGRA SUPERIOR",
+			esMX = "CUMBRE DE ROCA NEGRA SUPERIOR",
+			frFR = "SOMMET DU PIC ROCHENOIRE",
+			itIT = "BASTIONI DI ROCCIANERA SUPERIORI",
+			koKR = "검은바위 첨탑 상층",
+			ptBR = "PICO DA ROCHA NEGRA SUPERIOR",
+			ruRU = "ВЕРХНЯЯ ЧАСТЬ ПИКА ЧЕРНОЙ ГОРЫ",
+			zhCN = "黑石塔上层",
+			zhTW = "黑石塔上層",
+		},
+		},
+		{ id = "binding", style = "label", lines = 2, -- Hall of Binding
+		  x = 0.22555, y = 0.16617, w = 0.06587, h = 0.05389, cx = 0.25848, cy = 0.19311, mw = 0.06192,
+		  e = { 0.317383, 0.381836, 0.467773, 0.502930 },
+		  src = "HALL OF\nBINDING",
+		  text = {
+			deDE = "HALLE DER\nBINDUNG",
+			esES = "SALA DE\nVÍNCULOS",
+			esMX = "SALA DE\nVÍNCULOS",
+			frFR = "HALL DES\nLIENS",
+			itIT = "SALA DEL\nVINCOLO",
+			koKR = "속박의\n전당",
+			ptBR = "SALÃO DA\nVINCULAÇÃO",
+			ruRU = "ЗАЛ ОКОВ",
+			zhCN = "禁锢之厅",
+			zhTW = "禁錮大廳",
+		},
+		},
+		{ id = "rookery", style = "label", -- The Rookery
+		  x = 0.28443, y = 0.36228, w = 0.09082, h = 0.03892, cx = 0.33184, cy = 0.38174, mw = 0.08537,
+		  e = { 0.541992, 0.630859, 0.804688, 0.830078 },
+		  src = "THE ROOKERY",
+		  text = {
+			deDE = "DIE BRUTSTÄTTE",
+			esES = "EL GRAJERO",
+			esMX = "EL CORVENTO",
+			frFR = "LA COLONIE",
+			itIT = "CORVERIA",
+			koKR = "부화장",
+			ptBR = "O VIVEIRO",
+			ruRU = "ГНЕЗДОВЬЕ",
+			zhCN = "驭雷栖巢",
+			zhTW = "培育所",
+		},
+		},
+	},
 	["bdm:st2"] = { iw = 1024, page = 3, -- Beester's Dungeon Maps st2
 		{ id = "title", style = "title", en = "Sunken Temple", area = { 1417 }, -- Sunken Temple
 		  x = 0.33789, y = 0.02051, w = 0.32161, h = 0.04297, cx = 0.49870, cy = 0.04199, mw = 0.30232,
-		  e = { 0.203125, 0.685547, 0.105469, 0.148438 },
+		  e = { 0.328125, 0.810547, 0.106445, 0.149414 },
+		  src = "SUNKEN TEMPLE",
 		  text = {
 			deDE = "VERSUNKENER TEMPEL",
 			esES = "TEMPLO SUMERGIDO",
@@ -5529,7 +6590,8 @@ ns.Maps = {
 		},
 		{ id = "lower", style = "label", size = 1.600, -- Lower Level
 		  x = 0.41862, y = 0.08008, w = 0.16146, h = 0.03516, cx = 0.49935, cy = 0.09766, mw = 0.15177,
-		  e = { 0.000000, 0.242188, 0.425781, 0.460938 },
+		  e = { 0.382812, 0.625000, 0.467773, 0.502930 },
+		  src = "LOWER LEVEL",
 		  text = {
 			koKR = "하층", -- UNOFFICIAL: tools/unofficial_names.json
 		},
@@ -5605,14 +6667,17 @@ ns.LeatrixKeys = {
 	["4:1024:2052"] = 166, -- Naxxramas / The Lower Necropolis
 	["4:0:2736"] = 167, -- Naxxramas / The Upper Necropolis
 	[":0:1368"] = 2959, -- City of Dalaran / City of Dalaran
-	[":1024:1368"] = "2959_2", -- City of Dalaran / City of Dalaran
+	[":1024:1368"] = "2959_2", -- City of Dalaran / The Underbelly
 	[":0:2060"] = 2998, -- Excavation Site: Wetlands / -
 	[":1024:2060"] = 2999, -- The Ruins of Lordaeron / -
 	[":0:2752"] = 3065, -- The Hall of Thanes / -
-	["4:2048:0"] = 2970, -- The Drowned City / -
+	["4:2048:0"] = 2970, -- The Drowned City / The Drowned City
+	["5:0:0"] = "2970_2", -- The Drowned City / Atal'Byzal
 	["4:3072:0"] = 3039, -- Krol'dok Stronghold / -
-	["4:2048:684"] = 2994, -- Alcaz Prison / -
-	["4:1024:2736"] = 3001, -- The Shaper's Terrace / -
+	["4:2048:684"] = 2994, -- Alcaz Prison / Main Unit
+	["4:3072:2736"] = "2994_2", -- Alcaz Prison / Maximum Security Unit
+	["4:1024:2736"] = 3001, -- The Shaper's Terrace / Shaper's Terrace
+	["5:1024:0"] = "3001_2", -- The Shaper's Terrace / Prismatic Talus
 	["4:3072:684"] = 2974, -- Blackmaw Hold / Blackmaw Grove
 	["4:2048:1368"] = "2974_2", -- Blackmaw Hold / Festering Grotto
 	["4:3072:1368"] = "2974_3", -- Blackmaw Hold / Depths of the Fallen Grove

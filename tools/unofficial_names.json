@@ -7,7 +7,8 @@
     "Used only when there is no official translation; official names (Babble) and labels.json 'text' overrides always win.",
     "Replace or remove an entry as soon as an official name appears. tools/build_labels.py lists every use.",
     "Dungeon floor names (Gordok Commons, Graveyard, Armory, Cathedral): taken from Leatrix Maps' locale file (Leatrix_Maps_Locale.lua), all languages; 'Center' (Naxxramas wing) koKR only. Added 2026-11-30.",
-    "'Lower Level' (Beester's Dungeon Maps' own Sunken Temple lower level picture): koKR only. Added 2026-11-30."
+    "'Lower Level' (Beester's Dungeon Maps' own Sunken Temple lower level picture): koKR only. Added 2026-11-30.",
+    "'Zedrik's Rest' (Blackmaw Hold picture, not in Babble or Leatrix Maps' locale): koKR only. Added 2026-12-02."
   ],
   "deDE": {
     "Gordok Commons": "Gordokhallen",
@@ -66,7 +67,8 @@
     "Armory": "무기고",
     "Cathedral": "예배당",
     "Center": "중앙",
-    "Lower Level": "하층"
+    "Lower Level": "하층",
+    "Zedrik's Rest": "제드릭의 안식처"
   },
   "zhCN": {
     "Gordok Commons": "戈多克议会",

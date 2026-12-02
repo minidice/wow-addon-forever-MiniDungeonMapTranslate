@@ -718,7 +718,7 @@
   "instance": 2959,
   "dungeon": "City of Dalaran",
   "map": "2959_2",
-  "level": "City of Dalaran",
+  "level": "The Underbelly",
   "art": "",
   "x": 1024,
   "y": 1368,
@@ -762,12 +762,23 @@
   "instance": 2970,
   "dungeon": "The Drowned City",
   "map": "2970",
-  "level": null,
+  "level": "The Drowned City",
   "art": "4",
   "x": 2048,
   "y": 0,
   "h": 683,
   "key": "4:2048:0"
+ },
+ {
+  "instance": 2970,
+  "dungeon": "The Drowned City",
+  "map": "2970_2",
+  "level": "Atal'Byzal",
+  "art": "5",
+  "x": 0,
+  "y": 0,
+  "h": 683,
+  "key": "5:0:0"
  },
  {
   "instance": 3039,
@@ -784,7 +795,7 @@
   "instance": 2994,
   "dungeon": "Alcaz Prison",
   "map": "2994",
-  "level": null,
+  "level": "Main Unit",
   "art": "4",
   "x": 2048,
   "y": 684,
@@ -792,15 +803,37 @@
   "key": "4:2048:684"
  },
  {
+  "instance": 2994,
+  "dungeon": "Alcaz Prison",
+  "map": "2994_2",
+  "level": "Maximum Security Unit",
+  "art": "4",
+  "x": 3072,
+  "y": 2736,
+  "h": 683,
+  "key": "4:3072:2736"
+ },
+ {
   "instance": 3001,
   "dungeon": "The Shaper's Terrace",
   "map": "3001",
-  "level": null,
+  "level": "Shaper's Terrace",
   "art": "4",
   "x": 1024,
   "y": 2736,
   "h": 683,
   "key": "4:1024:2736"
+ },
+ {
+  "instance": 3001,
+  "dungeon": "The Shaper's Terrace",
+  "map": "3001_2",
+  "level": "Prismatic Talus",
+  "art": "5",
+  "x": 1024,
+  "y": 0,
+  "h": 683,
+  "key": "5:1024:0"
  },
  {
   "instance": 2974,

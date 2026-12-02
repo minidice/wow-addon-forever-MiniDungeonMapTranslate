@@ -11,7 +11,7 @@ local _, ns = ...
 local SAME_AS = {
 	HallOfThanesMap = 3065, RuinsOfLordaeronMap = 2999, DalaranUnderbellyMap = "2959_2", DalaranCityMap = 2959,
 	DrownedCityMap = 2970, KroldokMap = 3039, AlcazPrisonMap = 2994, ShapersTerraceMap = 3001,
-	ExcavationSiteMap = 2998, ZulFarrakMap = 219, WailingCavernsFull = 279,
+	ExcavationSiteMap = 2998, AlcazPrisonMap2 = "2994_2", DrownedCityAtalByzalMap = "2970_2", ZulFarrakMap = 219, WailingCavernsFull = 279,
 	ShadowfangKeep1Fresh = 310, ShadowfangKeep6Fresh = 315,
 	BlackmawHoldGroveMap = 2974, BlackmawHoldFesteringGrottoMap = "2974_2", BlackmawHoldFallenGroveMap = "2974_3",
 	BlackmawHoldEldersMap = "2974_4", BlackmawHoldBurrowMap = "2974_5", BlackmawHoldForbiddenMagicMap = "2974_6",

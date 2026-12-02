@@ -67,7 +67,7 @@ local function Region(kind)
 	end
 	function r:SetAlpha(a) self.alpha = a end
 	function r:SetTextColor(...) self.color = { ... } end
-	function r:SetDrawLayer() end
+	function r:SetDrawLayer(layer, sub) self.layer, self.sub = layer, sub end
 	function r:SetJustifyH() end
 	function r:SetWordWrap(v) self.wrap = v end
 	function r:SetSpacing() end
@@ -87,6 +87,20 @@ local function Region(kind)
 	function r:SetClipsChildren(v) self.clips = v end
 	function r:SetFrameLevel(l) self.level = l end
 	function r:GetFrameLevel() return self.level or 1 end
+	function r:GetAlpha() return self.alpha or 1 end
+	function r:GetEffectiveAlpha() return self.alpha or 1 end
+	function r:GetTextColor() return unpack(self.color or { 1, 1, 1, 1 }) end
+	function r:GetText() return self.text end
+	function r:SetScale(s) self.scale = s end
+	function r:GetWidth() return self.w end
+	-- Line regions (turned patches): a texture drawn from the start to the end point, thickness wide
+	function r:CreateLine(_, layer, _, sub)
+		local t = Region("Line"); t.sub = sub; t.layer = layer
+		function t:SetStartPoint(_, rel, x, y) self.start = { x, y, rel } end
+		function t:SetEndPoint(_, rel, x, y) self.stop = { x, y, rel } end
+		function t:SetThickness(v) self.thickness = v end
+		self.lines = self.lines or {}; table.insert(self.lines, t); return t
+	end
 	return r
 end
 local frames = {}
@@ -117,9 +131,49 @@ ForeverDungeonJournal_NS = {
 	end,
 }
 
+-- Forever Dungeon Routes-like: one view object with a fixed 1002 x 668 canvas, 12 tiles and a picture texture.
+-- UpdateArt draws a floor and sets artSource; picture floors are turned (here by fdrView.angle, clockwise on screen,
+-- about the canvas center) and ToCanvas gives the canvas position of a picture point.
+local fdrCanvas = Region("Frame")
+fdrCanvas:SetSize(1002, 668)
+local fdrTiles = {}
+for i = 1, 12 do fdrTiles[i] = fdrCanvas:CreateTexture(nil, "BACKGROUND") end
+local fdrView = { canvas = fdrCanvas, tiles = fdrTiles, picture = fdrCanvas:CreateTexture(nil, "BACKGROUND"), angle = 0 }
+ForeverDungeonRoutes = {
+	Floors = { [226] = { tiles = { 1 } }, [279] = { tiles = { 1 } },
+		[1029591] = { image = { file = "maps\\dalaran" } }, [1030651] = { image = { file = "maps\\hallofthanes" } } },
+	MapView = fdrView,
+}
+function fdrView:UpdateArt()
+	local info = ForeverDungeonRoutes.Floors[self.floor]
+	self.artSource = self.minimap and "minimap" or (info.tiles and "tiles") or "picture"
+end
+function fdrView:ToCanvas(u, v)
+	if self.artSource ~= "picture" then return u * 1002, v * 668 end
+	local a = math.rad(self.angle)
+	local x, y = u * 1002 - 501, v * 668 - 334
+	return 501 + math.cos(a) * x - math.sin(a) * y, 334 + math.sin(a) * x + math.cos(a) * y
+end
+function fdrView:UpdateMapAlpha()
+	for _, t in ipairs(self.tiles) do t:SetAlpha(self.mapAlpha or 1) end
+	self.picture:SetAlpha(self.mapAlpha or 1)
+end
+
+-- NeedRoll-like: its window (global name) holds a map view (clip > canvas with 12 tiles); another view is laid on
+-- the game's world map the first time it shows
+local function NeedRollView()
+	local v = Region("Frame")
+	v.clip, v.canvas, v.pins = Region("Frame"), Region("Frame"), {}
+	v.tiles = {}
+	for i = 1, 12 do v.tiles[i] = v.canvas:CreateTexture(nil, "ARTWORK") end
+	return v
+end
+local nrWindow, nrPane, nrView = Region("Frame"), Region("Frame"), NeedRollView()
+nrWindow.children = { nrPane }; nrPane.children = { nrView }
+
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/NeedRoll.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -225,6 +279,15 @@ assert(shownCount(canvas.fonts) == 0, "fonts should hide on a map without labels
 showStratholme()
 assert(shownCount(patches()) == 7, "expected 7 Stratholme patches")
 assert(mainFont("십자군 광장"), "crusaders square")
+
+-- Leatrix 1.60.39: Art5 is 2048 x 2048, so its texture coordinates are fractions of 2048
+-- (Shaper's Terrace / Prismatic Talus: Art5 1024,0 -> "3001_2"; Atal'Byzal: Art5 0,0 -> "2970_2")
+canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art5")
+canvas.art:SetTexCoord((1024 + 0.5) / 2048, (2048 - 0.5) / 2048, 0.5 / 2048, (683 - 0.5) / 2048)
+assert(mainFont(ns.Maps["3001_2"][2].text.koKR), "Leatrix Art5 key (2048 wide): Prismatic Talus")
+canvas.art:SetTexCoord(0.5 / 2048, (1024 - 0.5) / 2048, 0.5 / 2048, (683 - 0.5) / 2048)
+assert(mainFont(ns.Maps["2970_2"][2].text.koKR), "Leatrix Art5 0,0: Atal'Byzal (the DungeonJournal picture's labels)")
+showStratholme()
 
 -- Too-wide label shrinks to the patch width
 ns.Maps[317][3].mw = 10 / 1024 -- "상가" is 2 * 12 * 0.9 = 21.6 wide
@@ -412,6 +475,12 @@ assert(djShown(ns.Maps[310][1].text.koKR) and not djShown(ns.Maps[219][1].text.k
 -- a picture with its own labels
 djRender(DJ .. "UpperBlackrockSpireMap")
 assert(djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR), "dj: own labels")
+-- pictures that Leatrix 1.60.39 also shows: labels under the Leatrix key
+djRender(DJ .. "AlcazPrisonMap2")
+assert(djShown(ns.Maps["2994_2"][2].text.koKR), "DungeonJournal AlcazPrisonMap2 -> 2994_2")
+djRender(DJ .. "DrownedCityAtalByzalMap")
+assert(djShown(ns.Maps["2970_2"][2].text.koKR), "DungeonJournal DrownedCityAtalByzalMap -> 2970_2")
+djRender(DJ .. "UpperBlackrockSpireMap")
 -- zoom
 djHolder:SetSize(1800, 1200); djHolder.scripts.OnSizeChanged(djHolder)
 assert(math.abs(djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR).size - 19 * 1800 / 1024) < 0.01, "DungeonJournal zoom")
@@ -461,5 +530,153 @@ assert(math.abs(bShown(thanes).size - 19 * 750 / 1024) < 0.01, "Beester's resize
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("Beester's Dungeon Maps: hooked", 1, true), "Beester's status")
+
+---------------------------------------------------------------- Forever Dungeon Routes
+local function fdrShown(text)
+	local found
+	for _, f in ipairs(fdrCanvas.fonts or {}) do
+		if f.shown and f.text == text then found = f end -- the last one is the main text
+	end
+	return found
+end
+local function fdrLines()
+	local out = {}
+	for _, l in ipairs(fdrCanvas.lines or {}) do if l.shown then out[#out + 1] = l end end
+	return out
+end
+local gnomeTitle = ns.Maps[226][1].text.koKR
+-- classic floor drawn from tiles: the labels of the same game map (Leatrix picture 226), not turned
+fdrView.floor = 226; fdrView:UpdateArt()
+local gt = assert(fdrShown(gnomeTitle), "FDR Gnomeregan labels")
+assert(math.abs(gt.size - 19 * 1002 / 1024) < 0.01, "FDR: size for the 1002-wide canvas")
+assert(#fdrLines() == 0, "FDR tiles: plain patches, no turned ones")
+-- the player chose the game's minimap pictures: no lettering there, nothing
+fdrView.minimap = true; fdrView:UpdateArt()
+assert(not fdrShown(gnomeTitle), "FDR minimap pictures: nothing")
+fdrView.minimap = nil
+-- Wailing Caverns: Leatrix's picture is a different (redrawn) map -> its own fdr: labels
+fdrView.floor = 279; fdrView:UpdateArt()
+assert(fdrShown(ns.Maps["fdr:279"][1].text.koKR), "FDR 279: own fdr: labels")
+-- a picture floor turned by 90 degrees (Dalaran = Leatrix 2959): patches turn with it, the text stays upright
+fdrView.floor = 1029591; fdrView.angle = 90; fdrView:UpdateArt()
+local dal = ns.Maps[2959][1]
+local dt = assert(fdrShown(dal.text.koKR), "FDR turned picture: labels shown")
+local ex, ey = fdrView:ToCanvas(dal.cx, dal.cy)
+local pt = dt.points[1]
+assert(pt[2] == fdrCanvas and math.abs(pt[4] - ex) < 0.01 and math.abs(pt[5] + ey) < 0.01, "FDR: text at the turned spot")
+assert(math.abs(dt.size - 19 * 1002 / 1024) < 0.01, "FDR turned: same text size")
+local lines = fdrLines()
+assert(#lines == #ns.Maps[2959], "FDR turned: one turned patch per label, got " .. #lines)
+local l1 = lines[1]
+assert(math.abs(l1.start[1] - l1.stop[1]) < 0.01 and l1.start[2] > l1.stop[2], "FDR: patch runs down the screen (turned 90)")
+assert(math.abs(l1.thickness - dal.h * 668) < 0.01, "FDR: patch thickness = its height on the map")
+assert(math.abs((l1.start[2] - l1.stop[2]) - dal.w * 1002) < 0.01, "FDR: patch length = its width on the map")
+assert(l1.tc[1] == dal.e[1], "FDR: turned patch uses the eraser texcoords")
+for _, t in ipairs(fdrCanvas.regions) do
+	assert(not (t.shown and t.layer == "BORDER" and t.sub == -3), "FDR turned: no plain patches")
+end
+assert(l1.layer == "BORDER" and l1.sub == -3, "FDR: patches below its BORDER room highlight")
+-- the small map fades the map art: labels follow
+fdrView.mapAlpha = 0.5; fdrView:UpdateMapAlpha()
+assert(fdrShown(dal.text.koKR).alpha == 0.5 and fdrLines()[1].alpha == 0.5, "FDR: labels fade with the map")
+fdrView.mapAlpha = 1; fdrView:UpdateMapAlpha()
+-- English client: a steeply turned picture gets the English upright; a barely turned one keeps its art
+LOCALE = "enUS"
+slash("lang auto")
+local de = assert(fdrShown("CITY OF DALARAN"), "FDR enUS: English redrawn upright on a turned map")
+assert(de.font == "Fonts\\FRIZQT__.TTF", "FDR enUS: latin font")
+assert(fdrShown("THE\nVIOLET CITADEL"), "FDR enUS: the art's wording (labels.json src)")
+fdrView.floor = 1030651; fdrView.angle = 3; fdrView:UpdateArt()
+assert(shownCount(fdrCanvas.fonts) == 0 and #fdrLines() == 0, "FDR enUS: barely turned map keeps its art")
+fdrView.floor = 226; fdrView:UpdateArt()
+assert(shownCount(fdrCanvas.fonts) == 0, "FDR enUS: tiles floor needs nothing")
+LOCALE = "koKR"
+slash("lang auto")
+-- a barely turned picture in Korean: translated and turned patches
+fdrView.floor = 1030651; fdrView:UpdateArt()
+assert(fdrShown(ns.Maps[3065][1].text.koKR) and #fdrLines() > 0, "FDR koKR: slightly turned map translated")
+-- turned by a fraction of a degree: plain patches at the picture's spot
+fdrView.angle = 0.2; fdrView:UpdateArt()
+assert(#fdrLines() == 0, "FDR: almost unturned picture gets plain patches")
+local flat = 0
+for _, t in ipairs(fdrCanvas.regions) do
+	if t.shown and t.layer == "BORDER" and t.sub == -3 then flat = flat + 1 end
+end
+assert(flat == #ns.Maps[3065], "FDR: one plain patch per label, got " .. flat)
+fdrView.angle = 3
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("Forever Dungeon Routes: hooked", 1, true), "FDR status")
+printed = {}
+slash("dump")
+assert(not table.concat(printed, "\n"):find("dump error", 1, true), "dump runs: " .. table.concat(printed, " / "):sub(1, 400))
+assert(table.concat(printed, "\n"):find("turned", 1, true), "dump shows the turn")
+
+---------------------------------------------------------------- NeedRoll
+local function runTickers()
+	for _, t in ipairs(TICKERS) do if not t.cancelled then t.fn() end end
+end
+local function nrShown(view, text)
+	local found
+	for _, f in ipairs(view.canvas.fonts or {}) do
+		if f.shown and f.text == text then found = f end -- the last one is the main text
+	end
+	return found
+end
+local function nrPatches(view)
+	local n = 0
+	for _, t in ipairs(view.canvas.regions or {}) do
+		if t.shown and t.layer == "ARTWORK" and t.sub == 6 then n = n + 1 end
+	end
+	return n
+end
+local NR = "Interface\\AddOns\\NeedRoll\\Media\\Maps\\"
+local nrTile = nrView.tiles[1]
+nrTile:SetSize(256, 256)
+runTickers()
+nrTile:SetTexture(NR .. "Classic\\gnomeregan\\gnomeregan1_1")
+assert(not nrShown(nrView, gnomeTitle), "NeedRoll: no window yet, nothing hooked")
+_G.NeedRollFrame = nrWindow
+runTickers()
+nrTile:SetTexture(NR .. "Classic\\gnomeregan\\gnomeregan1_1")
+local g1 = ns.Maps[226][1]
+local ng = assert(nrShown(nrView, gnomeTitle), "NeedRoll classic level: game map labels")
+assert(math.abs(ng.size - 19 * 1002 / 1024) < 0.01, "NeedRoll: text size for the 1002-wide map")
+-- drawn on the canvas itself (not a child frame over NeedRoll's route lines), at the map spot from its top left
+assert(ng.points[1][2] == nrView.canvas and math.abs(ng.points[1][4] - g1.cx * 1002) < 0.01
+	and math.abs(ng.points[1][5] + g1.cy * 668) < 0.01, "NeedRoll: text on the canvas at the map spot")
+assert(nrPatches(nrView) == #ns.Maps[226] and not nrView.canvas.lines, "NeedRoll: plain ARTWORK patches on the canvas")
+-- (only the title's gradient bands, clipping frames holding copies of the text, are child frames)
+for _, f in ipairs(frames) do assert(f.parent ~= nrView.canvas or f.clips, "NeedRoll: no patch frame over the canvas") end
+-- zoom: the tiles grow, the labels follow
+nrTile:SetSize(512, 512)
+assert(math.abs(ng.points[1][4] - g1.cx * 1002 * 2) < 0.01 and math.abs(ng.size - 2 * 19 * 1002 / 1024) < 0.01,
+	"NeedRoll zoom: labels follow the tile size")
+nrTile:SetSize(256, 256)
+nrTile:SetTexture(NR .. "Classic\\zulfarrak\\zulfarrak1")
+assert(nrShown(nrView, ns.Maps[219][1].text.koKR) and not nrShown(nrView, gnomeTitle), "NeedRoll: zulfarrak1 -> 219")
+nrTile:SetTexture(NR .. "Classic\\wailingcaverns\\wailingcaverns1_1")
+assert(nrShown(nrView, ns.Maps["fdr:279"][1].text.koKR), "NeedRoll: Wailing Caverns -> fdr:279")
+nrTile:SetTexture(NR .. "Classic\\blackrockspire\\blackrockspire7_1")
+assert(nrShown(nrView, ns.Maps["fdr:1002297"][1].text.koKR), "NeedRoll: Blackrock Stadium -> fdr:1002297")
+nrTile:SetTexture(NR .. "HallOfThanes_1")
+assert(nrShown(nrView, ns.Maps[3065][1].text.koKR), "NeedRoll: Santiago picture = Leatrix 3065")
+nrTile:SetTexture(NR .. "UpperBlackrockSpire2_1")
+assert(nrShown(nrView, ns.Maps["nr:UpperBlackrockSpire2"][2].text.koKR), "NeedRoll: its own picture")
+nrTile:SetTexture(449580) -- the game's own tiles (client language)
+assert(shownCount(nrView.canvas.fonts) == 0 and nrPatches(nrView) == 0, "NeedRoll game tiles: nothing")
+-- the world map layer, made later
+local nrLayer = NeedRollView()
+container.children = { overlay, nrLayer }
+WorldMapFrame:Show()
+runTickers()
+nrLayer.tiles[1]:SetSize(128, 128)
+nrLayer.tiles[1]:SetTexture(NR .. "Classic\\stratholme\\stratholme1_1")
+local ns1 = assert(nrShown(nrLayer, ns.Maps[317][1].text.koKR), "NeedRoll world map layer labels")
+assert(math.abs(ns1.points[1][4] - ns.Maps[317][1].cx * 1002 * 0.5) < 0.01, "NeedRoll world map layer: half size")
+runTickers() -- not hooked twice
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("NeedRoll: hooked, 2 map view(s) incl. world map", 1, true), "NeedRoll status")
 
 realPrint("smoke test ok")

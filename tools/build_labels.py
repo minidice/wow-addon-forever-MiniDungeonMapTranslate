@@ -65,6 +65,42 @@ def bdm_image(bdm_dir, name, cache={}):
         cache[name] = im
     return cache[name]
 
+# Forever Dungeon Routes (Checkov23): its copies of the game's classic map tiles (English, used on every client)
+DEFAULT_FDR = os.environ.get("MDMT_FDR_DIR",
+                             r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/ForeverDungeonRoutes")
+
+def fdr_image(fdr_dir, map_id, cache={}):
+    """Forever Dungeon Routes floor <uiMapID>: its 12 tiles (tiles/<file ID>.blp, listed in Data/Floors.lua) -> 1002 x 668.
+    Only floors whose entry has a tiles line right after its name line (floors without tiles show minimap pictures)."""
+    if "floors" not in cache:
+        src = open(os.path.join(fdr_dir, "Data", "Floors.lua"), encoding="utf-8").read()
+        cache["floors"] = {m.group(1): [int(x) for x in m.group(2).split(",")]
+                           for m in re.finditer(r'\[(\d+)\] = \{ name = [^\n]*\n\s*tiles = \{([^}]*)\}', src)}
+    if map_id not in cache:
+        ids = cache["floors"].get(map_id)
+        if not ids:
+            sys.exit(f"Forever Dungeon Routes floor {map_id} has no tiles in {fdr_dir}")
+        im = Image.new("RGB", (1024, 768))
+        for i, fid in enumerate(ids):
+            im.paste(Image.open(os.path.join(fdr_dir, "tiles", f"{fid}.blp")).convert("RGB"), ((i % 4) * 256, (i // 4) * 256))
+        cache[map_id] = im.crop((0, 0, DQA_W, DQA_H))
+    return cache[map_id]
+
+# NeedRoll (mikebvs): its own pictures Media/Maps/<Name>_1..12.tga (4x3 tiles of 256), visible 1002 x 668
+DEFAULT_NR = os.environ.get("MDMT_NR_DIR",
+                            r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/NeedRoll")
+
+def nr_image(nr_dir, name, cache={}):
+    if name not in cache:
+        im = Image.new("RGB", (1024, 768))
+        for n in range(1, 13):
+            fn = os.path.join(nr_dir, "Media", "Maps", f"{name}_{n}.tga")
+            if not os.path.exists(fn):
+                sys.exit(f"NeedRoll picture {name}_{n} not found in {nr_dir} (set MDMT_NR_DIR)")
+            im.paste(Image.open(fn).convert("RGB").resize((256, 256)), ((n - 1) % 4 * 256, (n - 1) // 4 * 256))
+        cache[name] = im.crop((0, 0, DQA_W, DQA_H))
+    return cache[name]
+
 def lua_key(m):
     """labels.json map key -> Lua table key: game map IDs stay numbers, "2959_2" / "dqa:X" / "dj:X" are strings."""
     return m if m.isdigit() else lua_str(m)
@@ -93,10 +129,17 @@ def dqa_image(dqa_dir, key, cache={}):
         cache[key] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[key]
 
-def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, bdm_dir=DEFAULT_BDM):
+def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, bdm_dir=DEFAULT_BDM,
+             fdr_dir=DEFAULT_FDR, nr_dir=DEFAULT_NR):
     """labels.json map key -> (image, width, height, Lua key, comment).
     "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
-    "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture)."""
+    "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture),
+    "bdm:<name>" = Beester's Dungeon Maps picture, "fdr:<uiMapID>" = Forever Dungeon Routes classic floor
+    (the game map where Leatrix changed its copy), "nr:<Name>" = NeedRoll picture."""
+    if key.startswith("fdr:"):
+        return fdr_image(fdr_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Forever Dungeon Routes floor " + key[4:]
+    if key.startswith("nr:"):
+        return nr_image(nr_dir, key[3:]), DQA_W, DQA_H, lua_str(key), "NeedRoll " + key[3:]
     if key.startswith("dqa:"):
         return dqa_image(dqa_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Dungeon Quest Atlas " + key[4:]
     if key.startswith("dj:"):
@@ -402,6 +445,8 @@ def main():
     ap.add_argument("--dqa", default=DEFAULT_DQA)
     ap.add_argument("--dj", default=DEFAULT_DJ)
     ap.add_argument("--bdm", default=DEFAULT_BDM)
+    ap.add_argument("--fdr", default=DEFAULT_FDR)
+    ap.add_argument("--nr", default=DEFAULT_NR)
     ap.add_argument("--babble", default=babble.DEFAULT_DIR)
     ap.add_argument("--preview", default="koKR", help="comma separated locales for reference/ previews ('' for none)")
     args = ap.parse_args()
@@ -418,7 +463,7 @@ def main():
     patches, slices, texts, info, groups = [], {}, {}, {}, []
     seed = 0
     for mid, m in cfg["maps"].items():
-        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.bdm)
+        img, iw, ih, lkey, comment = load_map(mid, by_map, args.leatrix, args.dqa, args.dj, args.bdm, args.fdr, args.nr)
         slices[mid] = img; info[mid] = (iw, ih, lkey, comment)
         group = []
         for lab in m["labels"]:
@@ -489,6 +534,12 @@ def main():
                 cx0 / iw, cy0 / mh, (cx1 - cx0) / iw, (cy1 - cy0) / mh,
                 (tx0 + tx1) / 2 / iw, (ty0 + ty1) / 2 / mh, (cx1 - cx0) * 0.94 / iw))
             out.append("\t\t  e = { %.6f, %.6f, %.6f, %.6f }," % tc(name))
+            # the English as written on the map (capitals), drawn upright where a map addon turns the picture
+            # (Forever Dungeon Routes); labels.json "src" overrides when the art's wording differs from "name"
+            src = lab.get("src") or split_lines(lab["name"].upper(), "enUS", lab.get("lines", 1))
+            if isinstance(src, str):
+                src = [src]
+            out.append("\t\t  src = %s," % lua_str(chr(10).join(src)))
             out.append("\t\t  text = {")
             for loc, lines in sorted(texts[name].items()):
                 mark = " -- UNOFFICIAL: tools/unofficial_names.json" if loc in temp[name] else ""
