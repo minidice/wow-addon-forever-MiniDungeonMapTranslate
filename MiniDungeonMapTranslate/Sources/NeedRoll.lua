@@ -14,6 +14,8 @@
 -- The labels are regions of the canvas itself (not a child frame, which would draw over NeedRoll's route and area
 -- lines, OVERLAY regions of the canvas): patches in ARTWORK over the ARTWORK tiles, placed through a placement
 -- (ns.ShowLabels place) at the tiles' scale (tile size / 256), laid out again when the tiles are resized.
+-- NeedRoll shows no player position on its dungeon maps: Position.lua draws it on the canvas (setting "needroll"),
+-- for its copies of the game maps and the pictures the floor data fits (not its own pictures).
 
 local _, ns = ...
 
@@ -59,6 +61,7 @@ local searched = {}     -- [window] = true once its map view was found
 local worldLayer        -- the view on the game's world map, once found
 local lastKey
 
+-- the labels' key, and the picture's key for the player position (game map ID or Leatrix picture key)
 local function KeyFor(path)
 	if type(path) ~= "string" then return nil end -- a file ID: the game's own (translated) tiles
 	local p = path:lower():gsub("/", "\\")
@@ -66,11 +69,15 @@ local function KeyFor(path)
 	if name then
 		-- tile 1: gnomeregan1_1 -> gnomeregan1, zulfarrak1 -> zulfarrak
 		local level = name:match("^(.-)_1$") or name:match("^(.-)1$")
-		return ns.GameMapKey(level and CLASSIC[level])
+		local id = level and CLASSIC[level]
+		return ns.GameMapKey(id), id
 	end
 	name = p:match("\\needroll\\media\\maps\\([^\\]+)_1$")
 	local key = name and PICTURES[name]
-	if key and ns.Maps[key] then return key end
+	-- its own pictures (nr:) have no floor data
+	local pos = not (type(key) == "string" and key:find("^nr:")) and key or nil
+	if key and ns.Maps[key] then return key, pos end
+	return nil, pos
 end
 
 local function IsMapView(f)
@@ -87,8 +94,9 @@ local function TileScale(st)
 end
 
 local function Update(st)
-	local key = KeyFor(st.path)
+	local key, pos = KeyFor(st.path)
 	st.key = key
+	ns.Position.Show(st.canvas, pos, st.place, "needroll")
 	ns.Debug("NeedRoll map", tostring(st.path), "->", tostring(key))
 	if key then
 		lastKey = key

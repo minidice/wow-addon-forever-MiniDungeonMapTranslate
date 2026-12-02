@@ -13,12 +13,14 @@
 - 지명은 공식 클라이언트 표기(LibBabble-SubZone)를 따릅니다. 영어와 같은 이름(예: 독일어 Stratholme)은 원본 그대로 둡니다.
 - 게임 클라이언트에 지역 이름이 있으면(던전 이름, Forever 신규 지역 등) 게임이 주는 이름을 먼저 씁니다.
 - 게임 데이터에 없는 지명(지도 제작자가 붙인 이름, 일부 층 이름)은 공식 번역이 없어 `tools/unofficial_names.json`의 **임시 번역**을 씁니다. 게임에서 `/mdmt dump`로 확인할 수 있습니다.
-- 명령어 `/mdmt`: 켜기/끄기 · `font` 글꼴 목록·변경 · `lang deDE|auto` 표시 언어 · `mode` 지우개만 보기 · `status` · `debug`
+- **던전 안 내 위치**(1.2.0): Leatrix Maps·NeedRoll은 던전 지도에 플레이어 위치를 보여 주지 않아, 그 지도가 열려 있을 때 내 위치(화살표)를 그립니다. 던전 안에서는 게임이 위치를 알려 주지 않으므로 비행 조련사까지의 거리로 계산합니다(Forever Dungeon Routes·Dungeon Quest Atlas와 같은 방식, 지도가 열려 있고 전투 중이 아닐 때만, 추적하던 퀘스트는 지도를 닫으면 돌아옴). 설정 창(게임 메뉴 > 설정 > 애드온) 또는 `/mdmt pos leatrix`, `/mdmt pos needroll`로 지도 애드온별로 끌 수 있습니다(기본 켜짐). 다른 애드온의 지도에는 관여하지 않습니다. 위치 데이터(비행 조련사, 층 좌표)는 Forever Dungeon Routes(Checkov23, MIT)에서 가져옴.
+- 명령어 `/mdmt`: 켜기/끄기 · `font` 글꼴 목록·변경 · `lang deDE|auto` 표시 언어 · `mode` 지우개만 보기 · `pos [leatrix|needroll]` 내 위치 · `config` 설정 창 · `status` · `debug`
 
 ## 개발
 ```
 python -m pip install pillow numpy lupa
 python tools/build_labels.py --preview koKR,deDE   # 지우개 패치·아틀라스·Data/Labels.lua 생성 + reference/ 미리보기
+python tools/build_position.py                     # 내 위치 데이터(Data/Position.lua)·표시 텍스처 생성 (Forever Dungeon Routes 필요)
 python tests/run_smoke_lupa.py                     # 목업 테스트
 ```
 자세한 구조와 작업 방법은 `CLAUDE.md` 참고.

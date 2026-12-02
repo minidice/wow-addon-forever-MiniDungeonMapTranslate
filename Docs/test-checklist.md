@@ -4,6 +4,7 @@
 
 - 1.0.0(2026-11-30): Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps — **사용자 확인 완료**. 아래 7~8번은 그 회귀 확인만.
 - 1.1.0(2026-12-02): Forever Dungeon Routes, NeedRoll 추가 — **미확인**.
+- 1.2.0(2026-12-03): Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(8번) — **사용자 게임 확인 완료(2026-12-03)**.
 
 ## 0. 준비
 - [ ] 0.1 `MiniDungeonMapTranslate` 1.1.0 설치(이전 폴더 통째로 교체), Forever Dungeon Routes 1.5.2와 NeedRoll v2.1.2 설치
@@ -54,3 +55,20 @@
 ## 7. 1.0.0 지원 애드온 회귀 (짧게)
 - [ ] 7.1 Leatrix Maps 놈리건, DQA 신규 던전 하나, DungeonJournal 줄파락, Beester's 영주의 전당 → 전과 같은지
 - [ ] 7.2 달라란(Leatrix·DungeonJournal·Beester's·FDR·NeedRoll 공통 그림): 라벨을 다시 쟀음(2026-12-02). 지명 8개(행운의 안뜰, 마법사 교역소, 예언의 광장 추가, 크라서스 착륙장 삭제)가 제자리에 나오는지
+
+## 8. 던전 안 내 위치 (Leatrix Maps, NeedRoll) ★ 새 기능
+결과에 `/mdmt pos`(또는 `/mdmt status` 마지막 줄) 출력을 같이 주면 원인 찾기가 쉬움.
+- [ ] 8.1 게임 메뉴 > 설정 > 애드온 > MiniDungeonMapTranslate: 체크 2개(Leatrix Maps, NeedRoll)가 켜진 상태로 보이는지. `/mdmt config`로도 열리는지
+- [ ] 8.2 클래식 던전(놈리건 등) 안에서 Leatrix 던전 지도 열기 → 1~2초 안에 노란 점/화살표가 내 위치에. `/mdmt pos`에 "measuring", "place …, misfit … yd from 5~6 distances"
+- [ ] 8.3 걸어가면 화살표가 걷는 방향을 가리키며 따라오는지(서 있으면 방향 없이 점 또는 마지막 방향). 위치가 몇 m 이상 어긋나지 않는지
+- [ ] 8.4 지도를 닫으면 추적하던 퀘스트(화면의 길 안내 표시)가 다시 돌아오는지. 지도를 연 동안 길 안내 표시가 숨겨지는지
+- [ ] 8.5 끊김·미니맵 화살표 깜빡임·툴팁 사라짐이 있는지(Forever Dungeon Routes 1.4.0에서 있었던 문제). 있으면 서 있을 때/걸을 때 중 언제인지
+- [ ] 8.6 신규 던전(달라란, 영주의 전당, 블랙모 요새 등)에서도 위치가 맞는지
+- [ ] 8.7 층이 여러 개인 던전(놈리건, 검은바위 첨탑): 내가 있는 층에서 진하게, 다른 층 지도에서는 흐리게 보이는지(게임이 알려 주는 층 기준, 맞는지 확인 필요)
+- [ ] 8.8 다른 던전의 지도를 보면 표시 없음. 전투 시작 → 마지막 위치가 흐리게 남고, 전투 끝나면 다시 계산
+- [ ] 8.9 NeedRoll 창 지도와 월드맵 위 레이어에서도 같은지, 확대하면 표시 크기는 그대로인지
+- [ ] 8.10 체크 해제(또는 `/mdmt pos leatrix`) → 표시 사라지고 퀘스트 추적 그대로. 다시 켜면 나옴
+- [ ] 8.11 월드맵 왼쪽 퀘스트 목록에서 퀘스트 상세를 연 상태 → 상세가 닫히지 않는지(그동안 위치 계산은 멈춤)
+- [ ] 8.12 Forever Dungeon Routes 창을 같이 열어 둔 경우(그쪽 위치 기능이 켜져 있을 때) → 둘이 다투지 않는지(`/mdmt pos`에 "uses Forever Dungeon Routes' locator"). NeedRoll 창이면 FDR 위치가 따라옴. 월드맵(Leatrix, NeedRoll 레이어)이 열려 있으면 FDR이 계산을 멈춰서 위치가 멈춘 채 흐려지는 게 알려진 한계
+- [ ] 8.14 퀘스트 상세를 연 채 전투 → 전투 끝 → 다시 전투 → 상세 닫기 → 원래 추적하던 퀘스트가 돌아오는지(비행 조련사가 추적된 채로 남으면 안 됨)
+- [ ] 8.13 Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes, Beester's 지도에는 우리 표시가 나오지 않는지

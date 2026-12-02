@@ -5,6 +5,7 @@
 -- (texture coordinates are fractions of the file: 4096 x 4096, Art5 2048 x 2048 since 1.60.39, Leatrix artSizes).
 -- We hook canvas.art SetTexture/SetTexCoord, work out "<suffix>:<x>:<y>", look up the game map ID
 -- in ns.LeatrixKeys and hand the canvas (= the whole map image) to the renderer.
+-- Leatrix shows no player position on these maps: Position.lua draws it on the canvas (setting "leatrix").
 
 local _, ns = ...
 
@@ -23,14 +24,19 @@ local function ArtSuffix(texture)
 	return s:match("leatrix_maps_dungeon_art(%d?)$")
 end
 
+local function HideAll()
+	ns.HideLabels(canvas)
+	ns.Position.Hide(canvas)
+end
+
 local function Refresh()
 	if not canvas then return end
 	currentKey = nil
-	if not art:IsShown() then ns.HideLabels(canvas) return end
+	if not art:IsShown() then HideAll() return end
 	local suffix = ArtSuffix(lastTexture or art:GetTexture())
-	if not suffix then ns.HideLabels(canvas) return end
+	if not suffix then HideAll() return end
 	local left, top = art:GetTexCoord() -- ULx, ULy
-	if ns.IsSecret(left, top) or not left then ns.HideLabels(canvas) return end
+	if ns.IsSecret(left, top) or not left then HideAll() return end
 	-- Leatrix uses (x + 0.5) / size for the left/top edge
 	local size = ART_SIZES[suffix] or ART_SIZE
 	currentKey = string.format("%s:%d:%d", suffix, math.floor(left * size), math.floor(top * size))
@@ -41,6 +47,8 @@ local function Refresh()
 	else
 		ns.HideLabels(canvas)
 	end
+	-- Leatrix's Wailing Caverns is redrawn (not the game map the floor rectangle belongs to): no position there
+	ns.Position.Show(canvas, mapID ~= 279 and mapID or nil, nil, "leatrix")
 end
 
 -- Find Leatrix's canvas by structure (it has no global name)
@@ -68,7 +76,7 @@ local function Hook()
 	hooksecurefunc(art, "SetTexture", function(_, texture) lastTexture = texture end)
 	hooksecurefunc(art, "SetTexCoord", function() pcall(Refresh) end)
 	hooksecurefunc(art, "Show", function() pcall(Refresh) end)
-	hooksecurefunc(art, "Hide", function() pcall(ns.HideLabels, canvas) end)
+	hooksecurefunc(art, "Hide", function() pcall(HideAll) end)
 	hooksecurefunc(art, "SetShown", function() pcall(Refresh) end)
 	canvas:HookScript("OnSizeChanged", function() pcall(ns.LayoutLabels, canvas) end)
 	-- a layout skipped in combat (secret sizes) is redone when combat ends

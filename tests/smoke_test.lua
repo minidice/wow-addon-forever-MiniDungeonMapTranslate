@@ -93,6 +93,10 @@ local function Region(kind)
 	function r:GetText() return self.text end
 	function r:SetScale(s) self.scale = s end
 	function r:GetWidth() return self.w end
+	function r:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
+	function r:GetEffectiveScale() return self.effScale or 1 end
+	function r:EnableMouse() end
+	function r:SetRotation(a) self.rotation = a end
 	-- Line regions (turned patches): a texture drawn from the start to the end point, thickness wide
 	function r:CreateLine(_, layer, _, sub)
 		local t = Region("Line"); t.sub = sub; t.layer = layer
@@ -173,7 +177,7 @@ nrWindow.children = { nrPane }; nrPane.children = { nrView }
 
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Fonts.lua", "Core.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/NeedRoll.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Data/Position.lua", "Fonts.lua", "Core.lua", "Position.lua", "Options.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/NeedRoll.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -678,5 +682,248 @@ runTickers() -- not hooked twice
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("NeedRoll: hooked, 2 map view(s) incl. world map", 1, true), "NeedRoll status")
+
+---------------------------------------------------------------- player position (Position.lua)
+-- A game inside an instance: no UnitPosition, but the distance to the tracked flight master (answered within the call)
+local P = ns.Position
+local CLOCK, INSTANCE, MOVING, COMBAT = 100, 90, false, false
+local TRUE = {} -- where the player really stands (world: x north, y west, z)
+function GetTime() return CLOCK end
+function IsInInstance() return INSTANCE ~= nil end
+function GetInstanceInfo() return "x", "party", 1, "", 5, 0, false, INSTANCE end
+function UnitPosition() return nil end
+function UnitFactionGroup() return "Alliance" end
+function InCombatLockdown() return COMBAT end
+function UnitAffectingCombat() return COMBAT end
+function UnitIsDeadOrGhost() return false end
+function IsPlayerMoving() return MOVING end
+UIParent = Region("Frame")
+Enum = { NavigationState = { Invalid = 0, Occluded = 1, InRange = 2, Disabled = 3 } }
+local navAlpha = { [0] = 0, [1] = 0.6, [2] = 1, [3] = 0 }
+SuperTrackedFrame = { navStateToTargetAlpha = navAlpha,
+	SetTargetAlphaForState = function(self, state, a) navAlpha[state] = a end }
+local QUEST_LOG = { [123] = true, [456] = true }
+C_QuestLog = { GetLogIndexForQuestID = function(q) return QUEST_LOG[q] and 1 or nil end }
+local track = { kind = 0, quest = 123 } -- the player tracks quest 123
+local switches = 0
+local function trackingChanged() P._events.scripts.OnEvent(P._events, "SUPER_TRACKING_CHANGED") end
+C_SuperTrack = {
+	GetHighestPrioritySuperTrackingType = function() return track.kind end,
+	GetSuperTrackedMapPin = function() return track.pinType, track.pinID end,
+	GetSuperTrackedQuestID = function() return track.quest or 0 end,
+	IsSuperTrackingUserWaypoint = function() return false end,
+	SetSuperTrackedMapPin = function(t, id) track.pinType, track.pinID, track.kind = t, id, 6; switches = switches + 1; trackingChanged() end,
+	ClearSuperTrackedMapPin = function() track.pinType, track.pinID = nil, nil; track.kind = (track.quest or 0) > 0 and 0 or nil; trackingChanged() end,
+	SetSuperTrackedQuestID = function(q) track.quest, track.kind, track.pinType, track.pinID = q, 0, nil, nil; trackingChanged() end,
+}
+local LAG, LAGGED = false, nil -- LAG: the game shows the distance of a switch only a frame later
+local function trueDistance()
+	if track.kind == 6 and track.pinType == 2 then
+		local n = ns.TaxiNodes[track.pinID]
+		return math.sqrt((n[2] - TRUE.x) ^ 2 + (n[3] - TRUE.y) ^ 2 + (n[4] - TRUE.z) ^ 2)
+	end
+	return 500 -- the quest's distance
+end
+C_Navigation = { GetDistance = function()
+	if LAG then return LAGGED end
+	return trueDistance()
+end }
+local function standAt(key, u, v, z) -- world place of picture point u, v of a classic floor
+	local r = ns.PositionMaps[key].r
+	TRUE.x, TRUE.y, TRUE.z = r[3] - v * (r[3] - r[1]), r[4] - u * (r[4] - r[2]), z or -60
+end
+local function tick(n, dt)
+	for _ = 1, n or 1 do
+		CLOCK = CLOCK + (dt or 0.05)
+		LAGGED = trueDistance()
+		P._Tick()
+	end
+end
+local function markerOf(frame)
+	for _, f in ipairs(frames) do
+		if f.parent == frame and f.dot then return f end
+	end
+end
+
+-- the calculation: six flight masters around Gnomeregan, exact distances -> the place within a fraction of a yard
+standAt(226, 0.3, 0.6)
+local list = {}
+for _, id in ipairs({ 6, 8, 2, 7, 5, 4 }) do
+	local n = ns.TaxiNodes[id]
+	list[#list + 1] = { x = n[2], y = n[3], z = n[4], d = math.sqrt((n[2] - TRUE.x) ^ 2 + (n[3] - TRUE.y) ^ 2 + (n[4] - TRUE.z) ^ 2) }
+end
+local sx, sy, sz, misfit = P.Solve(list)
+assert(math.abs(sx - TRUE.x) < 0.5 and math.abs(sy - TRUE.y) < 0.5 and misfit < 0.1, "position: least squares place")
+
+-- Leatrix shows Gnomeregan (226) while the player is in Gnomeregan (instance 90)
+canvas:SetSize(1024, 683)
+canvas.art:Show()
+showGnomeregan()
+tick()
+local fx = assert(P._Fix(), "position: a place from one round")
+assert(math.abs(fx.x - TRUE.x) < 0.5 and math.abs(fx.y - TRUE.y) < 0.5, "position: the right place")
+assert(P._Running() and navAlpha[2] == 0, "position: session runs, the game's navigation marker hidden")
+local mk = assert(markerOf(canvas), "position: marker on the Leatrix canvas")
+assert(mk.shown and mk.points[1][2] == canvas and math.abs(mk.points[1][4] - 0.3 * 1024) < 0.5
+	and math.abs(mk.points[1][5] + 0.6 * 683) < 0.5, "position: marker at the map spot")
+assert(mk.dot.shown and not mk.arrow.shown, "position: no direction yet: dot")
+-- standing: once the place of the stand is found, no more switching
+tick(20)
+local before = switches
+tick(20)
+assert(switches == before, "position: standing with a place: no switching")
+-- walking north: the arrow points up (north is up on the game's maps)
+MOVING = true
+for _ = 1, 10 do TRUE.x = TRUE.x + 2; tick(1, 0.3) end
+assert(mk.arrow.shown and not mk.dot.shown and math.abs(mk.arrow.rotation) < 0.05, "position: walking north: arrow up")
+for _ = 1, 10 do TRUE.y = TRUE.y + 2; tick(1, 0.3) end -- west
+assert(math.abs(mk.arrow.rotation - math.pi / 2) < 0.05, "position: walking west: arrow left")
+assert(switches > before, "position: walking: rounds again")
+MOVING = false
+tick(10)
+-- the map closes: the quest comes back, the navigation marker too
+canvas.art:Hide()
+tick()
+assert(not P._Running() and track.quest == 123 and track.kind == 0 and track.pinID == nil and navAlpha[2] == 1,
+	"position: map closed: the player's tracking given back")
+
+-- setting off: no session, no marker; on again
+printed = {}
+slash("pos leatrix")
+assert(ns.db.position.leatrix == false and table.concat(printed, "\n"):find("off", 1, true), "position: /mdmt pos leatrix off")
+canvas.art:Show(); showGnomeregan()
+before = switches
+tick(5)
+assert(switches == before and not mk.shown and track.quest == 123, "position: setting off: nothing")
+slash("pos leatrix")
+assert(ns.db.position.leatrix == true, "position: /mdmt pos leatrix on")
+tick()
+assert(mk.shown and P._Running(), "position: setting on again")
+
+-- the player tracks another quest meanwhile: that choice stays, no session for a while
+C_SuperTrack.SetSuperTrackedQuestID(456)
+assert(not P._Running() and track.quest == 456, "position: the player's new tracking stays")
+before = switches
+tick(5)
+assert(switches == before, "position: backs off after the player's choice")
+tick(1, 6)
+assert(P._Running(), "position: measures again after the back-off")
+
+-- another dungeon's map (the player is in Deadmines): no marker, no session
+INSTANCE = 36
+tick(2)
+assert(not P._Running() and not mk.shown and track.quest == 456, "position: map of another instance: nothing")
+INSTANCE = 90
+tick(6) -- looks again every quarter second
+assert(P._Running(), "position: back in Gnomeregan")
+
+-- combat: the session stops, the last place stays faint
+COMBAT = true
+P._events.scripts.OnEvent(P._events, "PLAYER_REGEN_DISABLED")
+tick()
+assert(not P._Running() and mk.shown and mk.alpha < 1, "position: combat: no session, faint place")
+COMBAT = false
+tick(); tick(10)
+assert(P._Running() and mk.alpha == 1, "position: after combat: measures again")
+
+-- the quest details of the world map are open: no switching; the tracking comes back once they close
+QuestMapFrame = { DetailsFrame = Region("Frame") }
+before = switches
+MOVING = true
+tick(5, 0.3)
+assert(switches == before, "position: quest details open: no switching")
+canvas.art:Hide()
+tick()
+assert(track.pinType == 2 and not P._Running(), "position: quest details open: tracking given back later")
+QuestMapFrame.DetailsFrame:Hide()
+tick()
+assert(track.quest == 456 and track.pinID == nil, "position: quest details closed: tracking given back")
+QuestMapFrame, MOVING = nil, false
+
+-- review 2026-12-03: a fight while the quest details are open, the fight ends (a session starts while the tracking
+-- still waits to be given back), a second fight, then the details close: the player's quest comes back, not ours
+QuestMapFrame = { DetailsFrame = Region("Frame") }
+canvas.art:Show(); showGnomeregan()
+MOVING = true
+QuestMapFrame.DetailsFrame:Hide()
+tick(3, 0.3) -- walking: rounds, a flight master of ours tracked
+QuestMapFrame.DetailsFrame:Show()
+tick(2, 0.3)
+COMBAT = true
+P._events.scripts.OnEvent(P._events, "PLAYER_REGEN_DISABLED")
+tick()
+assert(track.pinType == 2, "position: fight, details open: our flight master still tracked (waits)")
+COMBAT = false
+tick(6)
+assert(P._Running(), "position: after the fight, details still open: session again")
+COMBAT = true
+P._events.scripts.OnEvent(P._events, "PLAYER_REGEN_DISABLED")
+tick()
+QuestMapFrame.DetailsFrame:Hide()
+tick()
+assert(track.quest == 456 and track.kind == 0 and track.pinID == nil, "position: the player's quest given back, not a flight master")
+COMBAT, MOVING, QuestMapFrame = false, false, nil
+canvas.art:Hide()
+tick()
+
+-- another addon's locator runs: ours does not, its place is shown
+canvas.art:Show(); showGnomeregan()
+ForeverDungeonRoutes.Locator = { Busy = function() return true end, Get = function() return TRUE.x + 30, TRUE.y, 90 end }
+before = switches
+tick(3)
+assert(switches == before and math.abs(P._Fix().x - (TRUE.x + 30)) < 0.01, "position: Forever Dungeon Routes' place used")
+ForeverDungeonRoutes.Locator = nil
+tick(3)
+assert(math.abs(P._Fix().x - TRUE.x) < 0.5, "position: own place again")
+
+-- Leatrix's Wailing Caverns is redrawn (not the game map): no marker, even inside Wailing Caverns
+INSTANCE = 43
+standAt(279, 0.5, 0.5)
+canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art")
+canvas.art:SetTexCoord((1024 + 0.5) / 4096, (2048 - 0.5) / 4096, (2752 + 0.5) / 4096, (3435 - 0.5) / 4096)
+tick(3)
+assert(not mk.shown and not P._Running(), "position: Leatrix's redrawn Wailing Caverns: no marker")
+canvas.art:Hide()
+INSTANCE = 90
+standAt(226, 0.3, 0.6)
+tick()
+
+-- NeedRoll's window: the same floor through its placement (1002 x 668 map from the tiles' top left)
+nrTile:SetSize(256, 256)
+nrTile:SetTexture(NR .. "Classic\\gnomeregan\\gnomeregan1_1")
+tick(3)
+local nmk = assert(markerOf(nrView.canvas), "position: marker on NeedRoll's canvas")
+assert(nmk.shown and math.abs(nmk.points[1][4] - 0.3 * 1002) < 0.5 and math.abs(nmk.points[1][5] + 0.6 * 668) < 0.5,
+	"position: NeedRoll marker at the map spot")
+slash("pos needroll")
+tick()
+assert(not nmk.shown, "position: NeedRoll setting off hides its marker")
+slash("pos needroll")
+nrTile:SetTexture(NR .. "UpperBlackrockSpire2_1") -- its own picture: no floor data
+tick()
+assert(not nmk.shown, "position: NeedRoll's own picture: no marker")
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("Leatrix Maps on, NeedRoll on", 1, true), "position: status line")
+nrTile:SetTexture(449580)
+tick()
+assert(not P._Running() and track.quest == 456, "position: no map: tracking given back")
+
+-- a game that answers only a frame after the switch: two rounds without distances, then one flight master after the other
+P._Reset()
+LAG = true
+standAt(226, 0.7, 0.3)
+canvas.art:Show(); showGnomeregan()
+tick(80)
+local lf = P._Fix()
+assert(lf and math.abs(lf.x - TRUE.x) < 1 and math.abs(lf.y - TRUE.y) < 1, "position: one after the other: the place")
+assert(P.Status():find("one by one", 1, true), "position: one after the other in the status")
+before = switches
+tick(40)
+assert(switches == before, "position: one after the other: standing with a place, no switching")
+canvas.art:Hide()
+tick()
+assert(not P._Running() and track.quest == 456 and track.pinID == nil, "position: one after the other: tracking given back")
+LAG = false
 
 realPrint("smoke test ok")

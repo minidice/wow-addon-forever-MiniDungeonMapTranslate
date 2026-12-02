@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.5.2**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.1.2**, 클래식 + 신규 던전 그림). 게임 내 테스트 목록: `Docs/test-checklist.md`
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.5.2**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.1.2**, 클래식 + 신규 던전 그림). **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음 — 단 Forever Dungeon Routes가 10° 이상 돌려 그린 그림에서는 영문을 똑바로 다시 씀(1.1.0).
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -26,6 +26,10 @@ MiniDungeonMapTranslate/      ← 실제 애드온
   Data/Labels.lua             생성 파일 (직접 수정 금지): ns.Maps[게임 지도 ID], ns.LeatrixKeys, ns.Glow
   Fonts.lua                   언어별 게임 글꼴 후보 + LibSharedMedia, 로드 가능 여부 검사, 선택 저장
   Core.lua                    범용 렌더러(ShowLabels/LayoutLabels/HideLabels), STYLES, /mdmt 명령
+  Position.lua                던전 안 내 위치(비행 조련사 거리 → 위치 계산, 지도 위 표시). Leatrix·NeedRoll만
+  Options.lua                 설정 창(게임 설정 > 애드온), /mdmt pos, /mdmt config
+  Data/Position.lua           생성 파일(tools/build_position.py): ns.TaxiNodes, ns.PositionMaps[라벨 키]
+  Textures/PlayerDot.tga, PlayerArrow.tga  생성 파일(build_position.py): 위치 표시(화살표는 게임 MinimapArrow가 없을 때만)
   Sources/Leatrix.lua         Leatrix canvas 탐지·후킹 → 키 → 지도 ID → 렌더러 호출
   Sources/DungeonQuestAtlas.lua  DQA 지도 뷰(viewport.padMain == "PAD_NEXT_FLOOR") 탐색 → 첫 타일 SetTexture 후킹 → "dqa:<KEY>"
   Sources/DungeonJournal.lua  FDJ.RenderCustomDungeonMap 뒤 후킹 → ForeverDungeonJournalFrame.dungeonMapArtTiles[1] 그림 파일 이름
@@ -42,6 +46,7 @@ tools/
   babble.py                   LibBabble-SubZone(설치된 Atlas 안) 번역 읽기. `python tools/babble.py "King's Square"`
   unofficial_names.json       게임 데이터에 없는 지명의 임시 번역(언어별). 공식 표기가 생기면 삭제
   build_labels.py             패치 생성 + 번역 채우기 + 아틀라스 + Labels.lua + reference 미리보기
+  build_position.py           Forever Dungeon Routes(MIT) Data에서 위치 데이터 생성(설치 경로 또는 MDMT_FDR_DIR) + 표시 텍스처
   leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (82개: 지도 ID, 키, 높이)
   measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
 tests/smoke_test.lua          WoW API 목업 검증 (python tests/run_smoke_lupa.py로 실행)
@@ -58,6 +63,19 @@ reference/                    (git 제외) 미리보기
 - 라벨은 지도 프레임의 region이라 핀(자식 프레임)보다 아래에 그려진다. 지우개·glow는 ARTWORK 6/7(지도 텍스처 ARTWORK 0 위), 글자는 OVERLAY.
 - 게임에서 확인된 함정(2026-11-30): `SetWordWrap(false)`면 "a\nb"가 "a..."로 잘림 → 쓰지 않는다. 글꼴을 바꾸면 글자색이 초기화되는 것으로 보임 → `SetFont` 뒤에 매번 `SetTextColor`. 화면 상태는 `/mdmt dump`로 확인.
 - 확대·축소 후 본문이 외곽선 복사본 밑으로 깔리던 문제(2026-11-30): 같은 레이어의 FontString은 sublevel보다 '마지막으로 바뀐 것'이 위에 그려지는 것으로 보임 → 크기 측정은 숨긴 측정용 FontString으로 하고, 복사본 → 본문 순서로 한 번씩만 적용(`LayoutText` Apply). 테스트가 `touch` 순서로 검사.
+
+## 동작 원리: 던전 안 내 위치 (Position.lua, 2026-12-03 추가, **게임에서 확인 완료(2026-12-03, 사용자)**)
+
+- 사용자 요청: Leatrix Maps·NeedRoll 던전 지도에는 내 위치가 안 나옴(DJ·FDR·DQA는 나옴) → 그 두 애드온 지도로 열렸을 때만 표시, 설정으로 지도 애드온별 끄기, **기본 켜짐**(사용자 결정). 다른 애드온 지도에는 관여 안 함.
+- 던전 안에서는 `UnitPosition`이 nil이고 Forever에는 던전 uiMap이 없음 → FDR·DQA와 같은 방식: `C_SuperTrack.SetSuperTrackedMapPin(TaxiNode, id)`로 비행 조련사를 번갈아 추적하고 `C_Navigation.GetDistance()`를 읽어 최소제곱(가우스-뉴턴, 높이 시작값 4개)으로 위치 계산. 코드는 새로 씀(FDR Locator.lua 일부가 OneForAll 코드를 거의 그대로 따르고 그 라이선스가 불분명해서 방식만 참고). **DQA는 All Rights Reserved라 코드 참고 안 함.**
+- 데이터는 FDR(MIT, Checkov23)의 TaxiNodes·Floors(게임 UiMapAssignment 사각형)·Pictures(Santiago 그림의 world→uv 변환)·Dungeons(instanceID) → `Data/Position.lua`(MIT 고지 포함). 키는 라벨 키와 같음(게임 지도 ID / Leatrix 그림 키). 82장 중 `3001_2`(오색 돌무지 확대 그림)만 데이터 없음. Leatrix 279(통곡의 동굴, 다시 그린 그림)는 위치 표시 안 함. NeedRoll 자체 그림(`nr:`)도 없음.
+- 세션: 그 지도가 보이고 설정이 켜져 있고, 지도의 instance = 현재 instance, 전투·죽음 아님일 때만. 시작 때 추적 상태(퀘스트·핀·웨이포인트·콘텐츠·비네트) 기록 → 끝날 때 돌려줌. 세션 중 길 안내 표시(SuperTrackedFrame) 투명. 남이 추적을 바꾸면(SUPER_TRACKING_CHANGED가 우리 비행 조련사가 아님) 세션 종료·5초 쉼, 그 선택 유지.
+- 측정: 먼저 "호출 안에서" 한 바퀴(전환 직후 거리가 바로 바뀌면) 6개 → 5개 이상·오차 4야드 이하면 위치. 두 번 실패하면 이후 그 게임 세션은 하나씩(전환 후 0.1초 뒤 읽기, 0.7초 응답 없으면 다음). 서서 위치를 찾으면 전환 멈춤(끊김 방지). 36번 연속 무응답이면 정지.
+- **FDR과 다른 점**: FDR은 월드맵이 열려 있으면 세션을 안 돌림(추적이 바뀌면 퀘스트 상세가 닫힘, FDR GitHub issue 3). Leatrix 지도는 월드맵 안이라 우리는 **퀘스트 상세(QuestMapFrame.DetailsFrame)가 보일 때만** 전환을 멈추고, 그때 끝나면 상세가 닫힌 뒤 돌려줌. 툴팁이 보이는 동안에도 전환 안 함.
+- 다른 애드온 위치 계산기가 돌거나 FDR이 돌리려 하면(`ForeverDungeonRoutes.Locator:Busy()`/`:Wanted()`, `DungeonQuestAtlas.Locator.IsRunning()`) 우리는 멈추고 그쪽 위치(`Get`)를 표시(FDR은 우리를 확인하지 않아서 우리가 양보). 알려진 한계: 월드맵이 열려 있으면 FDR 세션이 멈춰 있어 그 위치가 따라오지 않음.
+- 리뷰(2026-12-03) 반영: 돌려줄 추적이 기다리는 중(퀘스트 상세 열림)에 세션이 다시 시작되면 그 기다리던 추적을 이어받음(안 그러면 우리 비행 조련사를 플레이어 것으로 기록해 퀘스트가 사라짐, 테스트 있음). 기다리는 중 추적이 우리 비행 조련사가 아닌 것으로 바뀔 때만 포기. 길 안내 표시는 0이 아닌 값으로만 복원. 길 안내 표시가 숨겨진 채 비행 조련사가 추적 중이면 다른 계산기 것으로 보고 시작 안 함. 거부된 비행 조련사는 인스턴스별. 오류가 나면 그 게임 세션 동안 전부 멈추고 표시 숨김.
+- 표시: 지도 프레임의 자식 프레임(레벨 +30), 화면 크기 고정(26), 새 위치로 부드럽게 이동. 방향은 `GetPlayerFacing`(던전 안에서는 없음) → 걸은 방향(5야드 이상). 오래된 위치(전투, 걷는데 3초 이상 새 위치 없음)는 흐리게. `C_Map.GetBestMapForUnit`이 같은 던전의 다른 클래식 층이면 더 흐리게(게임이 맞는 층을 주는지 **미확인**).
+- 확인 목록: `Docs/test-checklist.md` 8번.
 
 ## 동작 원리: DungeonJournal (2.1.8 기준, Core/Journal.lua)
 
@@ -118,7 +136,7 @@ reference/                    (git 제외) 미리보기
 2. `tools/labels.json`에 지도 ID와 라벨(`name`, `text_box`, `cover_box`, `style`, 필요하면 `lines`)을 추가. 좌표는 그 지도 그림(1024 x h) 기준 픽셀. 영문 이름이 Babble 키와 다를 수 있음(예: 지도 "Crusader's Square" → Babble "Crusaders' Square") → `python tools/babble.py`로 확인.
 3. `python tools/build_labels.py --preview koKR,deDE` (Pillow, numpy 필요 — `py` 런처의 3.14엔 Pillow가 없고 `python`(D:\Util\Python314)에 있음. 지도 BLP와 Babble을 설치 경로에서 읽음). 번역이 없으면 `! <locale>: no translation` 경고.
 4. `reference/preview_<지도ID>_<locale>.png`로 확인 → 게임에서 `/reload`, `/mdmt lang deDE`로 다른 언어도 확인.
-5. `python tests/run_smoke_lupa.py` (시스템 Lua 없음, lupa로 실행)
+5. `python tests/run_smoke_lupa.py` (시스템 Lua 없음, lupa의 Lua 5.1(게임과 같음)로 실행, 없으면 기본 Lua)
 
 ## 남은 일 (우선순위)
 
@@ -136,7 +154,7 @@ reference/                    (git 제외) 미리보기
      - 조사 결과(박스 측정에 참고): Leatrix 클래식 그림 = 게임 지도 1002x668을 1024x683으로 늘린 것 + 보스 해골 지움. 일부 지도는 제목 배너 삭제(213·221·291 등), 255는 상층 구역 삭제·배너를 LOWER BLACKROCK SPIRE로 변경, 243은 THE GRIM GUZZLER·THE DOMICILE 위치 이동. DQA `Art/Maps/<ID>_1..12.blp`에 영문 게임 지도 사본이 있어 비교에 쓸 수 있다.
 4. 패치 품질: 제목 배너가 평평한 판처럼 보임, 지붕 위 패치 경계. 현재는 지우개(주변 평균색 그라디언트 + 절차적 결·점·얼룩, 불규칙 가장자리) + 은은한 glow.
    - 2026-11-30 결정: Codex가 만든 '붙인 양피지 쪽지'(찢어진 가장자리·테두리·그림자, glow 없음, `Docs/codex-brief.md`) 스타일은 **사용자가 거절** → 지우개 방식 유지. 같은 방향을 다시 제안하지 말 것.
-5. 옵션: 설정 창(지금은 `/mdmt`만), 라벨 투명도, 원문 툴팁.
+5. 옵션: 설정 창(2026-12-03 내 위치 체크 2개로 시작, `Options.lua`), 라벨 투명도, 원문 툴팁.
 6. 배포: CurseForge 설명(비공식, 지원 애드온 필요, 지도 그림은 원작자 소유), 릴리스 zip에는 `MiniDungeonMapTranslate/`만.
 
 ## 규칙

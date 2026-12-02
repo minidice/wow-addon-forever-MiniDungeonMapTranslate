@@ -578,7 +578,9 @@ f:SetScript("OnEvent", function(_, event, name)
 		ns.db = MiniDungeonMapTranslateDB
 		if ns.db.enabled == nil then ns.db.enabled = true end
 		ns.db.fonts = ns.db.fonts or {}
+		ns.db.position = ns.db.position or {} -- [map addon] = false: no player position on its maps (Position.lua)
 	elseif event == "PLAYER_LOGIN" then
+		if ns.Options then pcall(ns.Options.Init) end
 		for _, src in ipairs(sources) do
 			if src.Init then pcall(src.Init) end
 		end
@@ -606,6 +608,8 @@ local function Help()
 	print("  /mdmt font  글꼴 목록·변경 (fonts)")
 	print("  /mdmt lang <deDE|frFR|...|auto>  표시 언어 (label language)")
 	print("  /mdmt mode  text/erase 전환 (erase = 지우개만, for tuning)")
+	print("  /mdmt pos [leatrix|needroll]  던전 안 내 위치 표시 켜기/끄기 (player position on/off)")
+	print("  /mdmt config  설정 창 (settings)")
 	print("  /mdmt status, /mdmt debug, /mdmt dump")
 end
 
@@ -691,11 +695,16 @@ SlashCmdList.MINIDUNGEONMAPTRANSLATE = function(msg)
 			end
 		end)
 		if not ok then ns.Print("dump error", tostring(err)) end
+	elseif cmd == "pos" or cmd == "position" then
+		ns.Options.Command(args[2])
+	elseif cmd == "config" or cmd == "options" then
+		if not ns.Options.Open() then ns.Options.Command() end
 	elseif cmd == "status" then
 		ns.Print("on:", tostring(db.enabled), "language:", ns.Locale(), "mode:", db.mode or "text")
 		for _, src in ipairs(sources) do
 			print("  " .. src.name .. ": " .. (src.Status and src.Status() or "?"))
 		end
+		if ns.Position then print("  내 위치 / position: " .. ns.Position.Status()) end
 	else
 		Help()
 	end
