@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**4.02**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **3.0.3**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.6.1**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.4.0**, 클래식 + 신규 던전 그림). **OpenMap**(CurseForge 1735937, **v0.8.17**, 클래식 + 신규 던전 그림)은 2026-12-07 추가, 미배포·게임 내 미확인. **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**4.02**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **3.0.3**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.6.1**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.4.0**, 클래식 + 신규 던전 그림). **OpenMap**(CurseForge 1735937, **v0.8.17**, 클래식 + 신규 던전 그림)은 1.2.1(2026-12-07)에 추가, **게임에서 확인 완료(2026-12-07, 사용자)**. **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음 — 단 Forever Dungeon Routes가 10° 이상 돌려 그린 그림에서는 영문을 똑바로 다시 씀(1.1.0).
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -53,6 +53,7 @@ tools/
   measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
 tests/smoke_test.lua          WoW API 목업 검증 (python tests/run_smoke_lupa.py로 실행)
 Docs/                         조사 내용, Codex 작업 지시서, 배포/허가 메모
+CHANGELOG.md                  버전별 변경 내역(영어 + 한국어) → CurseForge 업로드 때 그 버전 부분을 붙여 넣음
 reference/                    (git 제외) 미리보기
 ```
 

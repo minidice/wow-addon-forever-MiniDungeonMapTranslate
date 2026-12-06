@@ -5,7 +5,7 @@
 - 1.0.0(2026-11-30): Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps — **사용자 확인 완료**. 아래 7~8번은 그 회귀 확인만.
 - 1.1.0(2026-12-02): Forever Dungeon Routes, NeedRoll 추가 — **미확인**.
 - 1.2.0(2026-12-03): Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(8번) — **사용자 게임 확인 완료(2026-12-03)**.
-- 다음 버전(2026-12-07 작업): OpenMap 추가(9번), 옛 판 그림 라벨 수정(10번) — **미확인**.
+- 1.2.1(2026-12-07): OpenMap 추가(9번), 옛 판 그림 라벨 수정(10번) — **사용자 게임 확인 완료(2026-12-07)**.
 
 ## 0. 준비
 - [ ] 0.1 `MiniDungeonMapTranslate` 1.1.0 설치(이전 폴더 통째로 교체), Forever Dungeon Routes 1.5.2와 NeedRoll v2.1.2 설치

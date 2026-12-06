@@ -3,7 +3,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Map_01
 ## Notes: Unofficial companion for dungeon map addons (Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes, NeedRoll, OpenMap): shows the English place names on dungeon maps in your game language, and your position on Leatrix Maps' and NeedRoll's dungeon maps.
 ## Notes-koKR: 던전 지도 애드온(Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes, NeedRoll, OpenMap)의 영문 지명을 게임 언어로 바꿔 보여주고, Leatrix Maps·NeedRoll 던전 지도에 내 위치를 표시합니다 (비공식).
-## Version: 1.2.0
+## Version: 1.2.1
 ## Author: Min
 ## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, BeestersDungeonMaps, ForeverDungeonRoutes, NeedRoll, OpenMap, LibSharedMedia-3.0
 ## SavedVariables: MiniDungeonMapTranslateDB
