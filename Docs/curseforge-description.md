@@ -73,7 +73,22 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 
 > **단독으로는 동작하지 않습니다.** 비공식 보조 애드온이라 아래 지도 애드온 중 하나와 함께 설치해야 합니다. 그 애드온 작성자들과는 무관하니, 문제는 이 페이지로 알려 주세요.
 
-- **지원:** Leatrix Maps(던전 지도 전체), Dungeon Quest Atlas(신규 Forever 던전), DungeonJournal(자체 그림을 쓰는 층), Beester's Dungeon Maps(자체 그림을 쓰는 층), Forever Dungeon Routes(클래식 + 신규 던전 지도), NeedRoll(클래식 + 신규 던전, 창과 월드맵), OpenMap(클래식 + 신규 던전 지도).
+### 지원하는 지도 애드온
+
+| 지도 애드온 | 번역되는 지도 |
+|---|---|
+| [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐) | 모든 던전·공격대 지도: 클래식 던전과 공격대, 신규 Forever 던전 |
+| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | 신규 Forever 던전 지도 (클래식 지도는 게임 지도를 써서 이미 게임 언어로 나옴) |
+| [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 줄파락, 통곡의 동굴, 그림자송곳니 성채, 검은바위 첨탑, 가라앉은 사원 |
+| [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 가라앉은 사원 하층 |
+| [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | 클래식 던전·공격대(게임 지도의 영문 사본)와 신규 Forever 던전 지도 (미니맵 그림이 아닌 그려진 지도) |
+| [NeedRoll](https://www.curseforge.com/wow/addons/needroll) | 클래식 던전·공격대(게임 지도의 영문 사본)와 신규 Forever 던전 지도, 창과 월드맵 모두 |
+| [OpenMap](https://www.curseforge.com/projects/1735937) | 클래식 던전·공격대(게임 지도의 영문 사본)와 신규 Forever 던전 지도 |
+
+이미 쓰고 있는 지도 애드온만 있으면 됩니다.
+
+### 기능과 사용법
+
 - 영문 지명을 양피지 패치로 덮고 게임 글꼴로 한국어 지명을 씁니다. 확대·이동·층 전환을 따라갑니다.
 - Forever Dungeon Routes는 신규 던전 지도를 북쪽이 위로 오게 돌려서 그립니다. 패치는 지도와 같이 돌리고 지명은 똑바로 씁니다. 10° 이상 돌아간 지도에서는 영어 클라이언트에서도 영문 지명을 똑바로 다시 씁니다.
 - 지명은 게임 클라이언트의 지역 이름과 공식 클라이언트 표기를 따릅니다. 게임에 없는 이름(지도 제작자가 붙인 이름)은 **임시 번역**이며 `/mdmt dump`로 확인할 수 있습니다.
