@@ -2,7 +2,7 @@
   "_comment": [
       "Map keys: a game map ID = the Leatrix Maps image of that dungeon level (tools/leatrix_keys.json 'map', 1024 x h),",
       "or \"dqa:<KEY>\" = the Dungeon Quest Atlas picture Art/Maps/<KEY>_1..12 (1002 x 668). Boxes are pixels in that image.",
-      "Also \"dj:<file>\" (DungeonJournal), \"bdm:<name>\" (Beester's 1536 x 1024), \"fdr:<uiMapID>\" (Forever Dungeon Routes' copy of the game map, 1002 x 668, only where it differs from Leatrix' picture; NeedRoll uses the same), \"nr:<Name>\" (NeedRoll picture, 1002 x 668).",
+      "Also \"dj:<file>\" (DungeonJournal), \"bdm:<name>\" (Beester's 1536 x 1024), \"fdr:<uiMapID>\" (Forever Dungeon Routes' copy of the game map, 1002 x 668, only where it differs from Leatrix' picture; NeedRoll uses the same), \"nr:<Name>\" (NeedRoll picture, 1002 x 668), \"om:<file ID>\" (OpenMap's copy of a game map, by its first tile, 1002 x 668).",
       "src = optional English as written on the map (list of lines), drawn upright where a map addon turns the picture; default: name in capitals.",
       "text_box = English text, cover_box = eraser patch. Measure with tools/measure.py.",
       "name = English place name; translations come from LibBabble-SubZone (tools/babble.py). Locales where the name is the same as English keep the original art; names without a translation stay English.",
@@ -498,7 +498,7 @@
       ]
     },
     "2959": {
-      "_comment": "Boxes re-measured 2026-12-02 on the picture every map addon uses (Leatrix, DJ, BDM, FDR, NeedRoll); the old ones did not match it (Krasus' Landing is not on it).",
+      "_comment": "Leatrix Maps 1.60.39's and OpenMap's picture (measured 2026-12-02). The older one of DJ, BDM, FDR and NeedRoll is old:2959.",
       "labels": [
         {"id": "title", "name": "City of Dalaran", "style": "title", "text_box": [653, 65, 902, 90], "cover_box": [648, 60, 907, 95]},
         {"id": "citadel", "name": "The Violet Citadel", "src": ["THE", "VIOLET CITADEL"], "style": "label", "lines": 2, "text_box": [411, 120, 525, 156], "cover_box": [403, 114, 533, 162]},
@@ -566,7 +566,7 @@
       ]
     },
     "3001": {
-      "_comment": "Re-measured 2026-12-02 on the picture every map addon uses now (Leatrix 1.60.39, DJ, BDM, FDR, NeedRoll).",
+      "_comment": "Leatrix Maps 1.60.39's and OpenMap's picture (measured 2026-12-02). The older one of DJ, BDM and FDR is old:3001.",
       "labels": [
         {"id": "title", "name": "Shaper's Terrace", "style": "title", "text_box": [572, 62, 879, 92], "cover_box": [567, 57, 884, 97]},
         {"id": "tribunal", "name": "The Tribunal of Ages", "src": ["TRIBUNAL OF", "AGES"], "style": "label", "lines": 2, "text_box": [99, 29, 191, 63], "cover_box": [91, 21, 199, 71]},
@@ -781,6 +781,44 @@
         {"id": "atalbyzal", "name": "Atal'Byzal", "style": "label", "text_box": [694, 296, 804, 315], "cover_box": [686, 290, 812, 321]}
       ]
     },
+    "dj:LowerBlackrockSpire2": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
+        {"id": "mokdoom", "name": "Mok'Doom", "style": "label", "text_box": [355, 344, 424, 356], "cover_box": [347, 338, 432, 362]},
+        {"id": "hordemar", "name": "Hordemar City", "style": "label", "text_box": [552, 308, 647, 323], "cover_box": [544, 302, 655, 329]}
+      ]
+    },
+    "dj:LowerBlackrockSpire3": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
+        {"id": "hordemar", "name": "Hordemar City", "style": "label", "text_box": [475, 315, 569, 327], "cover_box": [467, 309, 577, 333]},
+        {"id": "skitterweb", "name": "Skitterweb Tunnels", "style": "label", "lines": 2, "text_box": [639, 510, 705, 532], "cover_box": [631, 504, 713, 538]}
+      ]
+    },
+    "dj:LowerBlackrockSpire4": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
+        {"id": "hordemar", "name": "Hordemar City", "style": "label", "text_box": [452, 285, 546, 297], "cover_box": [444, 279, 554, 303]},
+        {"id": "tazzalor", "name": "Tazz'Alor", "src": ["TAZZ'ALAOR"], "style": "label", "text_box": [576, 384, 647, 395], "cover_box": [568, 378, 655, 401]},
+        {"id": "skitterweb", "name": "Skitterweb Tunnels", "style": "label", "lines": 2, "text_box": [596, 491, 661, 512], "cover_box": [588, 485, 669, 518]}
+      ]
+    },
+    "dj:LowerBlackrockSpire5": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
+        {"id": "dragonspire", "name": "Dragonspire Hall", "style": "label", "lines": 2, "text_box": [269, 145, 349, 167], "cover_box": [261, 139, 357, 173]},
+        {"id": "halycon", "name": "Halycon's Lair", "style": "label", "lines": 2, "text_box": [351, 583, 415, 605], "cover_box": [343, 577, 423, 611]},
+        {"id": "storehouse", "name": "The Storehouse", "style": "label", "lines": 2, "text_box": [505, 592, 580, 613], "cover_box": [497, 586, 588, 619]}
+      ]
+    },
+    "dj:LowerBlackrockSpire6": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
+        {"id": "binding", "name": "Hall of Binding", "style": "label", "lines": 2, "text_box": [236, 120, 285, 141], "cover_box": [228, 114, 293, 147]},
+        {"id": "rookery", "name": "The Rookery", "style": "label", "text_box": [190, 281, 267, 293], "cover_box": [182, 275, 275, 299]},
+        {"id": "battle", "name": "Chamber of Battle", "style": "label", "lines": 2, "text_box": [544, 334, 618, 356], "cover_box": [536, 328, 626, 362]}
+      ]
+    },
     "dj:SunkenTempleMap": {
       "labels": [
         {"id": "title", "name": "The Temple of Atal'Hakkar", "style": "title", "text_box": [320, 25, 719, 46], "cover_box": [315, 20, 724, 51]}
@@ -869,6 +907,80 @@
       "labels": [
         {"id": "title", "name": "Sunken Temple", "style": "title", "text_box": [524, 26, 1008, 60], "cover_box": [519, 21, 1013, 65]},
         {"id": "lower", "name": "Lower Level", "style": "label", "size": 1.6, "text_box": [650, 87, 884, 113], "cover_box": [643, 82, 891, 118]}
+      ]
+    },
+    "om:448178": {
+      "labels": [
+        {"id": "title", "name": "Scholomance", "style": "title", "text_box": [376, 42, 639, 62], "cover_box": [371, 37, 644, 67]},
+        {"id": "reliquary", "name": "The Reliquary", "style": "label", "text_box": [554, 177, 642, 189], "cover_box": [546, 171, 650, 195]}
+      ]
+    },
+    "om:448190": {
+      "labels": [
+        {"id": "title", "name": "Scholomance", "style": "title", "text_box": [212, 34, 475, 55], "cover_box": [207, 29, 480, 60]},
+        {"id": "summoning", "name": "Chamber of Summoning", "style": "label", "lines": 2, "text_box": [389, 97, 465, 118], "cover_box": [381, 91, 473, 124]},
+        {"id": "illusions", "name": "Hall of Illusions", "style": "label", "lines": 2, "text_box": [611, 73, 670, 94], "cover_box": [603, 67, 678, 100]},
+        {"id": "butcher", "name": "Butcher's Sanctum", "style": "label", "lines": 2, "text_box": [340, 261, 399, 282], "cover_box": [332, 255, 407, 288]},
+        {"id": "viewing", "name": "The Viewing Room", "style": "label", "lines": 2, "text_box": [604, 499, 676, 520], "cover_box": [596, 493, 684, 526]}
+      ]
+    },
+    "om:448202": {
+      "labels": [
+        {"id": "title", "name": "Scholomance", "style": "title", "text_box": [376, 32, 639, 53], "cover_box": [371, 27, 644, 58]},
+        {"id": "upperstudy", "name": "The Upper Study", "style": "label", "text_box": [450, 221, 548, 231], "cover_box": [442, 215, 556, 237]}
+      ]
+    },
+    "om:448214": {
+      "labels": [
+        {"id": "title", "name": "Scholomance", "style": "title", "text_box": [376, 35, 639, 56], "cover_box": [371, 30, 644, 61]},
+        {"id": "headmaster", "name": "Headmaster's Study", "style": "label", "text_box": [623, 303, 747, 314], "cover_box": [615, 297, 755, 320]}
+      ]
+    },
+    "old:2959": {
+      "labels": [
+        {"id": "title", "name": "City of Dalaran", "style": "title", "text_box": [653, 65, 902, 90], "cover_box": [648, 60, 907, 95]},
+        {"id": "citadel", "name": "The Violet Citadel", "src": ["THE", "VIOLET CITADEL"], "style": "label", "lines": 2, "text_box": [411, 120, 525, 156], "cover_box": [403, 114, 533, 162]},
+        {"id": "runeweaver", "name": "Runeweaver Square", "style": "label", "lines": 2, "text_box": [537, 344, 634, 378], "cover_box": [529, 338, 642, 384]},
+        {"id": "eventide", "name": "The Eventide", "style": "label", "lines": 2, "text_box": [349, 364, 416, 398], "cover_box": [341, 358, 424, 404]},
+        {"id": "violethold", "name": "The Violet Hold", "src": ["THE", "VIOLET HOLD"], "style": "label", "lines": 2, "text_box": [234, 574, 331, 608], "cover_box": [226, 568, 339, 614]},
+        {"id": "krasus", "name": "Krasus' Landing", "style": "label", "lines": 2, "text_box": [558, 581, 625, 616], "cover_box": [550, 575, 633, 622]}
+      ]
+    },
+    "old:2970": {
+      "labels": [
+        {"id": "title", "name": "The Drowned City", "style": "title", "text_box": [376, 51, 715, 80], "cover_box": [371, 46, 720, 85]},
+        {"id": "altar", "name": "Altar of the Serpent", "style": "label", "lines": 2, "text_box": [439, 155, 540, 191], "cover_box": [431, 149, 548, 197]},
+        {"id": "hollow", "name": "Sunken Hollow", "style": "label", "text_box": [736, 372, 864, 389], "cover_box": [728, 366, 872, 395]},
+        {"id": "archives", "name": "Deep Archives", "style": "label", "lines": 2, "text_box": [601, 500, 674, 539], "cover_box": [593, 494, 682, 545]}
+      ]
+    },
+    "old:2974": {
+      "labels": [
+        {"id": "title", "name": "Blackmaw Hold", "style": "title", "text_box": [557, 62, 861, 95], "cover_box": [552, 57, 866, 100]},
+        {"id": "stillwater", "name": "Blackmaw Stillwater", "style": "label", "lines": 2, "text_box": [148, 218, 254, 260], "cover_box": [140, 212, 262, 266]},
+        {"id": "grotto", "name": "Festering Grotto", "style": "label", "text_box": [347, 176, 520, 194], "cover_box": [339, 170, 528, 200]},
+        {"id": "grove", "name": "Blackmaw Grove", "style": "label", "text_box": [214, 423, 442, 442], "cover_box": [206, 417, 450, 448]},
+        {"id": "thicket", "name": "Bonesnout's Thicket", "style": "label", "text_box": [719, 406, 928, 422], "cover_box": [711, 400, 936, 428]}
+      ]
+    },
+    "old:2999": {
+      "labels": [
+        {"id": "market", "name": "Market Street", "style": "label", "text_box": [222, 290, 331, 307], "cover_box": [214, 284, 339, 313]},
+        {"id": "kings", "name": "King's Alley", "style": "label", "text_box": [721, 274, 817, 290], "cover_box": [713, 268, 825, 296]},
+        {"id": "overlook", "name": "Lordamere Overlook", "style": "label", "lines": 2, "text_box": [514, 431, 604, 470], "cover_box": [506, 425, 612, 476]},
+        {"id": "graveyard", "name": "Lordaeron Graveyard", "style": "label", "lines": 2, "text_box": [335, 489, 424, 521], "cover_box": [327, 483, 432, 527]}
+      ]
+    },
+    "old:3001": {
+      "labels": [
+        {"id": "title", "name": "Shaper's Terrace", "style": "title", "text_box": [572, 62, 879, 92], "cover_box": [567, 57, 884, 97]},
+        {"id": "tribunal", "name": "The Tribunal of Ages", "src": ["TRIBUNAL OF", "AGES"], "style": "label", "lines": 2, "text_box": [99, 57, 191, 89], "cover_box": [91, 51, 199, 95]},
+        {"id": "regrowth", "name": "Regrowth Vestibule", "style": "label", "lines": 2, "text_box": [503, 149, 583, 180], "cover_box": [495, 143, 591, 186]},
+        {"id": "path", "name": "The Path of the Shaper", "src": ["THE PATH OF THE", "SHAPER"], "style": "label", "lines": 2, "text_box": [155, 228, 271, 260], "cover_box": [147, 222, 279, 266]},
+        {"id": "tarpits", "name": "Loris' Tar Pits", "style": "label", "lines": 2, "text_box": [379, 321, 439, 352], "cover_box": [371, 315, 447, 358]},
+        {"id": "isiz", "name": "Isiz's Pillar", "style": "label", "lines": 2, "text_box": [876, 344, 924, 376], "cover_box": [868, 338, 932, 382]},
+        {"id": "assim", "name": "Pillar of Assimilation", "style": "label", "lines": 2, "text_box": [624, 451, 726, 481], "cover_box": [616, 445, 734, 487]},
+        {"id": "talus", "name": "Prismatic Talus", "style": "label", "text_box": [838, 582, 959, 595], "cover_box": [830, 576, 967, 601]}
       ]
     }
   }

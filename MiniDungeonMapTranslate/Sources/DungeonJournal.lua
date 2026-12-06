@@ -1,4 +1,4 @@
--- Source: DungeonJournal by Exehn (ForeverDungeonJournal 2.1.8) dungeon map.
+-- Source: DungeonJournal by Exehn (ForeverDungeonJournal 3.0.3) dungeon map.
 -- The journal draws a floor in _G.ForeverDungeonJournalFrame.dungeonMapArtHolder (also moved onto the world map
 -- by its world map overlay). Floors with the game's own map use the client's tiles, which are already in the
 -- client's language; floors with an addon picture (Forever dungeons, Zul'Farrak, Sunken Temple, ...) show it in
@@ -7,13 +7,14 @@
 
 local _, ns = ...
 
--- DungeonJournal picture -> labels key of the SAME picture in Leatrix Maps (checked pixel by pixel, 2026-11-30)
+-- DungeonJournal picture -> labels key of the SAME picture in Leatrix Maps (tools/check_pictures.py, 2026-12-07;
+-- "old:" = an older version than Leatrix Maps')
 local SAME_AS = {
-	HallOfThanesMap = 3065, RuinsOfLordaeronMap = 2999, DalaranUnderbellyMap = "2959_2", DalaranCityMap = 2959,
-	DrownedCityMap = 2970, KroldokMap = 3039, AlcazPrisonMap = 2994, ShapersTerraceMap = 3001,
+	HallOfThanesMap = 3065, RuinsOfLordaeronMap = "old:2999", DalaranUnderbellyMap = "2959_2", DalaranCityMap = "old:2959",
+	DrownedCityMap = 2970, KroldokMap = 3039, AlcazPrisonMap = 2994, ShapersTerraceMap = "old:3001",
 	ExcavationSiteMap = 2998, AlcazPrisonMap2 = "2994_2", DrownedCityAtalByzalMap = "2970_2", ZulFarrakMap = 219, WailingCavernsFull = 279,
-	ShadowfangKeep1Fresh = 310, ShadowfangKeep6Fresh = 315,
-	BlackmawHoldGroveMap = 2974, BlackmawHoldFesteringGrottoMap = "2974_2", BlackmawHoldFallenGroveMap = "2974_3",
+	ShadowfangKeep1Fresh = 310, ShadowfangKeep6Fresh = 315, LowerBlackrockSpire1 = 253,
+	BlackmawHoldGroveMap = "old:2974", BlackmawHoldFesteringGrottoMap = "2974_2", BlackmawHoldFallenGroveMap = "2974_3",
 	BlackmawHoldEldersMap = "2974_4", BlackmawHoldBurrowMap = "2974_5", BlackmawHoldForbiddenMagicMap = "2974_6",
 }
 -- other pictures have their own labels: "dj:<file name>" (e.g. dj:UpperBlackrockSpireMap)

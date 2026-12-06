@@ -90,16 +90,54 @@ def fdr_image(fdr_dir, map_id, cache={}):
 DEFAULT_NR = os.environ.get("MDMT_NR_DIR",
                             r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/NeedRoll")
 
-def nr_image(nr_dir, name, cache={}):
-    if name not in cache:
+def tiles_image(folder, name, addon, cache={}):
+    """A picture in 4x3 tiles of 256, <folder>/<name>_1..12.tga, visible 1002 x 668."""
+    if (folder, name) not in cache:
         im = Image.new("RGB", (1024, 768))
         for n in range(1, 13):
-            fn = os.path.join(nr_dir, "Media", "Maps", f"{name}_{n}.tga")
+            fn = os.path.join(folder, f"{name}_{n}.tga")
             if not os.path.exists(fn):
-                sys.exit(f"NeedRoll picture {name}_{n} not found in {nr_dir} (set MDMT_NR_DIR)")
+                sys.exit(f"{addon} picture {name}_{n} not found in {folder}")
             im.paste(Image.open(fn).convert("RGB").resize((256, 256)), ((n - 1) % 4 * 256, (n - 1) // 4 * 256))
-        cache[name] = im.crop((0, 0, DQA_W, DQA_H))
-    return cache[name]
+        cache[folder, name] = im.crop((0, 0, DQA_W, DQA_H))
+    return cache[folder, name]
+
+def nr_image(nr_dir, name):
+    return tiles_image(os.path.join(nr_dir, "Media", "Maps"), name, "NeedRoll (MDMT_NR_DIR)")
+
+# OpenMap: pictures of the new dungeons Media/Textures/Forever/MapDungeonDrawn/<name>_1..12.tga, and English copies of the
+# game's classic dungeon maps, MapTile/<file ID>.blp, a floor's 12 tiles listed in Data/Forever/DungeonMaps.lua
+DEFAULT_OM = os.environ.get("MDMT_OM_DIR",
+                            r"D:/Game/BattleNet/World of Warcraft/_forever_/Interface/AddOns/OpenMap")
+
+def om_image(om_dir, name):
+    return tiles_image(os.path.join(om_dir, "Media", "Textures", "Forever", "MapDungeonDrawn"), name, "OpenMap (MDMT_OM_DIR)")
+
+def om_floors(om_dir):
+    """{ first tile's file ID: the floor's 12 file IDs } of OpenMap's classic dungeon maps."""
+    src = open(os.path.join(om_dir, "Data", "Forever", "DungeonMaps.lua"), encoding="utf-8").read()
+    floors = [[x.strip() for x in m.split(",")] for m in re.findall(r"tiles = \{ ([\d, ]+) \}", src)]
+    return {ids[0]: ids for ids in floors}
+
+def om_floor_image(om_dir, first, cache={}):
+    if first not in cache:
+        im = Image.new("RGB", (1024, 768))
+        for i, fid in enumerate(om_floors(om_dir)[first]):
+            tile = Image.open(os.path.join(om_dir, "Media", "Textures", "Forever", "MapTile", fid + ".blp")).convert("RGB")
+            im.paste(tile.resize((256, 256)), (i % 4 * 256, i // 4 * 256))
+        cache[first] = im.crop((0, 0, DQA_W, DQA_H))
+    return cache[first]
+
+# "old:<key>": older versions of Santiago Reyes' pictures (place names elsewhere than on Leatrix Maps 1.60.39's picture
+# <key>) that other map addons still ship, and the addon file the boxes were measured on (1024 x 683 of 1024 x 1024).
+# tools/check_pictures.py tells which addon has which version.
+OLD = {
+    "2959": ("dj", "DalaranCityMap"), "2970": ("fdr", "drownedcity"), "2974": ("dj", "BlackmawHoldGroveMap"),
+    "2999": ("dj", "RuinsOfLordaeronMap"), "3001": ("dj", "ShapersTerraceMap"),
+}
+
+def fdr_picture(fdr_dir, name):
+    return Image.open(os.path.join(fdr_dir, "maps", name + ".blp")).convert("RGB").crop((0, 0, 1024, 683))
 
 def lua_key(m):
     """labels.json map key -> Lua table key: game map IDs stay numbers, "2959_2" / "dqa:X" / "dj:X" are strings."""
@@ -130,16 +168,23 @@ def dqa_image(dqa_dir, key, cache={}):
     return cache[key]
 
 def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_dir=DEFAULT_DJ, bdm_dir=DEFAULT_BDM,
-             fdr_dir=DEFAULT_FDR, nr_dir=DEFAULT_NR):
+             fdr_dir=DEFAULT_FDR, nr_dir=DEFAULT_NR, om_dir=DEFAULT_OM):
     """labels.json map key -> (image, width, height, Lua key, comment).
     "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
     "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture),
     "bdm:<name>" = Beester's Dungeon Maps picture, "fdr:<uiMapID>" = Forever Dungeon Routes classic floor
-    (the game map where Leatrix changed its copy), "nr:<Name>" = NeedRoll picture."""
+    (the game map where Leatrix changed its copy), "nr:<Name>" = NeedRoll picture,
+    "om:<file ID>" = OpenMap's copy of a game map (its first tile), "old:<key>" = an older version of picture <key> (OLD)."""
     if key.startswith("fdr:"):
         return fdr_image(fdr_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Forever Dungeon Routes floor " + key[4:]
     if key.startswith("nr:"):
         return nr_image(nr_dir, key[3:]), DQA_W, DQA_H, lua_str(key), "NeedRoll " + key[3:]
+    if key.startswith("om:"):
+        return om_floor_image(om_dir, key[3:]), DQA_W, DQA_H, lua_str(key), "OpenMap game map copy " + key[3:]
+    if key.startswith("old:"):
+        addon, name = OLD[key[4:]]
+        img = dj_image(dj_dir, name)[0] if addon == "dj" else fdr_picture(fdr_dir, name)
+        return img, 1024, 683, lua_str(key), f"older picture of {key[4:]} ({addon} {name})"
     if key.startswith("dqa:"):
         return dqa_image(dqa_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Dungeon Quest Atlas " + key[4:]
     if key.startswith("dj:"):

@@ -5,6 +5,7 @@
 - 1.0.0(2026-11-30): Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps — **사용자 확인 완료**. 아래 7~8번은 그 회귀 확인만.
 - 1.1.0(2026-12-02): Forever Dungeon Routes, NeedRoll 추가 — **미확인**.
 - 1.2.0(2026-12-03): Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(8번) — **사용자 게임 확인 완료(2026-12-03)**.
+- 다음 버전(2026-12-07 작업): OpenMap 추가(9번), 옛 판 그림 라벨 수정(10번) — **미확인**.
 
 ## 0. 준비
 - [ ] 0.1 `MiniDungeonMapTranslate` 1.1.0 설치(이전 폴더 통째로 교체), Forever Dungeon Routes 1.5.2와 NeedRoll v2.1.2 설치
@@ -54,7 +55,7 @@
 
 ## 7. 1.0.0 지원 애드온 회귀 (짧게)
 - [ ] 7.1 Leatrix Maps 놈리건, DQA 신규 던전 하나, DungeonJournal 줄파락, Beester's 영주의 전당 → 전과 같은지
-- [ ] 7.2 달라란(Leatrix·DungeonJournal·Beester's·FDR·NeedRoll 공통 그림): 라벨을 다시 쟀음(2026-12-02). 지명 8개(행운의 안뜰, 마법사 교역소, 예언의 광장 추가, 크라서스 착륙장 삭제)가 제자리에 나오는지
+- [ ] 7.2 달라란(Leatrix): 지명 8개(행운의 안뜰, 마법사 교역소, 예언의 광장 포함)가 제자리에 나오는지. 다른 애드온의 달라란은 10.1
 
 ## 8. 던전 안 내 위치 (Leatrix Maps, NeedRoll) ★ 새 기능
 결과에 `/mdmt pos`(또는 `/mdmt status` 마지막 줄) 출력을 같이 주면 원인 찾기가 쉬움.
@@ -72,3 +73,22 @@
 - [ ] 8.12 Forever Dungeon Routes 창을 같이 열어 둔 경우(그쪽 위치 기능이 켜져 있을 때) → 둘이 다투지 않는지(`/mdmt pos`에 "uses Forever Dungeon Routes' locator"). NeedRoll 창이면 FDR 위치가 따라옴. 월드맵(Leatrix, NeedRoll 레이어)이 열려 있으면 FDR이 계산을 멈춰서 위치가 멈춘 채 흐려지는 게 알려진 한계
 - [ ] 8.14 퀘스트 상세를 연 채 전투 → 전투 끝 → 다시 전투 → 상세 닫기 → 원래 추적하던 퀘스트가 돌아오는지(비행 조련사가 추적된 채로 남으면 안 됨)
 - [ ] 8.13 Dungeon Quest Atlas, DungeonJournal, Forever Dungeon Routes, Beester's 지도에는 우리 표시가 나오지 않는지
+
+## 9. OpenMap (v0.8.17) ★ 새 애드온
+새 파일이 있어 **게임 재시작** 필요.
+- [ ] 9.1 OpenMap 세계 지도에서 신규 던전 입구(영주의 전당 등)를 눌러 던전 지도 열기 → 한국어 지명. `/mdmt status`에 "OpenMap: hooked, labels 3065"
+- [ ] 9.2 휠로 확대·축소, 끌어서 이동 → 지명이 따라오는지
+- [ ] 9.3 층 전환(달라란 ↔ 뒤안길, 블랙모 요새 6개 층, 구체자의 정원 2개 층) → 층마다 맞는 지명. 블랙모 요새 1층은 옛 판 그림(썩어가는 소굴이 호수 오른쪽 위)
+- [ ] 9.4 클래식 던전(스톰윈드 지하감옥 등)에서 제목·지명이 한국어로. 스칼로맨스 4개 층(OpenMap만 쓰는 다른 지도)도 확인. 로데론의 폐허·영주의 전당을 미니맵 그림으로 보는 옵션(Dungeon maps from the minimap)에서는 안 덮는지
+- [ ] 9.5 던전 지도를 닫았다 다시 열기, 던전 안에서 월드맵을 열어 바로 뜨는 경우
+
+## 10. 옛 판 그림 라벨 수정 (1.1.0~1.2.0에서 지명이 어긋나던 지도)
+각 지도에서 한국어 지명이 제자리에 있고, 덮이지 않은 영문이 없는지.
+- [ ] 10.1 달라란: DungeonJournal, Forever Dungeon Routes, NeedRoll → 지명 5개(보랏빛 성채, 어스름 거리, 룬위버 광장, 보랏빛 요새, 크라서스 착륙장)
+- [ ] 10.2 검은아귀 요새 1층: DungeonJournal, Forever Dungeon Routes, NeedRoll, OpenMap → 썩어가는 소굴이 호수 오른쪽 위
+- [ ] 10.3 구체자의 정원: DungeonJournal, Forever Dungeon Routes → 지명 7개
+- [ ] 10.4 가라앉은 도시: Forever Dungeon Routes → 지명 3개
+- [ ] 10.5 로데론의 폐허: DungeonJournal → 위쪽 빈 자리에 제목이 나오지 않음
+- [ ] 10.6 같은 지도들을 Leatrix Maps로 → 전과 같은지
+- [ ] 10.7 DungeonJournal 검은바위 첨탑 하층 6개 층 → 한국어(새로 추가)
+- [ ] 10.8 Dungeon Quest Atlas 화면에 띄워 두는 작은 지도(4.02) → 신규 던전에서 한국어

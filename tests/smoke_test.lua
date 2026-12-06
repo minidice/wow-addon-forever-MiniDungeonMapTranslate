@@ -177,7 +177,7 @@ nrWindow.children = { nrPane }; nrPane.children = { nrView }
 
 -- Load addon files in .toc order
 local ns = {}
-for _, path in ipairs({ "Data/Labels.lua", "Data/Position.lua", "Fonts.lua", "Core.lua", "Position.lua", "Options.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/NeedRoll.lua" }) do
+for _, path in ipairs({ "Data/Labels.lua", "Data/Position.lua", "Fonts.lua", "Core.lua", "Position.lua", "Options.lua", "Sources/Leatrix.lua", "Sources/DungeonQuestAtlas.lua", "Sources/DungeonJournal.lua", "Sources/BeestersDungeonMaps.lua", "Sources/ForeverDungeonRoutes.lua", "Sources/NeedRoll.lua", "Sources/OpenMap.lua" }) do
 	local chunk = assert(loadfile("MiniDungeonMapTranslate/" .. path))
 	chunk("MiniDungeonMapTranslate", ns)
 end
@@ -455,6 +455,21 @@ dqaTicker.fn()
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("1 map view", 1, true), "one DQA view hooked")
+-- the small map kept on screen (4.02): a view of its own, outside the world map
+WorldMapFrame:Hide()
+local mini, miniView, miniCanvas = Region("Frame"), Region("Frame"), Region("Frame")
+miniView.padMain = "PAD_NEXT_FLOOR"
+for _ = 1, 12 do miniCanvas:CreateTexture(nil, "BACKGROUND") end
+mini.children = { miniView }; miniView.children = { miniCanvas }
+miniCanvas:SetSize(501, 334)
+_G.DungeonQuestAtlasMiniPlan = mini
+mini:Show()
+dqaTicker.fn()
+miniCanvas.regions[1]:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+local miniFont
+for _, f in ipairs(miniCanvas.fonts or {}) do if f.shown and f.text == "시험 지역" then miniFont = f end end
+assert(miniFont and math.abs(miniFont.size - 6) < 0.01, "DQA small map: label shown")
+mini:Hide()
 
 ---------------------------------------------------------------- DungeonJournal
 local djHolder = djFrame.dungeonMapArtHolder
@@ -484,6 +499,16 @@ djRender(DJ .. "AlcazPrisonMap2")
 assert(djShown(ns.Maps["2994_2"][2].text.koKR), "DungeonJournal AlcazPrisonMap2 -> 2994_2")
 djRender(DJ .. "DrownedCityAtalByzalMap")
 assert(djShown(ns.Maps["2970_2"][2].text.koKR), "DungeonJournal DrownedCityAtalByzalMap -> 2970_2")
+-- older versions of Leatrix' pictures have their own boxes
+djRender(DJ .. "BlackmawHoldGroveMap")
+for _, l in ipairs(ns.Maps["old:2974"]) do assert(djShown(l.text.koKR), "DungeonJournal Blackmaw Hold: " .. l.id) end
+-- Lower Blackrock Spire (3.0.3): its own English pictures
+djRender(DJ .. "Maps\\LowerBlackrockSpire1")
+assert(djShown(ns.Maps[253][1].text.koKR), "DungeonJournal LowerBlackrockSpire1 -> 253")
+for i = 2, 6 do
+	djRender(DJ .. "Maps\\LowerBlackrockSpire" .. i)
+	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. i][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. i)
+end
 djRender(DJ .. "UpperBlackrockSpireMap")
 -- zoom
 djHolder:SetSize(1800, 1200); djHolder.scripts.OnSizeChanged(djHolder)
@@ -561,16 +586,16 @@ fdrView.minimap = nil
 -- Wailing Caverns: Leatrix's picture is a different (redrawn) map -> its own fdr: labels
 fdrView.floor = 279; fdrView:UpdateArt()
 assert(fdrShown(ns.Maps["fdr:279"][1].text.koKR), "FDR 279: own fdr: labels")
--- a picture floor turned by 90 degrees (Dalaran = Leatrix 2959): patches turn with it, the text stays upright
+-- a picture floor turned by 90 degrees (Dalaran, an older version of Leatrix' 2959): patches turn with it, the text stays upright
 fdrView.floor = 1029591; fdrView.angle = 90; fdrView:UpdateArt()
-local dal = ns.Maps[2959][1]
+local dal = ns.Maps["old:2959"][1]
 local dt = assert(fdrShown(dal.text.koKR), "FDR turned picture: labels shown")
 local ex, ey = fdrView:ToCanvas(dal.cx, dal.cy)
 local pt = dt.points[1]
 assert(pt[2] == fdrCanvas and math.abs(pt[4] - ex) < 0.01 and math.abs(pt[5] + ey) < 0.01, "FDR: text at the turned spot")
 assert(math.abs(dt.size - 19 * 1002 / 1024) < 0.01, "FDR turned: same text size")
 local lines = fdrLines()
-assert(#lines == #ns.Maps[2959], "FDR turned: one turned patch per label, got " .. #lines)
+assert(#lines == #ns.Maps["old:2959"], "FDR turned: one turned patch per label, got " .. #lines)
 local l1 = lines[1]
 assert(math.abs(l1.start[1] - l1.stop[1]) < 0.01 and l1.start[2] > l1.stop[2], "FDR: patch runs down the screen (turned 90)")
 assert(math.abs(l1.thickness - dal.h * 668) < 0.01, "FDR: patch thickness = its height on the map")
@@ -682,6 +707,100 @@ runTickers() -- not hooked twice
 printed = {}
 slash("status")
 assert(table.concat(printed, "\n"):find("NeedRoll: hooked, 2 map view(s) incl. world map", 1, true), "NeedRoll status")
+
+---------------------------------------------------------------- OpenMap
+-- its dungeon view is made the first time a dungeon map is opened, and draws the first floor before we can hook it
+local omView, omPage = Region("Frame"), Region("Frame")
+omView.page, omView.tiles = omPage, {}
+for i = 1, 12 do omView.tiles[i] = omPage:CreateTexture(nil, "ARTWORK") end
+local OM = "Interface\\AddOns\\OpenMap\\Media\\Textures\\Forever\\"
+omView.floors = {
+	{ tiles = { OM .. "MapDungeonDrawn\\3065_1" } },
+	{ tiles = { OM .. "MapDungeonDrawn\\dalaran-the-underbelly_1" } },
+	{ tiles = { OM .. "MapDungeonDrawn\\2974_1" } },
+	{ tiles = { OM .. "MapDungeonMinimap\\3065_1_1" } },
+	{ tiles = { 449580 } }, -- the game's own map (client language)
+	{ blank = true },       -- no map of it
+	{ tiles = { OM .. "MapDungeonDrawn\\some-new-dungeon_1" } },
+	-- classic dungeons: OpenMap's own English copies of the game's map tiles
+	{ tiles = { OM .. "MapTile\\455959" }, key = 225 },        -- Stormwind Stockade
+	{ tiles = { OM .. "MapTile\\448454" }, key = "fdr:279" },  -- Wailing Caverns: not Leatrix' redrawn picture
+	{ tiles = { OM .. "MapTile\\448190" }, key = "om:448190" }, -- Scholomance: the later game's map
+	{ tiles = { OM .. "MapTile\\123456" } },                   -- not a dungeon we know
+}
+local function omFloor(i) -- as OpenMap's ShowFloor
+	omView.floor = i
+	local f = omView.floors[i]
+	for k, t in ipairs(omView.tiles) do
+		if f.tiles then t:SetTexture(f.tiles[k]) end
+		t:SetShown(f.tiles and true or false)
+	end
+end
+local function omShown(text)
+	for _, f in ipairs(omPage.fonts or {}) do
+		if f.shown and f.text == text then return f end
+	end
+end
+omFloor(1)
+omPage:SetSize(1002, 668)
+WorldMapFrame:Show()
+runTickers() -- no view yet
+_G.OpenMapDungeonView = omView
+runTickers()
+local omThanes = ns.Maps[3065][1].text.koKR
+local ot = assert(omShown(omThanes), "OpenMap: picture already shown when hooked (Hall of Thanes = Leatrix 3065)")
+assert(math.abs(ot.size - 19 * 1002 / 1024) < 0.01, "OpenMap: text size for the 1002-wide page")
+omPage:SetSize(2004, 1336); omPage.scripts.OnSizeChanged(omPage)
+assert(math.abs(omShown(omThanes).size - 2 * 19 * 1002 / 1024) < 0.01, "OpenMap zoom: labels follow the page")
+omFloor(2)
+assert(omShown(ns.Maps["2959_2"][2].text.koKR) and not omShown(omThanes), "OpenMap floor change")
+omFloor(3)
+assert(#ns.Maps["old:2974"] == 5 and omShown(ns.Maps["old:2974"][3].text.koKR), "OpenMap: Blackmaw Hold's older picture")
+for i = 4, 7 do
+	omFloor(1)
+	assert(omShown(omThanes), "OpenMap: labels back")
+	omFloor(i)
+	assert(shownCount(omPage.fonts) == 0, "OpenMap floor " .. i .. ": nothing to translate")
+	for _, t in ipairs(omPage.regions) do assert(not (t.shown and t.sub == 6), "OpenMap floor " .. i .. ": no patch") end
+end
+for i = 8, 10 do
+	omFloor(i)
+	local key = omView.floors[i].key
+	for _, l in ipairs(ns.Maps[key]) do assert(omShown(l.text.koKR), "OpenMap classic floor " .. tostring(key) .. ": " .. l.id) end
+end
+omFloor(11)
+assert(shownCount(omPage.fonts) == 0, "OpenMap: unknown game map copy: nothing")
+omFloor(1)
+printed = {}
+slash("status")
+assert(table.concat(printed, "\n"):find("OpenMap: hooked, labels 3065", 1, true), "OpenMap status")
+-- every picture name in the source has labels
+local omSrc = assert(io.open("MiniDungeonMapTranslate/Sources/OpenMap.lua")):read("*a")
+local omN = 0
+for name, key in omSrc:match("local PICTURES = {(.-)\n}"):gmatch('%["([^"]+)"%] = ([^,]+),') do
+	omN = omN + 1
+	key = tonumber(key) or key:gsub('"', "")
+	assert(ns.Maps[key], "OpenMap picture " .. name .. " has labels")
+end
+assert(omN == 15, "OpenMap: 15 pictures, got " .. omN)
+omN = 0
+for id in omSrc:match("local CLASSIC = {(.-)\n}"):gmatch("%[%d+%] = (%d+)") do
+	omN = omN + 1
+	assert(ns.GameMapKey(tonumber(id)), "OpenMap classic floor " .. id .. " has labels")
+end
+assert(omN == 59, "OpenMap: 59 classic floors, got " .. omN)
+
+---------------------------------------------------------------- every picture our sources name has labels
+for file, name in pairs({ DungeonJournal = "SAME_AS", BeestersDungeonMaps = "SAME_AS", ForeverDungeonRoutes = "PICTURES", NeedRoll = "PICTURES" }) do
+	local src = assert(io.open("MiniDungeonMapTranslate/Sources/" .. file .. ".lua")):read("*a")
+	local body, n = src:match("local " .. name .. " = {(.-)\n}"):gsub("%-%-[^\n]*", ""), 0
+	for pic, key in body:gmatch('([%w_]+)"?%]? = ("?[%w:_]+"?)') do
+		n = n + 1
+		key = tonumber(key) or key:gsub('"', "")
+		assert(ns.Maps[key], file .. " picture " .. pic .. ": no labels " .. tostring(key))
+	end
+	assert(n >= 12, file .. ": only " .. n .. " pictures found")
+end
 
 ---------------------------------------------------------------- player position (Position.lua)
 -- A game inside an instance: no UnitPosition, but the distance to the tracked flight master (answered within the call)
@@ -899,6 +1018,12 @@ slash("pos needroll")
 tick()
 assert(not nmk.shown, "position: NeedRoll setting off hides its marker")
 slash("pos needroll")
+-- an older version of a picture: the place is that of the picture itself
+local realShow, oldPos = ns.Position.Show, nil
+ns.Position.Show = function(frame, key, ...) if frame == nrView.canvas then oldPos = key end return realShow(frame, key, ...) end
+nrTile:SetTexture(NR .. "BlackmawHold_1")
+assert(oldPos == 2974 and ns.PositionMaps[2974], "position: NeedRoll's older Blackmaw Hold picture, got " .. tostring(oldPos))
+ns.Position.Show = realShow
 nrTile:SetTexture(NR .. "UpperBlackrockSpire2_1") -- its own picture: no floor data
 tick()
 assert(not nmk.shown, "position: NeedRoll's own picture: no marker")

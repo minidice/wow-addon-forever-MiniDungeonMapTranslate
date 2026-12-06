@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**3.18**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **2.1.8**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.5.2**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.1.2**, 클래식 + 신규 던전 그림). **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**4.02**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **3.0.3**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.6.1**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.4.0**, 클래식 + 신규 던전 그림). **OpenMap**(CurseForge 1735937, **v0.8.17**, 클래식 + 신규 던전 그림)은 2026-12-07 추가, 미배포·게임 내 미확인. **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음 — 단 Forever Dungeon Routes가 10° 이상 돌려 그린 그림에서는 영문을 똑바로 다시 씀(1.1.0).
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -22,7 +22,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 ```
 MiniDungeonMapTranslate/      ← 실제 애드온
-  MiniDungeonMapTranslate.toc (## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, BeestersDungeonMaps, ForeverDungeonRoutes, NeedRoll, LibSharedMedia-3.0)
+  MiniDungeonMapTranslate.toc (## OptionalDeps: Leatrix_Maps, DungeonQuestAtlas, ForeverDungeonJournal, BeestersDungeonMaps, ForeverDungeonRoutes, NeedRoll, OpenMap, LibSharedMedia-3.0)
   Data/Labels.lua             생성 파일 (직접 수정 금지): ns.Maps[게임 지도 ID], ns.LeatrixKeys, ns.Glow
   Fonts.lua                   언어별 게임 글꼴 후보 + LibSharedMedia, 로드 가능 여부 검사, 선택 저장
   Core.lua                    범용 렌더러(ShowLabels/LayoutLabels/HideLabels), STYLES, /mdmt 명령
@@ -38,6 +38,7 @@ MiniDungeonMapTranslate/      ← 실제 애드온
                               view.Left 텍스처 이름 <name>a → SAME_AS 또는 "bdm:<name>", 라벨은 view.Art(3:2 전체 그림)에
   Sources/ForeverDungeonRoutes.lua  DR.MapView:UpdateArt 뒤 후킹 → artSource "tiles"(ns.GameMapKey) / "picture"(PICTURES, 회전 place)
   Sources/NeedRoll.lua        구조로 지도 뷰 탐색(.clip/.canvas/.pins/.tiles 12개) → 첫 타일 SetTexture 경로 → CLASSIC/PICTURES
+  Sources/OpenMap.lua         _G.OpenMapDungeonView(첫 열기 때 생성) view.floors[view.floor].tiles[1] 경로 → CLASSIC(영문 게임 지도 사본) / PICTURES, 라벨은 view.page에
   Textures/Labels<N>.tga      생성 파일, 32bit RGBA 아틀라스 페이지 (가로 2048, 세로 2의 거듭제곱, 최대 2048): 라벨별 지우개 패치.
                               한 지도의 패치는 한 페이지에만 → 게임은 화면의 지도 페이지만 읽음. Data/Labels.lua 지도 항목의 `page`
   Textures/Glow.tga           생성 파일, 라벨 뒤 glow (64x32)
@@ -46,6 +47,7 @@ tools/
   babble.py                   LibBabble-SubZone(설치된 Atlas 안) 번역 읽기. `python tools/babble.py "King's Square"`
   unofficial_names.json       게임 데이터에 없는 지명의 임시 번역(언어별). 공식 표기가 생기면 삭제
   build_labels.py             패치 생성 + 번역 채우기 + 아틀라스 + Labels.lua + reference 미리보기
+  check_pictures.py           지원 애드온의 그림이 라벨을 잰 그림과 같은지 검사 (애드온 업데이트 때마다) → pictures.json(해시)
   build_position.py           Forever Dungeon Routes(MIT) Data에서 위치 데이터 생성(설치 경로 또는 MDMT_FDR_DIR) + 표시 텍스처
   leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (82개: 지도 ID, 키, 높이)
   measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
@@ -77,14 +79,15 @@ reference/                    (git 제외) 미리보기
 - 표시: 지도 프레임의 자식 프레임(레벨 +30), 화면 크기 고정(26), 새 위치로 부드럽게 이동. 방향은 `GetPlayerFacing`(던전 안에서는 없음) → 걸은 방향(5야드 이상). 오래된 위치(전투, 걷는데 3초 이상 새 위치 없음)는 흐리게. `C_Map.GetBestMapForUnit`이 같은 던전의 다른 클래식 층이면 더 흐리게(게임이 맞는 층을 주는지 **미확인**).
 - 확인 목록: `Docs/test-checklist.md` 8번.
 
-## 동작 원리: DungeonJournal (2.1.8 기준, Core/Journal.lua)
+## 동작 원리: DungeonJournal (3.0.3 기준, Core/Journal.lua)
 
 - 층 데이터(`DUNGEON_MAPS[...].floors`): `tiles = "Interface\\WorldMap\\..."`(클라이언트 언어별 게임 지도 → 이미 번역됨, 해골·배너는 `Media/MapPatches`로 덮음) 또는 `texture = "...\\Media\\<이름>"`(애드온 자체 영문 그림 → 우리가 번역). 게임 타일을 못 읽으면 `Media/Maps/<던전><층>` 영문 사본으로 대체하지만, 이 경우는 지원 안 함(사본은 Leatrix와 달리 지명 위치를 옮기지 않은 원본이라 데이터 없음).
-- 자체 그림 24장 중 19장은 **Leatrix 그림과 픽셀 위치까지 같음**(DJ의 Exehn 편집본을 Leatrix가 쓰기 때문) → `Sources/DungeonJournal.lua` SAME_AS로 Leatrix 라벨 재사용. `Media/Maps/*Fresh`는 1002x668(Leatrix 1024x683과 같은 그림의 원래 크기, 비율 좌표라 그대로 맞음).
+- 3.0.3부터 검은바위 첨탑 하층 6장도 자체 영문 그림(`Media/Maps/LowerBlackrockSpire1..6`, 1002x668): 1은 Leatrix 253과 같음, 2~6은 `dj:LowerBlackrockSpire2..6`.
+- 자체 그림 30장 중 22장은 SAME_AS(Leatrix 라벨 또는 `old:` 라벨). 2.1.8 때 24장 중 19장은 **Leatrix 그림과 픽셀 위치까지 같음**(DJ의 Exehn 편집본을 Leatrix가 쓰기 때문) → `Sources/DungeonJournal.lua` SAME_AS로 Leatrix 라벨 재사용. `Media/Maps/*Fresh`는 1002x668(Leatrix 1024x683과 같은 그림의 원래 크기, 비율 좌표라 그대로 맞음).
 - 다른 5장 중 3장은 `labels.json`의 `dj:<파일 이름>`: UpperBlackrockSpireMap, ShadowfangKeep313Fresh, SunkenTempleMap(Leatrix 220에서 방 이름을 지운 판 → 제목만). AlcazPrisonMap2·DrownedCityAtalByzalMap은 Leatrix 1.60.39가 같은 그림을 자기 지도로 추가해서 Leatrix 키 `2994_2`·`2970_2`로 이름을 바꿈(2026-12-02, DJ·BDM·FDR이 그 키를 씀).
 - 빌드에 DJ 그림이 필요: 설치 경로 `ForeverDungeonJournal/Media` 또는 환경 변수 `MDMT_DJ_DIR`(압축 푼 폴더). DJ가 업데이트되면 그림 비교(같은 그림인지)부터 다시 한다.
 
-## 동작 원리: Forever Dungeon Routes (1.5.2 기준, MapView.lua)
+## 동작 원리: Forever Dungeon Routes (1.6.1 기준, MapView.lua)
 
 - 이력: 1.0.0 전에 클래식 층만 구현했다가(bc5d27f) 신규 던전 그림이 기울어져 보여 제외 → **2026-12-02 사용자 요청으로 다시 지원**, 기울어진 그림의 글자를 똑바로 다시 쓰는 방식으로.
 - `DR.MapView`(전역 `ForeverDungeonRoutes`) 하나가 창·작은 지도에서 같이 쓰임. `view.canvas` 1002x668, 확대는 SetScale. `UpdateArt` 뒤 `view.artSource`: `tiles`(애드온 폴더의 영문 게임 타일 사본, 모든 클라이언트 영문 → `ns.GameMapKey`: `fdr:<ID>` 또는 Leatrix 라벨), `picture`(Santiago 그림 `maps\<name>`, 17장 모두 이미 잰 그림과 같음 → PICTURES), `gametiles`/`minimap`(할 일 없음, 미니맵이 FDR 기본값).
@@ -94,7 +97,7 @@ reference/                    (git 제외) 미리보기
 - 1.5.2에서 검은바위 첨탑 상층 1~2층(1002295/6)은 타일이 없어 미니맵만 → fdr: 라벨 삭제.
 - 빌드에 FDR 파일 필요: 설치 경로 또는 `MDMT_FDR_DIR`.
 
-## 동작 원리: NeedRoll (v2.1.2 기준, UI/Overview.lua, UI/WorldMapOverlay.lua)
+## 동작 원리: NeedRoll (v2.4.0 기준, UI/Overview.lua, UI/WorldMapOverlay.lua)
 
 - 전역 없음 → `.clip/.canvas/.pins/.tiles(12)` 모양의 프레임을 찾음: 창(`NeedRollFrame`/`NeedRollNativeFrame`/`NeedRollDarkFrame`/`NeedRollElvUIFrame`, 스킨별) 안, 그리고 던전에서 월드맵 위에 까는 레이어(`WorldMapFrame.ScrollContainer` 자식, 처음 보일 때 생성). 0.5초 티커.
 - 타일 4x3(256)을 canvas 왼쪽 위부터, 지도는 그중 1002x668. 첫 타일 SetTexture 경로: `Media\Maps\Classic\<던전>\<이름><층>_1`(영문 게임 타일 사본, FDR과 같은 파일 ID → CLASSIC → `ns.GameMapKey`), `Media\Maps\<Name>_1`(Santiago 그림, 대부분 Leatrix와 같음 → PICTURES), 파일 ID(게임 타일, 이미 번역됨 → 없음).
@@ -102,6 +105,22 @@ reference/                    (git 제외) 미리보기
 - 라벨은 **canvas 자체의 region**으로 그림(자식 프레임이면 NeedRoll의 경로·구역 선(canvas의 OVERLAY Line) 위를 덮음, 리뷰 2026-12-02). 위치는 place(`ToFrame = u*1002*k, v*668*k`, k = 타일 크기/256, 0°라 보통 패치). 패치는 ARTWORK 6(타일 ARTWORK 0 위, 경로 선 아래). 첫 타일 SetSize(월드맵 부드러운 확대 중 매 프레임 `PlaceMapArt`)에서 k가 바뀌면 다시 배치.
 - 검은바위 경기장(`blackrockspire7`)은 FDR 1002297과 같은 타일 → `fdr:1002297`.
 - 빌드에 NeedRoll 파일 필요: 설치 경로 또는 `MDMT_NR_DIR`.
+
+## 동작 원리: OpenMap (v0.8.17 기준, Map/Dungeons.lua)
+
+- 전역 `OpenMapDungeonView`(던전 지도를 처음 열 때 생성). `view.page`가 그림 1002x668 전체와 정확히 같은 프레임(확대하면 SetSize), 타일 12장은 page의 ARTWORK. 층을 바꾸면 `ShowFloor`가 타일마다 SetTexture → SetShown(빈 종이면 SetShown(false)만). 라벨은 page의 region(보스 핀은 page의 자식, 레벨 +5).
+- `view.floors[view.floor].tiles[1]`: **`MapTile\<파일 ID>`** = 클래식 던전 63개 층. OpenMap이 `Data/Forever/Tiles.lua`에서 게임 지도 파일 ID를 **자체 영문 사본으로 바꿈**(일부 언어 클라이언트에서 녹색으로 나오는 문제 때문) → 모든 언어에서 영문. 59개 층은 FDR 사본과 픽셀까지 같음 → CLASSIC → `ns.GameMapKey`, 스칼로맨스 4개 층은 후대(판다리아) 지도라 `om:<파일 ID>` 라벨. (2026-12-07 처음에 "게임 지도라 이미 번역됨"으로 잘못 봤다가 사용자가 게임에서 발견) 파일 ID 그대로면 게임 지도(이미 번역됨, 지금은 없음), `MapDungeonMinimap`(미니맵 그림, 글자 없음), `MapDungeonDrawn\<이름>_1`(Santiago 그림 15장 → PICTURES). 14장은 Leatrix 1.60.39 그림과 같음, `2974`(블랙모 1층)만 옛 판 → `old:2974`.
+- 던전 안 플레이어 위치는 OpenMap도 안 보여 줌(우리 위치 표시는 Leatrix·NeedRoll만).
+- 빌드에 OpenMap 파일 필요: 설치 경로 또는 `MDMT_OM_DIR`.
+
+## 옛 판 그림과 그림 검사 (2026-12-07)
+
+- **지도 애드온을 업데이트하면 `python tools/check_pictures.py`(약 1분 반)를 돌린다.** 지원 애드온 7개가 쓰는 그림 약 390장 전부를 라벨을 잰 그림과 픽셀로 비교해서, 달라진 것(`LABELS` = 라벨 글자 자리가 다름 → 라벨이 틀림, `DIFFERENT` = 다른 곳만 다름), 라벨 없는 새 그림(`NEW`), 없어진 그림(`GONE`), 버전이 바뀐 애드온(→ 후킹하는 코드도 확인)만 알려 준다. 확인이 끝나면 `--accept`로 `tools/pictures.json`(해시만, 그림 없음)에 기록. Beester's는 설치돼 있지 않으면 건너뜀(`MDMT_BDM_DIR`로 압축 푼 폴더 지정).
+- 2026-12-07 첫 기록: 남은 `DIFFERENT`는 모두 보스 해골(Leatrix만 지움)과 뒤안길 계단·색이었음(눈으로 확인). NeedRoll의 달라란 두 장은 1~4픽셀 어긋난 렌더링이지만 패치가 글자를 다 덮음.
+- **`old:<키>` 라벨** = 다른 애드온이 아직 쓰는, Leatrix 1.60.39보다 옛 판인 Santiago 그림. 1.1.0~1.2.0은 새 판 라벨을 모든 애드온에 써서 지명이 엉뚱한 곳에 나왔음(2026-12-02 "모든 애드온 공통"이라는 확인이 틀렸음).
+  - `old:2959` 달라란: DJ·BDM·FDR·NeedRoll / `old:2974` 블랙모 1층: DJ·BDM·FDR·NeedRoll·OpenMap / `old:3001` 구체자의 정원: DJ·BDM·FDR / `old:2970` 가라앉은 도시: BDM·FDR / `old:2999` 로데론(제목 배너 지워진 판): DJ만.
+  - 빌드는 `build_labels.py` `OLD` 표의 애드온 그림에서 패치 색을 뜬다. 그 애드온이 새 판으로 바꾸면 검사에 걸린다 → 소스 표의 키에서 `old:`를 떼고, 쓰는 애드온이 없어지면 라벨도 지운다.
+  - 내 위치 데이터는 원래 키의 것을 씀(`build_position.py`, NeedRoll.lua).
 
 ## 동작 원리: Beester's Dungeon Maps (1.9.0 기준, DungeonMap.lua)
 

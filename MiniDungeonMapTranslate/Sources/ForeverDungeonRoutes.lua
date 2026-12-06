@@ -1,10 +1,10 @@
--- Source: Forever Dungeon Routes by Checkov23 (1.5.2) dungeon map.
+-- Source: Forever Dungeon Routes by Checkov23 (1.6.1) dungeon map.
 -- One map view (DR.MapView, shown in its window and in its small map) draws a floor on view.canvas, a
 -- 1002 x 668 frame that is zoomed with SetScale. View:UpdateArt sets view.artSource:
 --   "tiles"    classic floors from the addon's own copies of the game's map tiles (tiles/<file ID>.blp, English on
 --              every client) in view.tiles[1..12]: the canvas is the whole map, not turned (labels: ns.GameMapKey).
---   "picture"  the new Forever dungeons, Santiago Reyes' maps (maps\<name>.blp, the same pictures as Leatrix Maps' and
---              DungeonJournal's, checked pixel by pixel 2026-12-02), turned north up (since FDR 1.3.7) through
+--   "picture"  the new Forever dungeons, Santiago Reyes' maps (maps\<name>.blp, the same pictures as Leatrix Maps' or
+--              an older version of them, "old:", tools/check_pictures.py 2026-12-07), turned north up (since FDR 1.3.7) through
 --              View:ToCanvas. The patches turn with the map and the names are written upright; on maps turned
 --              10 degrees or more the English is redrawn upright too (Core.lua PreparePlace).
 --   "gametiles" the game's own tiles (the client's language) and "minimap" the game's minimap pictures (no
@@ -19,21 +19,21 @@ local _, ns = ...
 local PICTURES = {
 	alcazprison = 2994,
 	alcazprison_maximumsecurity = "2994_2",
-	blackmawhold = 2974,
+	blackmawhold = "old:2974",
 	blackmawhold_festeringgrotto = "2974_2",
 	blackmawhold_fallengrove = "2974_3",
 	blackmawhold_elders = "2974_4",
 	blackmawhold_burrow = "2974_5",
 	blackmawhold_forbiddenmagic = "2974_6",
-	dalaran = 2959,
+	dalaran = "old:2959",
 	dalaran_underbelly = "2959_2",
-	drownedcity = 2970,
+	drownedcity = "old:2970",
 	drownedcity_atalbyzal = "2970_2",
 	excavationsite = 2998,
 	hallofthanes = 3065,
 	kroldok = 3039,
 	ruinsoflordaeron = 2999,
-	shapersterrace = 3001,
+	shapersterrace = "old:3001",
 }
 
 local view, currentKey, currentPlace

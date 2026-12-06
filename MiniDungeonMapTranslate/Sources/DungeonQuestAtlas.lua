@@ -1,18 +1,18 @@
--- Source: Dungeon Quest Atlas (3.18) dungeon maps.
+-- Source: Dungeon Quest Atlas (4.02) dungeon maps.
 -- Its classic dungeons use the client's own (already translated) Blizzard map textures, so only the
 -- new WoW Forever dungeons, drawn for that addon with English names, need labels.
 -- Each map view ("plan", UI/DungeonMap.lua CreatePlan) is:
 --   viewport (clips; field padMain = "PAD_NEXT_FLOOR") > canvas (the whole 1002 x 668 picture)
 --   canvas has 12 BACKGROUND tile textures, the first created first; pins are child frames.
--- Plans are created lazily (world map overlay, main window, raid panel), so we look for them while
--- those windows are open and hook the first tile's SetTexture:
+-- Plans are created lazily (world map overlay, main window, raid panel, the small map kept on screen), so we
+-- look for them while those windows are open and hook the first tile's SetTexture:
 --   "...\DungeonQuestAtlas\Art\Maps\ALCAZ_1" -> labels "dqa:ALCAZ"; anything else -> no labels.
 
 local _, ns = ...
 
 local ADDON_NAME = "DungeonQuestAtlas"
 local VIEWPORT_MARK = "PAD_NEXT_FLOOR"
-local MAX_PLANS = 3
+local MAX_PLANS = 4
 
 local canvases = {} -- [canvas] = last texture of its first tile
 local found = 0
@@ -77,6 +77,8 @@ local function Tick()
 	if WorldMapFrame and WorldMapFrame:IsShown() then Scan(WorldMapFrame, 2) end
 	local main = _G.DungeonQuestAtlasFrame
 	if main and main:IsShown() then Scan(main, 8) end
+	local mini = _G.DungeonQuestAtlasMiniPlan -- "Keep on screen" (4.02)
+	if mini and mini:IsShown() then Scan(mini, 1) end
 end
 
 ns.RegisterSource({

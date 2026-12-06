@@ -1,4 +1,4 @@
--- Source: NeedRoll by mikebvs (v2.1.2) dungeon and raid maps.
+-- Source: NeedRoll by mikebvs (v2.4.0) dungeon and raid maps.
 -- NeedRoll keeps everything in its own namespace, so its map views are found by their shape: a frame with .clip,
 -- .canvas, .pins and .tiles (12 textures, UI\Overview.lua ns.UI.CreateMapLayer). There is one in its window
 -- (global NeedRollFrame / NeedRollNativeFrame / NeedRollDarkFrame / NeedRollElvUIFrame, one per skin) and one laid
@@ -41,9 +41,9 @@ local PICTURES = { -- Media\Maps\<Name> (lower case) -> labels
 	hallofthanes = 3065,
 	ruinsoflordaeron = 2999,
 	excavationsite = "nr:ExcavationSite", -- another version than Leatrix Maps' picture
-	cityofdalaran = 2959,
+	cityofdalaran = "old:2959", -- an older version than Leatrix Maps' picture
 	dalaransewers = "2959_2",
-	blackmawhold = 2974,
+	blackmawhold = "old:2974", -- (the same)
 	blackmawholdgrotto = "2974_2",
 	blackmawhold1 = "2974_3",
 	blackmawhold2 = "2974_4",
@@ -74,8 +74,13 @@ local function KeyFor(path)
 	end
 	name = p:match("\\needroll\\media\\maps\\([^\\]+)_1$")
 	local key = name and PICTURES[name]
-	-- its own pictures (nr:) have no floor data
-	local pos = not (type(key) == "string" and key:find("^nr:")) and key or nil
+	-- its own pictures (nr:) have no floor data; an older version (old:) of a picture has the picture's
+	local pos = key
+	if type(key) == "string" then
+		if key:find("^nr:") then pos = nil end
+		local base = key:match("^old:(.+)$")
+		if base then pos = tonumber(base) or base end
+	end
 	if key and ns.Maps[key] then return key, pos end
 	return nil, pos
 end

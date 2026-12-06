@@ -81,7 +81,8 @@ def picture_keys():
     body = re.search(r"local PICTURES = \{(.*?)\n\}", src, re.S).group(1)
     out = {}
     for name, key in re.findall(r"(\w+) = (\d+|\"[^\"]+\")", body):
-        out[name] = key.strip('"') if key.startswith('"') else int(key)
+        key = key.strip('"').removeprefix("old:")  # an older version of the picture: the same place in the world
+        out[name] = int(key) if key.isdigit() else key
     return out
 
 

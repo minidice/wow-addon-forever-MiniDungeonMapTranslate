@@ -5,10 +5,11 @@
 - 지원:
   - [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐)
   - [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) — 신규 Forever 던전 지도 (클래식 던전은 게임 지도를 써서 이미 번역됨)
-  - [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) — 애드온 자체 그림을 쓰는 층(신규 Forever 던전, 줄파락, 통곡의 동굴 등). 게임 지도를 쓰는 층은 이미 번역됨
+  - [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) — 애드온 자체 그림을 쓰는 층(신규 Forever 던전, 줄파락, 통곡의 동굴, 검은바위 첨탑 등). 게임 지도를 쓰는 층은 이미 번역됨
   - [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) — 자체 그림 층(신규 Forever 던전, 가라앉은 사원 하층). 클래식 층은 게임 지도라 이미 번역됨
   - Forever Dungeon Routes — 클래식 던전(영문 지도 사본)과 신규 던전 그림. 신규 던전 그림은 북쪽이 위로 오게 돌려 그려지므로, 지우개는 같이 돌리고 지명은 똑바로 씀. 10° 이상 돌아간 그림은 영어 클라이언트에서도 영문 지명을 똑바로 다시 씀
   - NeedRoll — 클래식 던전·공격대(영문 지도 사본)와 신규 던전 그림, 창과 월드맵 위 레이어 모두
+  - [OpenMap](https://www.curseforge.com/projects/1735937) — 클래식 던전·공격대(영문 지도 사본)와 신규 Forever 던전 그림
 - 지도 애드온의 파일과 지도 그림은 수정하거나 재배포하지 않습니다. 영문을 덮는 패치는 직접 생성한 것이고, 번역 글자는 게임 안에서 글꼴로 그립니다.
 - 지명은 공식 클라이언트 표기(LibBabble-SubZone)를 따릅니다. 영어와 같은 이름(예: 독일어 Stratholme)은 원본 그대로 둡니다.
 - 게임 클라이언트에 지역 이름이 있으면(던전 이름, Forever 신규 지역 등) 게임이 주는 이름을 먼저 씁니다.
@@ -22,13 +23,16 @@ python -m pip install pillow numpy lupa
 python tools/build_labels.py --preview koKR,deDE   # 지우개 패치·아틀라스·Data/Labels.lua 생성 + reference/ 미리보기
 python tools/build_position.py                     # 내 위치 데이터(Data/Position.lua)·표시 텍스처 생성 (Forever Dungeon Routes 필요)
 python tests/run_smoke_lupa.py                     # 목업 테스트
+python tools/check_pictures.py                     # 지도 애드온 업데이트 후: 그림이 바뀌었는지 전부 검사
 ```
 자세한 구조와 작업 방법은 `CLAUDE.md` 참고.
 
 ## 현재 지원
 - Leatrix Maps: 던전·공격대 지도 82장 전체 (클래식 + Forever 신규, 1.60.39)
 - Dungeon Quest Atlas: 신규 Forever 던전 17장
-- DungeonJournal: 자체 그림 24장 (19장은 Leatrix와 같은 그림이라 데이터 공유)
+- DungeonJournal: 자체 그림 30장 (8장은 별도 `dj:` 라벨)
 - Beester's Dungeon Maps: 자체 그림 18장 (17장은 데이터 공유, 1장 별도)
-- Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장(모두 데이터 공유)
+- Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장
 - NeedRoll: 클래식 71개 층(FDR과 같은 게임 지도) + 신규 던전 그림 13장(3장 별도 `nr:` 라벨)
+- 지도 애드온마다 같은 던전 그림의 판이 다를 수 있어, Leatrix Maps보다 옛 판인 그림 5장은 별도 `old:` 라벨을 씁니다
+- OpenMap: 클래식 63개 층(59개는 게임 지도 라벨 공유, 스칼로맨스 4개 층은 별도 `om:` 라벨) + 신규 던전 그림 15장

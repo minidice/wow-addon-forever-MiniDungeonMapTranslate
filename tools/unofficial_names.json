@@ -6,53 +6,61 @@
     "and WoW Forever has no dungeon maps of its own, so the game never shows them. Checked 2026-11-30.",
     "Used only when there is no official translation; official names (Babble) and labels.json 'text' overrides always win.",
     "Replace or remove an entry as soon as an official name appears. tools/build_labels.py lists every use.",
-    "Dungeon floor names (Gordok Commons, Graveyard, Armory, Cathedral): taken from Leatrix Maps' locale file (Leatrix_Maps_Locale.lua), all languages; 'Center' (Naxxramas wing) koKR only. Added 2026-11-30.",
+    "Dungeon floor names (Gordok Commons, Graveyard, Armory, Cathedral): taken from Leatrix Maps' locale file (Leatrix_Maps_Locale.lua), all languages; 'The Upper Study' (OpenMap's Scholomance, 2026-12-07) likewise; 'Center' (Naxxramas wing) koKR only. Added 2026-11-30.",
     "'Lower Level' (Beester's Dungeon Maps' own Sunken Temple lower level picture): koKR only. Added 2026-11-30.",
     "'Zedrik's Rest' (Blackmaw Hold picture, not in Babble or Leatrix Maps' locale): koKR only. Added 2026-12-02."
   ],
   "deDE": {
+    "The Upper Study": "Oberes Arbeitszimmer",
     "Gordok Commons": "Gordokhallen",
     "Graveyard": "Friedhof",
     "Armory": "Arsenal",
     "Cathedral": "Kathedrale"
   },
   "esES": {
+    "The Upper Study": "El Estudio Superior",
     "Gordok Commons": "Ágora de Gordok",
     "Graveyard": "Cementerio",
     "Armory": "Armería",
     "Cathedral": "Catedral"
   },
   "esMX": {
+    "The Upper Study": "El Estudio Superior",
     "Gordok Commons": "Ágora de Gordok",
     "Graveyard": "Cementerio",
     "Armory": "Arsenal",
     "Cathedral": "Catedral"
   },
   "frFR": {
+    "The Upper Study": "Étude supérieure",
     "Gordok Commons": "Communs gordok",
     "Graveyard": "Cimetière",
     "Armory": "Armurerie",
     "Cathedral": "Cathédrale"
   },
   "itIT": {
+    "The Upper Study": "Studio Superiore",
     "Gordok Commons": "Sale di Gordok",
     "Graveyard": "Cimitero",
     "Armory": "Armeria",
     "Cathedral": "Cattedrale"
   },
   "ptBR": {
+    "The Upper Study": "Gabinete Superior",
     "Gordok Commons": "Pátio Gordok",
     "Graveyard": "Cemitério",
     "Armory": "Armaria",
     "Cathedral": "Catedral"
   },
   "ruRU": {
+    "The Upper Study": "Верхний кабинет",
     "Gordok Commons": "Палаты Гордока",
     "Graveyard": "Кладбище",
     "Armory": "Оружейная",
     "Cathedral": "Собор"
   },
   "koKR": {
+    "The Upper Study": "상층 연구실",
     "Main Unit": "주 수용동",
     "Matarius Cell": "마타리우스 감방",
     "Depths of the Fallen Grove": "쓰러진 숲의 심연",
@@ -71,12 +79,14 @@
     "Zedrik's Rest": "제드릭의 안식처"
   },
   "zhCN": {
+    "The Upper Study": "书房上层",
     "Gordok Commons": "戈多克议会",
     "Graveyard": "墓地",
     "Armory": "军械库",
     "Cathedral": "大教堂"
   },
   "zhTW": {
+    "The Upper Study": "書房上層",
     "Gordok Commons": "戈多克平民區",
     "Graveyard": "墓地",
     "Armory": "軍械庫",

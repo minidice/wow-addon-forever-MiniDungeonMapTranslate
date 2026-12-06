@@ -6,13 +6,14 @@
 
 local _, ns = ...
 
--- picture -> labels key of the same picture elsewhere (checked pixel by pixel, 2026-11-30), or its own "bdm:<name>"
+-- picture -> labels key of the same picture elsewhere (tools/check_pictures.py, 2026-12-07; "old:" = an older
+-- version than Leatrix Maps'), or its own "bdm:<name>"
 local SAME_AS = {
 	alcaz1 = 2994, alcaz2 = "2994_2",
-	blackmaw1 = 2974, blackmaw2 = "2974_2", blackmaw3 = "2974_3", blackmaw4 = "2974_4", blackmaw5 = "2974_5",
+	blackmaw1 = "old:2974", blackmaw2 = "2974_2", blackmaw3 = "2974_3", blackmaw4 = "2974_4", blackmaw5 = "2974_5",
 	blackmaw6 = "2974_6",
-	dal1 = 2959, dal2 = "2959_2", drowned1 = 2970, drowned2 = "2970_2",
-	exc1 = 2998, hot1 = 3065, kroldok1 = 3039, rol1 = 2999, shaper1 = 3001,
+	dal1 = "old:2959", dal2 = "2959_2", drowned1 = "old:2970", drowned2 = "2970_2",
+	exc1 = 2998, hot1 = 3065, kroldok1 = 3039, rol1 = 2999, shaper1 = "old:3001",
 	st2 = "bdm:st2",
 }
 
