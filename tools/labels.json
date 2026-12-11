@@ -2,12 +2,13 @@
   "_comment": [
       "Map keys: a game map ID = the Leatrix Maps image of that dungeon level (tools/leatrix_keys.json 'map', 1024 x h),",
       "or \"dqa:<KEY>\" = the Dungeon Quest Atlas picture Art/Maps/<KEY>_1..12 (1002 x 668). Boxes are pixels in that image.",
-      "Also \"dj:<file>\" (DungeonJournal), \"bdm:<name>\" (Beester's 1536 x 1024), \"fdr:<uiMapID>\" (Forever Dungeon Routes' copy of the game map, 1002 x 668, only where it differs from Leatrix' picture; NeedRoll uses the same), \"nr:<Name>\" (NeedRoll picture, 1002 x 668), \"om:<file ID>\" (OpenMap's copy of a game map, by its first tile, 1002 x 668).",
+      "Also \"dj:<file>\" (DungeonJournal), \"bdm:<name>\" (Beester's 1536 x 1024), \"fdr:<uiMapID>\" (Forever Dungeon Routes' copy of the game map, 1002 x 668, only where it differs from Leatrix' picture; NeedRoll uses the same), \"fdr:<picture>\" (Forever Dungeon Routes' own drawing maps/<picture>, 1024 x 683), \"nr:<Name>\" (NeedRoll picture, 1002 x 668), \"om:<file ID>\" (OpenMap's copy of a game map, by its first tile, 1002 x 668).",
       "src = optional English as written on the map (list of lines), drawn upright where a map addon turns the picture; default: name in capitals.",
       "text_box = English text, cover_box = eraser patch. Measure with tools/measure.py.",
       "name = English place name; translations come from LibBabble-SubZone (tools/babble.py). Locales where the name is the same as English keep the original art; names without a translation stay English.",
       "lines = how many lines the English label uses (long translations are split to match).",
-      "text = optional per-locale override, e.g. {\"koKR\": [\"line 1\", \"line 2\"]}. size = optional font size factor. style: title | label."
+      "text = optional per-locale override, e.g. {\"koKR\": [\"line 1\", \"line 2\"]}. size = optional font size factor. style: title | label.",
+      "area = optional AreaTable IDs when the Babble index has none: in game the client's own name is used (other languages keep the English)."
   ],
   "uppercase_locales": ["deDE", "esES", "esMX", "frFR", "itIT", "ptBR", "ruRU"],
   "maps": {
@@ -981,6 +982,48 @@
         {"id": "isiz", "name": "Isiz's Pillar", "style": "label", "lines": 2, "text_box": [876, 344, 924, 376], "cover_box": [868, 338, 932, 382]},
         {"id": "assim", "name": "Pillar of Assimilation", "style": "label", "lines": 2, "text_box": [624, 451, 726, 481], "cover_box": [616, 445, 734, 487]},
         {"id": "talus", "name": "Prismatic Talus", "style": "label", "text_box": [838, 582, 959, 595], "cover_box": [830, 576, 967, 601]}
+      ]
+    },
+    "fdr:barrowdeeps": {
+      "labels": [
+        {"id": "title", "name": "The Barrow Deeps", "style": "title", "text_box": [265, 31, 759, 54], "cover_box": [258, 26, 766, 59]},
+        {"id": "fungi", "name": "Fungi Forest", "style": "label", "text_box": [238, 141, 362, 156], "cover_box": [231, 136, 369, 161]},
+        {"id": "silken", "name": "Silken Hollow", "style": "label", "text_box": [484, 156, 628, 172], "cover_box": [478, 151, 635, 177]},
+        {"id": "enfeeble", "name": "Enfeeblement Chamber", "style": "label", "lines": 2, "text_box": [545, 204, 680, 236], "cover_box": [538, 199, 687, 241]},
+        {"id": "shimmer", "name": "Shimmering Cavern", "style": "label", "lines": 2, "text_box": [224, 356, 344, 388], "cover_box": [217, 351, 351, 393]},
+        {"id": "vault", "name": "Vault of Chains", "style": "label", "lines": 2, "text_box": [806, 102, 896, 134], "cover_box": [800, 97, 903, 139]},
+        {"id": "shadow", "name": "The Shadow Expanse", "style": "label", "lines": 2, "text_box": [796, 163, 915, 193], "cover_box": [792, 158, 922, 198]},
+        {"id": "raven", "name": "Seat of the Raven", "style": "label", "lines": 2, "text_box": [805, 230, 905, 261], "cover_box": [799, 225, 912, 266]},
+        {"id": "vordanaar", "name": "Vor'danaar Prison", "style": "label", "lines": 2, "text_box": [730, 378, 849, 411], "cover_box": [724, 373, 856, 416]},
+        {"id": "desire", "name": "Prison of Desire", "style": "label", "lines": 2, "text_box": [695, 448, 789, 479], "cover_box": [689, 443, 796, 484]},
+        {"id": "seer", "name": "Lair of the Seer", "style": "label", "lines": 2, "text_box": [614, 507, 696, 537], "cover_box": [608, 502, 703, 542]},
+        {"id": "blackmaw", "name": "Blackmaw Den", "style": "label", "text_box": [265, 540, 409, 554], "cover_box": [258, 535, 416, 559]}
+      ]
+    },
+    "fdr:hyjalsummit": {
+      "labels": [
+        {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [330, 31, 697, 54], "cover_box": [323, 26, 704, 59]},
+        {"id": "southern", "name": "Southern Peaks", "style": "label", "area": [16587], "lines": 2, "text_box": [148, 429, 243, 459], "cover_box": [141, 424, 250, 464]},
+        {"id": "verdant", "name": "Verdant Labyrinth", "style": "label", "area": [16590], "lines": 2, "text_box": [757, 411, 856, 441], "cover_box": [750, 406, 863, 446]}
+      ]
+    },
+    "fdr:hyjalsummit_undergrove": {
+      "labels": [
+        {"id": "title", "name": "The Undergrove", "style": "title", "text_box": [286, 31, 737, 54], "cover_box": [279, 26, 744, 59]},
+        {"id": "monolith", "name": "The Sunken Monolith", "style": "label", "lines": 2, "text_box": [83, 251, 191, 281], "cover_box": [76, 246, 198, 286]},
+        {"id": "caverns", "name": "Hyjal Caverns", "style": "label", "lines": 2, "text_box": [479, 515, 561, 545], "cover_box": [472, 510, 568, 550]},
+        {"id": "burial", "name": "Burial Chamber", "style": "label", "text_box": [699, 572, 853, 587], "cover_box": [692, 567, 860, 592]}
+      ]
+    },
+    "fdr:hyjalsummit_rootspire": {
+      "labels": [
+        {"id": "title", "name": "The Rootspire", "style": "title", "text_box": [314, 31, 709, 54], "cover_box": [307, 26, 716, 59]},
+        {"id": "emerald", "name": "Emerald Antechamber", "style": "label", "lines": 2, "text_box": [387, 232, 519, 263], "cover_box": [380, 227, 526, 268]}
+      ]
+    },
+    "fdr:hyjalsummit_pinnacle": {
+      "labels": [
+        {"id": "title", "name": "Dreambound Pinnacle", "style": "title", "text_box": [212, 31, 815, 54], "cover_box": [205, 26, 822, 59]}
       ]
     }
   }

@@ -2,12 +2,17 @@
 -- addon, on at first). Maps of other addons are left alone: they draw their own.
 --
 -- Inside instances the game gives addons no position (UnitPosition is nil and WoW: Forever has no dungeon maps of its
--- own). It still tells the distance to what the player tracks (C_Navigation.GetDistance). While such a map shows the
--- dungeon the player is in, a session has the game track a few flight masters in turn (a map pin of the kind
--- TaxiNode), reads the distance to each and works out the place from the distances and the flight masters' places
--- (least squares). The method is the one Forever Dungeon Routes (Checkov23, after Dungeon Maps Navigation by
--- Stiven_RS and OneForAll by Smoergi) and Dungeon Quest Atlas use; this file is written anew. The data (flight masters,
--- floor rectangles, picture frames) is Forever Dungeon Routes', MIT license (Data/Position.lua).
+-- own). While such a map shows the dungeon the player is in, a session has the game track flight masters in turn (a
+-- map pin of the kind TaxiNode) and works out the place from what the game shows of each:
+--   screen (since the game's build 71309, 2026-12-05, which gives no distances inside instances any more): where the
+--     navigation marker shows on the screen (C_Navigation.GetFrame). From six or more flight masters on the screen
+--     (not held at its edge) the camera follows, a pinhole camera fitted by least squares: its place, the way it looks
+--     (yaw, pitch) and its focal length. The player stands GetCameraZoom yards in front of it.
+--   distance (clients without C_Navigation.GetFrame): the distance to each (C_Navigation.GetDistance), the place from
+--     the distances and the flight masters' places (least squares).
+-- The methods are the ones Forever Dungeon Routes (Checkov23, after Dungeon Maps Navigation by Stiven_RS and OneForAll
+-- by Smoergi) and Dungeon Quest Atlas use, in principle only; this file is written anew. The data (flight masters,
+-- floor rectangles, picture frames) is Forever Dungeon Routes 1.6.1's, MIT license (Data/Position.lua).
 --
 -- The player's own tracking (quest, map pin, waypoint) is noted when a session starts and given back when it ends
 -- (map closed, a fight, death, leaving, setting off). While a session runs the game's navigation marker is hidden.
@@ -51,6 +56,23 @@ local MARKER = 26         -- marker size on the screen (UI units)
 local FAINT = 0.45        -- alpha of an old place
 local OTHER_FLOOR = 0.35  -- alpha where the game names another floor of the dungeon
 local NAV_ALPHA = { Occluded = 0.6, InRange = 1.0 } -- the navigation marker's alphas when the game's are unknown
+-- screen
+local SCREEN_MIN = 6          -- marker places a camera needs
+local SCREEN_ROUND, SCREEN_ROUND_MOVING = 12, 8 -- marker places a round takes, standing / walking
+local SCREEN_WAIT = 2         -- frames after a switch before the marker is read (the game moves it a frame later)
+local SCREEN_GIVE_UP, SCREEN_GIVE_UP_TIME = 6, 0.15 -- frames and seconds without a new marker place: not on the screen
+local SCREEN_ROUND_TIME = 4   -- seconds a marker place counts in a round (the camera moves meanwhile)
+local SCREEN_ERROR, SCREEN_ERROR_MOVING = 3, 8 -- root mean square misfit a camera may have (pixels of a 1080 high screen)
+local SCREEN_REST, SCREEN_REST_MAX = 2, 10 -- seconds without switching after a standing round gave no place (grows)
+local SCREEN_NOISE = 0.5      -- pixels the game's marker places are off at least (for how sure a place is)
+local SCREEN_SPREAD, SCREEN_SPREAD_MOVING = 5, 10 -- yards a place may be unsure (standard deviation)
+local BOX_MARGIN = 150        -- yards around the instance's floors and pictures a place may be
+local FOCAL_SPREAD = 0.01     -- a standing fit of the focal length counts when it is this sure (relative)
+local FOCAL_TRIES, FOCAL_AGREE = 5, 0.005 -- that many fits agreeing this closely change the focal length in use
+local EYE = 2                 -- yards from the feet up to the point the camera looks at
+local YAWS = 36               -- the camera search: directions all around
+local PITCHES = { -60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60 } -- and up and down (degrees)
+local YAWS_PER_FRAME = 9      -- the search goes on over a few frames
 local ARROW = "Interface\\Minimap\\MinimapArrow"
 local OWN = "Interface\\AddOns\\MiniDungeonMapTranslate\\Textures\\"
 
@@ -73,6 +95,11 @@ local blocked             -- why the locator stopped for this game session
 local navSaved            -- the navigation marker's alphas while hidden
 local other               -- name of another addon whose locator runs
 local last                -- the last round, for /mdmt status
+local pose                -- screen: the last camera { x, y, z, yaw, pitch, focal }
+local focalRatio, focalFov, focalTries = nil, nil, {} -- screen: the focal length learned (FocalLength)
+local distancesWork       -- the game told distances in a screen session: the distance method from now on
+local seenAt = {}         -- screen: flight master -> when its marker last showed on the screen
+local screenFails = 0     -- screen: standing rounds in a row without a place
 
 local function Pack(ok, ...)
 	if ok then return ... end
@@ -92,9 +119,15 @@ function P.Enabled(source)
 	return not pos or pos[source] ~= false
 end
 
+-- the game tells where the navigation marker is on the screen (else: distances)
+local function ScreenMode()
+	return C_Navigation ~= nil and type(C_Navigation.GetFrame) == "function" and not distancesWork
+end
+
 local function Supported()
 	return C_SuperTrack and C_Navigation and type(C_SuperTrack.SetSuperTrackedMapPin) == "function"
-		and type(C_SuperTrack.GetSuperTrackedMapPin) == "function" and type(C_Navigation.GetDistance) == "function"
+		and type(C_SuperTrack.GetSuperTrackedMapPin) == "function"
+		and (ScreenMode() or type(C_Navigation.GetDistance) == "function")
 		and ns.TaxiNodes ~= nil
 end
 
@@ -117,14 +150,19 @@ local function ToMap(entry, x, y)
 	return f[1] * x + f[2] * y + f[3], f[4] * x + f[5] * y + f[6]
 end
 
--- world place of the picture's middle
-local function Middle(entry)
+-- world place of picture point u, v
+local function WorldOf(entry, u, v)
 	local r, f = entry.r, entry.f
-	if r then return (r[1] + r[3]) / 2, (r[2] + r[4]) / 2 end
+	if r then return r[3] - v * (r[3] - r[1]), r[4] - u * (r[4] - r[2]) end
 	local det = f[1] * f[5] - f[2] * f[4]
 	if det == 0 then return nil end
-	local du, dv = 0.5 - f[3], 0.5 - f[6]
+	local du, dv = u - f[3], v - f[6]
 	return (du * f[5] - f[2] * dv) / det, (f[1] * dv - du * f[4]) / det
+end
+
+-- world place of the picture's middle
+local function Middle(entry)
+	return WorldOf(entry, 0.5, 0.5)
 end
 
 local function InstanceMiddle(instance)
@@ -177,30 +215,35 @@ end
 
 ---------------------------------------------------------------- the calculation
 
--- A p = b for 3 x 3 (Gauss, pivoting); nil when singular
-local function Solve3(A, b)
+-- A p = b, n x n (Gauss, pivoting); nil when singular
+local function SolveN(A, b, n)
 	local m = {}
-	for i = 1, 3 do m[i] = { A[i][1], A[i][2], A[i][3], b[i] } end
-	for c = 1, 3 do
+	for i = 1, n do
+		m[i] = {}
+		for j = 1, n do m[i][j] = A[i][j] end
+		m[i][n + 1] = b[i]
+	end
+	for c = 1, n do
 		local p = c
-		for r = c + 1, 3 do
+		for r = c + 1, n do
 			if math.abs(m[r][c]) > math.abs(m[p][c]) then p = r end
 		end
-		if math.abs(m[p][c]) < 1e-12 then return nil end
+		if not (math.abs(m[p][c]) >= 1e-12) then return nil end
 		m[c], m[p] = m[p], m[c]
-		for r = c + 1, 3 do
+		for r = c + 1, n do
 			local k = m[r][c] / m[c][c]
-			for j = c, 4 do m[r][j] = m[r][j] - k * m[c][j] end
+			for j = c, n + 1 do m[r][j] = m[r][j] - k * m[c][j] end
 		end
 	end
 	local out = {}
-	for r = 3, 1, -1 do
-		local s = m[r][4]
-		for j = r + 1, 3 do s = s - m[r][j] * out[j] end
+	for r = n, 1, -1 do
+		local s = m[r][n + 1]
+		for j = r + 1, n do s = s - m[r][j] * out[j] end
 		out[r] = s / m[r][r]
 	end
 	return out
 end
+local function Solve3(A, b) return SolveN(A, b, 3) end
 
 -- Gauss-Newton from x, y, z: the place and the root mean square misfit (yards)
 local function Refine(list, x, y, z)
@@ -393,6 +436,13 @@ local function TooltipShown()
 	return GameTooltip ~= nil and GameTooltip:IsShown() == true
 end
 
+-- the flight masters a session counts as its own: a screen session all of its side, so only the one it switched to
+-- last (one the player or another addon tracks is theirs)
+local function OursOf(r)
+	if r.screen then return { r.lastTracked } end
+	return r.anchors
+end
+
 local function Stop(giveBack)
 	local r = running
 	if not r then return end
@@ -401,10 +451,10 @@ local function Stop(giveBack)
 	if giveBack ~= false then
 		if QuestDetailsShown() then -- giving back would close them: once they close
 			-- (a session never starts while something waits to be given back: Begin takes it over)
-			pending = pending or { saved = r.saved, anchors = r.anchors }
+			pending = pending or { saved = r.saved, anchors = OursOf(r) }
 			return
 		end
-		GiveBack(r.saved, r.anchors)
+		GiveBack(r.saved, OursOf(r))
 	end
 	ShowNav(true)
 end
@@ -420,7 +470,7 @@ end
 -- still our tracking (or still the player's, before the game took the first switch)? Else someone chose something.
 local function StillOurs(r)
 	local kind, id = Call(C_SuperTrack.GetSuperTrackedMapPin)
-	if (Plain(kind) == TAXI and Own(r.anchors, Plain(id))) or Same(NoteTracking(), r.start) then return true end
+	if (Plain(kind) == TAXI and Own(OursOf(r), Plain(id))) or Same(NoteTracking(), r.start) then return true end
 	Stop(false)
 	waitUntil = Now() + BACK_OFF
 	return false
@@ -547,6 +597,466 @@ local function Step(r, t)
 	end
 end
 
+---------------------------------------------------------------- the screen
+
+-- the screen in pixels: its middle, size, the field of view setting and the focal length it gives
+-- (the vertical half angle is 0.3 of the setting; a different focal length the game shows is learned, FocalLength)
+local function Geometry()
+	local wf = WorldFrame
+	if not wf then return nil end
+	local w, h = Call(wf.GetSize, wf)
+	local cx, cy = Call(wf.GetCenter, wf)
+	local s = Plain(Call(wf.GetEffectiveScale, wf)) or 1
+	w, h, cx, cy = Plain(w), Plain(h), Plain(cx), Plain(cy)
+	if type(w) ~= "number" or type(h) ~= "number" or w <= 0 or h <= 0 or type(s) ~= "number" or s <= 0 then return nil end
+	if type(cx) ~= "number" or type(cy) ~= "number" then cx, cy = w / 2, h / 2 end
+	local fov = tonumber(Plain(Call(GetCVar, "cameraFov"))) or 90
+	if not (fov >= 30 and fov <= 150) then fov = 90 end
+	return { cx = cx * s, cy = cy * s, w = w * s, h = h * s, fov = fov,
+		f0 = h * s / 2 / math.tan(math.rad(fov) * 0.3), px = 1080 / (h * s) }
+end
+
+-- where the navigation marker shows (pixels), nil when the game has it held at the screen's edge or off the screen;
+-- second value true when the game keeps its place secret
+local function ScreenPoint()
+	local nav = Call(C_Navigation.GetFrame)
+	if not nav then return nil end
+	if Plain(Call(C_Navigation.HasValidScreenPosition)) == false then return nil end
+	if Plain(Call(C_Navigation.WasClampedToScreen)) == true then return nil end
+	local x, y = Call(nav.GetCenter, nav)
+	if ns.IsSecret(x) or ns.IsSecret(y) then return nil, true end
+	local s = Plain(Call(nav.GetEffectiveScale, nav)) or 1
+	if type(x) ~= "number" or type(y) ~= "number" or type(s) ~= "number" then return nil end
+	return x * s, y * s
+end
+
+-- the camera's forward, right and up (world: x north, y west, z up; yaw 0 = north, toward west; pitch up)
+local function Axes(yaw, pitch)
+	local cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
+	return cy * cp, sy * cp, sp, sy, -cy, 0, -cy * sp, -sy * sp, cp
+end
+
+-- screen place (pixels from the middle, y up) of a world place for camera q = { x, y, z, yaw, pitch, focal }; nil behind
+local function Project(q, px, py, pz)
+	local fx, fy, fz, rx, ry, _, ux, uy, uz = Axes(q[4], q[5])
+	local dx, dy, dz = px - q[1], py - q[2], pz - q[3]
+	local depth = dx * fx + dy * fy + dz * fz
+	if depth < 1 then return nil end
+	return (dx * rx + dy * ry) * q[6] / depth, (dx * ux + dy * uy + dz * uz) * q[6] / depth
+end
+P.Project = Project
+
+local BEHIND = 1e4 -- misfit of a flight master the camera has behind it (pixels)
+local function Residuals(q, samples, out)
+	local fx, fy, fz, rx, ry, _, ux, uy, uz = Axes(q[4], q[5])
+	local cx, cy, cz, f = q[1], q[2], q[3], q[6]
+	for i = 1, #samples do
+		local s = samples[i]
+		local dx, dy, dz = s.x - cx, s.y - cy, s.z - cz
+		local depth = dx * fx + dy * fy + dz * fz
+		if depth >= 1 then
+			out[2 * i - 1] = (dx * rx + dy * ry) * f / depth - s.sx
+			out[2 * i] = (dx * ux + dy * uy + dz * uz) * f / depth - s.sy
+		else
+			out[2 * i - 1], out[2 * i] = BEHIND, BEHIND
+		end
+	end
+	return out
+end
+
+local function SumSq(r)
+	local sum = 0
+	for i = 1, #r do sum = sum + r[i] * r[i] end
+	return sum
+end
+
+-- For a given way of looking and focal length the camera's place is linear: each marker place puts the flight master
+-- on a line through the camera (two equations). Least squares.
+local function CameraFor(samples, yaw, pitch, focal)
+	local fx, fy, fz, rx, ry, rz, ux, uy, uz = Axes(yaw, pitch)
+	local A = { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
+	local b = { 0, 0, 0 }
+	for _, s in ipairs(samples) do
+		for k = 1, 2 do
+			local a1, a2, a3
+			if k == 1 then
+				a1, a2, a3 = s.sx * fx - focal * rx, s.sx * fy - focal * ry, s.sx * fz - focal * rz
+			else
+				a1, a2, a3 = s.sy * fx - focal * ux, s.sy * fy - focal * uy, s.sy * fz - focal * uz
+			end
+			local a, v = { a1, a2, a3 }, a1 * s.x + a2 * s.y + a3 * s.z
+			for i = 1, 3 do
+				b[i] = b[i] + a[i] * v
+				for j = 1, 3 do A[i][j] = A[i][j] + a[i] * a[j] end
+			end
+		end
+	end
+	local c = Solve3(A, b)
+	if not c or c[1] ~= c[1] then return nil end
+	return { c[1], c[2], c[3], yaw, pitch, focal }
+end
+
+-- normal equations J'J, J'r of the misfit over the first n values of q (numeric derivatives)
+local DELTA = { 0.5, 0.5, 0.5, 1e-4, 1e-4, 0.5 }
+local function Normal(q, samples, n, r)
+	local m = 2 * #samples
+	local J, r2 = {}, {}
+	for k = 1, n do
+		local keep = q[k]
+		q[k] = keep + DELTA[k]
+		Residuals(q, samples, r2)
+		q[k] = keep
+		local col = {}
+		for i = 1, m do col[i] = (r2[i] - r[i]) / DELTA[k] end
+		J[k] = col
+	end
+	local N, g = {}, {}
+	for a = 1, n do
+		N[a], g[a] = {}, 0
+		for i = 1, m do g[a] = g[a] + J[a][i] * r[i] end
+		for b = 1, n do
+			local sum = 0
+			for i = 1, m do sum = sum + J[a][i] * J[b][i] end
+			N[a][b] = sum
+		end
+	end
+	return N, g
+end
+
+-- Levenberg-Marquardt from q over the first n values (5: the focal length kept, 6: fitted too): the camera and its
+-- root mean square misfit (pixels)
+function P.FitCamera(q, samples, n)
+	q = { q[1], q[2], q[3], q[4], q[5], q[6] }
+	local r = Residuals(q, samples, {})
+	local cost = SumSq(r)
+	local lambda = 1e-3
+	for _ = 1, 50 do
+		local N, g = Normal(q, samples, n, r)
+		local better = false
+		for _ = 1, 8 do
+			local D = {}
+			for a = 1, n do
+				D[a] = {}
+				for b = 1, n do D[a][b] = N[a][b] end
+				D[a][a] = N[a][a] * (1 + lambda) + 1e-9
+			end
+			local step = SolveN(D, g, n)
+			if step then
+				local t = { q[1], q[2], q[3], q[4], q[5], q[6] }
+				for a = 1, n do t[a] = t[a] - step[a] end
+				local rt = Residuals(t, samples, {})
+				local ct = SumSq(rt)
+				if ct < cost then -- (false for nan)
+					local gain = cost - ct
+					q, r, cost, lambda, better = t, rt, ct, math.max(lambda / 3, 1e-7), true
+					if gain < cost * 1e-9 + 1e-9 then return q, math.sqrt(cost / #samples) end
+					break
+				end
+			end
+			lambda = lambda * 4
+		end
+		if not better then break end
+	end
+	return q, math.sqrt(cost / #samples)
+end
+
+-- How far off the fitted values can be (standard deviations) for markers misread by sigma pixels: of the camera's
+-- place (yards, x and y together) and of the focal length (relative)
+function P.CameraSpread(q, samples, n, sigma)
+	local N = Normal({ q[1], q[2], q[3], q[4], q[5], q[6] }, samples, n, Residuals(q, samples, {}))
+	local e1, e2, e6 = {}, {}, {}
+	for i = 1, n do e1[i], e2[i], e6[i] = i == 1 and 1 or 0, i == 2 and 1 or 0, i == 6 and 1 or 0 end
+	local a, b = SolveN(N, e1, n), SolveN(N, e2, n)
+	if not a or not b then return math.huge, math.huge end
+	local place = sigma * sigma * (a[1] + b[2])
+	local focal = 0
+	if n >= 6 then
+		local c = SolveN(N, e6, n)
+		focal = c and sigma * sigma * c[6] or math.huge
+	end
+	if not (place >= 0) or not (focal >= 0) then return math.huge, math.huge end
+	return math.sqrt(place), math.sqrt(focal) / q[6]
+end
+
+-- where the player stands: zoom yards in front of the camera, below the point it looks at
+local function PlayerOf(q, zoom)
+	local fx, fy, fz = Axes(q[4], q[5])
+	return q[1] + fx * zoom, q[2] + fy * zoom, q[3] + fz * zoom - EYE
+end
+P.PlayerOf = PlayerOf
+
+-- The focal length: the one of the field of view setting, or the one standing fits found again and again (the
+-- camera's place hangs on it: with flight masters this far away 1 % of focal length is tens of yards).
+local function FocalLength(geo)
+	if focalFov ~= geo.fov then focalFov, focalRatio, focalTries = geo.fov, nil, {} end
+	return geo.f0 * (focalRatio or 1)
+end
+
+local function LearnFocal(q, s, sigma)
+	local q6, misfit = P.FitCamera(q, s.samples, 6)
+	if not (misfit <= SCREEN_ERROR / s.geo.px) then return end
+	local _, spread = P.CameraSpread(q6, s.samples, 6, sigma)
+	if not (spread <= FOCAL_SPREAD) then return end
+	focalTries[#focalTries + 1] = q6[6] / s.geo.f0
+	if #focalTries > FOCAL_TRIES then table.remove(focalTries, 1) end
+	if #focalTries < FOCAL_TRIES then return end
+	local sorted = {}
+	for i, v in ipairs(focalTries) do sorted[i] = v end
+	table.sort(sorted)
+	local median = sorted[math.floor(#sorted / 2) + 1]
+	local dev = {}
+	for i, v in ipairs(sorted) do dev[i] = math.abs(v - median) end
+	table.sort(dev)
+	local mad = dev[math.floor(#dev / 2) + 1]
+	-- found again and again (agreeing within half a percent) and not the one in use: use it
+	if mad <= FOCAL_AGREE and math.abs(median - (focalRatio or 1)) > FOCAL_AGREE then
+		focalRatio, focalTries = median, {}
+	end
+end
+
+-- box of the instance's floors and pictures in the world (x, y), nil if none
+local boxes = {}
+local function InstanceBox(instance)
+	if boxes[instance] ~= nil then return boxes[instance] or nil end
+	local b
+	for _, entry in pairs(ns.PositionMaps or {}) do
+		if entry[1] == instance then
+			for _, uv in ipairs({ { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } }) do
+				local x, y = WorldOf(entry, uv[1], uv[2])
+				if x then
+					b = b or { x, y, x, y }
+					b[1], b[2], b[3], b[4] = math.min(b[1], x), math.min(b[2], y), math.max(b[3], x), math.max(b[4], y)
+				end
+			end
+		end
+	end
+	boxes[instance] = b or false
+	return b
+end
+
+-- Flight masters of the player's side, all of them (only those on the screen count, which depends on the camera)
+local function ScreenAnchors(instance)
+	local faction = Plain(Call(UnitFactionGroup, "player"))
+	local side = faction == "Alliance" and 1 or faction == "Horde" and 2 or 3
+	local cacheKey = "screen:" .. instance .. ":" .. side
+	if anchorsFor[cacheKey] then return anchorsFor[cacheKey] end
+	local list = {}
+	for id, node in pairs(ns.TaxiNodes) do
+		if node[1] == 3 or side == 3 or node[1] == side then list[#list + 1] = id end
+	end
+	table.sort(list)
+	anchorsFor[cacheKey] = list
+	return list
+end
+
+-- The flight masters of a round: those the last camera has on the screen first, then those seen lately, the rest after
+local function ScreenQueue(r, t)
+	local g = r.geo
+	local list = {}
+	for i, id in ipairs(r.anchors) do
+		if not refused[id] then
+			local n = ns.TaxiNodes[id]
+			local score = 0
+			if pose then
+				local x, y = Project(pose, n[2], n[3], n[4])
+				if x and math.abs(x) < g.w * 0.45 and math.abs(y) < g.h * 0.45 then score = 2 end
+			end
+			if score == 0 and seenAt[id] and t - seenAt[id] < 60 then score = 1 end
+			list[#list + 1] = { id = id, score = score, seen = seenAt[id] or 0, i = i }
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.score ~= b.score then return a.score > b.score end
+		if a.seen ~= b.seen then return a.seen > b.seen end
+		return a.i < b.i
+	end)
+	local ids = {}
+	for k, e in ipairs(list) do ids[k] = e.id end
+	return ids
+end
+
+local function ScreenNoPlace(t, s, why, misfit)
+	last = { n = #s.samples, misfit = misfit and misfit * s.geo.px, why = why, mode = "screen" }
+	if not moving then
+		screenFails = screenFails + 1
+		restUntil = t + math.min(SCREEN_REST * screenFails, SCREEN_REST_MAX)
+	end
+end
+
+-- The camera from a round's marker places: from the last camera if it still fits, else a search all around, then the
+-- fit with the focal length kept; markers read wrong are left out. A place counts when the camera fits within a few
+-- pixels, its place is sure within a few yards, and the player stands in the instance. One piece of work a frame.
+local function ScreenSearch(r, t)
+	local s = r.search
+	if not s.stage then
+		s.f = FocalLength(s.geo)
+		s.limit = (s.moving and SCREEN_ERROR_MOVING or SCREEN_ERROR) / s.geo.px
+		s.stage = "grid"
+		if s.hint then
+			local q, misfit = P.FitCamera({ s.hint[1], s.hint[2], s.hint[3], s.hint[4], s.hint[5], s.f }, s.samples, 5)
+			if misfit <= s.limit then s.bestQ, s.bestMisfit, s.stage = q, misfit, "learn" end
+			return
+		end
+	end
+	if s.stage == "grid" then
+		for _ = 1, YAWS_PER_FRAME do
+			if s.yi >= YAWS then break end
+			local yaw = s.yi / YAWS * 2 * math.pi - math.pi
+			s.yi = s.yi + 1
+			for _, deg in ipairs(PITCHES) do
+				local q = CameraFor(s.samples, yaw, math.rad(deg), s.f)
+				if q then
+					local misfit = SumSq(Residuals(q, s.samples, {}))
+					local best = s.best
+					if misfit == misfit and (#best < 3 or misfit < best[#best].misfit) then
+						best[#best + 1] = { q = q, misfit = misfit }
+						table.sort(best, function(x, y) return x.misfit < y.misfit end)
+						best[4] = nil
+					end
+				end
+			end
+		end
+		if s.yi >= YAWS then s.stage, s.ci = "fit", 0 end
+		return
+	end
+	if s.stage == "fit" then -- the best few of the search, one a frame
+		s.ci = s.ci + 1
+		local c = s.best[s.ci]
+		if c then
+			local q, misfit = P.FitCamera(c.q, s.samples, 5)
+			if misfit == misfit and (not s.bestMisfit or misfit < s.bestMisfit) then s.bestQ, s.bestMisfit = q, misfit end
+			return
+		end
+		s.stage = "trim"
+	end
+	if s.stage == "trim" then
+		-- a marker read wrong (the camera moved, a late frame) spoils the fit: leave out the worst while enough stay
+		if s.bestQ and not (s.bestMisfit <= s.limit) and #s.samples > SCREEN_MIN then
+			local r2 = Residuals(s.bestQ, s.samples, {})
+			local worst, worstE = 1, -1
+			for i = 1, #s.samples do
+				local e = r2[2 * i - 1] ^ 2 + r2[2 * i] ^ 2
+				if e > worstE then worst, worstE = i, e end
+			end
+			table.remove(s.samples, worst)
+			s.bestQ, s.bestMisfit = P.FitCamera(s.bestQ, s.samples, 5)
+			return
+		end
+		s.stage = "learn"
+	end
+	local sigma = math.max(s.bestMisfit or 0, SCREEN_NOISE / s.geo.px)
+	if s.stage == "learn" then
+		s.stage = "accept"
+		if not s.moving and s.bestQ then
+			LearnFocal(s.bestQ, s, sigma)
+			return
+		end
+	end
+	r.search = nil
+	local q, misfit = s.bestQ, s.bestMisfit
+	if not q or not (misfit <= s.limit) then return ScreenNoPlace(t, s, "misfit", misfit) end
+	if not (math.abs(q[5]) <= 1.5) then return ScreenNoPlace(t, s, "unlikely camera", misfit) end
+	local spread = P.CameraSpread(q, s.samples, 5, sigma)
+	if not (spread <= (s.moving and SCREEN_SPREAD_MOVING or SCREEN_SPREAD)) then
+		return ScreenNoPlace(t, s, "unsure", misfit)
+	end
+	local x, y, z = PlayerOf(q, s.zoom)
+	local box = InstanceBox(r.instance)
+	if box and not (x >= box[1] - BOX_MARGIN and x <= box[3] + BOX_MARGIN and y >= box[2] - BOX_MARGIN
+		and y <= box[4] + BOX_MARGIN) then
+		return ScreenNoPlace(t, s, "outside the dungeon", misfit)
+	end
+	pose = q
+	screenFails = 0
+	last = { n = #s.samples, misfit = misfit * s.geo.px, why = "place", mode = "screen", spread = spread }
+	SetFix(x, y, z, misfit * s.geo.px, #s.samples, r.instance)
+end
+
+-- One step of a round: read the marker of the flight master switched to a few frames ago, then switch to the next;
+-- once the round has enough marker places (or has gone through all), the camera.
+local function ScreenStep(r, t)
+	if r.search then return ScreenSearch(r, t) end
+	if not r.queue then
+		r.geo = Geometry()
+		if not r.geo then
+			blocked = "the game gives no screen size"
+			Stop()
+			return
+		end
+		if Usable(r) < SCREEN_MIN then
+			gaveUp[r.instance] = true
+			Stop()
+			return
+		end
+		r.queue, r.qi, r.samples, r.cur = ScreenQueue(r, t), 0, {}, nil
+	end
+	local cur = r.cur
+	if cur then
+		cur.frames = cur.frames + 1
+		local late = cur.frames >= SCREEN_GIVE_UP and t - cur.at >= SCREEN_GIVE_UP_TIME
+		if cur.frames < SCREEN_WAIT then return end
+		if not TrackedIs(cur.id) then
+			if not StillOurs(r) then return end
+			if late then
+				refused[cur.id] = true
+				r.cur = nil
+			end
+			return
+		end
+		local x, y = ScreenPoint()
+		if x == nil and y == true then
+			blocked = "the game keeps the marker's place secret"
+			Stop()
+			return
+		end
+		-- the game tells distances again (a client where it does): the distance method is the surer one
+		if Distance() then
+			r.distances = (r.distances or 0) + 1
+			if r.distances >= 4 then
+				distancesWork = true
+				Stop()
+				return
+			end
+		end
+		local b = cur.before
+		if x and (not b or math.abs(x - b[1]) + math.abs(y - b[2]) > 1) then
+			local n = ns.TaxiNodes[cur.id]
+			local zoom = Plain(Call(GetCameraZoom))
+			r.samples[#r.samples + 1] = { id = cur.id, x = n[2], y = n[3], z = n[4], t = t,
+				sx = x - r.geo.cx, sy = y - r.geo.cy, zoom = type(zoom) == "number" and zoom or 0 }
+			seenAt[cur.id] = t
+			r.cur = nil
+		elseif late then
+			r.cur = nil
+		else
+			return
+		end
+	end
+	-- marker places from before the player stopped, or from long ago, show another camera
+	local keep = {}
+	for _, smp in ipairs(r.samples) do
+		if smp.t >= t - SCREEN_ROUND_TIME and (moving or smp.t >= stillSince) then keep[#keep + 1] = smp end
+	end
+	r.samples = keep
+	local want = moving and SCREEN_ROUND_MOVING or SCREEN_ROUND
+	if #r.samples >= want or r.qi >= #r.queue then
+		local samples = r.samples
+		r.queue = nil
+		local s = { samples = samples, geo = r.geo, yi = 0, best = {}, moving = moving, hint = pose,
+			zoom = samples[#samples] and samples[#samples].zoom or 0 }
+		if #samples < SCREEN_MIN then return ScreenNoPlace(t, s, "too few on the screen") end
+		r.search = s
+		return
+	end
+	if not StillOurs(r) then return end
+	r.qi = r.qi + 1
+	local id = r.queue[r.qi]
+	local x, y = ScreenPoint()
+	r.cur = { id = id, frames = 0, at = t, before = x and { x, y } or nil }
+	r.lastTracked = id -- before the switch: the game tells of it at once (SUPER_TRACKING_CHANGED)
+	Track(id)
+end
+
 -- standing, with a place found after the stop: nothing to measure until the player moves
 local function Holds()
 	return not moving and fix ~= nil and not stale and fix.instance == running.instance
@@ -554,8 +1064,10 @@ local function Holds()
 end
 
 local function Begin(instance, t)
-	local anchors = PickAnchors(instance)
-	local saved = anchors and #anchors >= MIN_READINGS and NoteTracking()
+	local screen = ScreenMode()
+	local anchors
+	if screen then anchors = ScreenAnchors(instance) else anchors = PickAnchors(instance) end
+	local saved = anchors and #anchors >= (screen and SCREEN_MIN or MIN_READINGS) and NoteTracking()
 	if not saved then
 		waitUntil = t + BACK_OFF
 		return
@@ -580,8 +1092,10 @@ local function Begin(instance, t)
 	refusedFor[instance] = refusedFor[instance] or {}
 	refused = refusedFor[instance]
 	local mx, my = InstanceMiddle(instance)
-	running = { anchors = anchors, saved = saved, start = NoteTracking(), instance = instance, mx = mx, my = my }
+	running = { anchors = anchors, saved = saved, start = NoteTracking(), instance = instance, mx = mx, my = my,
+		screen = screen }
 	readings, cur, lastValue, lastRound, tries = {}, 0, nil, 0, 0
+	restUntil, screenFails = 0, 0
 	ShowNav(false)
 end
 
@@ -630,8 +1144,11 @@ end
 local function SetMoving(on)
 	if on == moving then return end
 	moving = on
+	if running and running.screen then -- a round's marker places were of another camera
+		running.queue, running.cur, running.search = nil, nil, nil
+	end
 	if on then
-		movingSince = Now()
+		movingSince, restUntil, screenFails = Now(), 0, 0
 		if fix and not running then stale = true end
 	else
 		stillSince, tries, restUntil = Now(), 0, 0
@@ -793,6 +1310,8 @@ local function Tick()
 			if running and not TooltipShown() and not QuestDetailsShown() then
 				if Holds() then
 					-- the place holds while the player stands: no switching
+				elseif ScreenMode() then
+					if t >= restUntil then ScreenStep(running, t) end
 				elseif inCall then
 					if t - lastRound >= ROUND_GAP then Round(running, t) end
 				elseif t >= restUntil then
@@ -837,7 +1356,7 @@ events:SetScript("OnEvent", function(_, event, a1, a2)
 		local r = running
 		if r then
 			local kind, id = Call(C_SuperTrack.GetSuperTrackedMapPin)
-			if not (Plain(kind) == TAXI and Own(r.anchors, Plain(id))) then
+			if not (Plain(kind) == TAXI and Own(OursOf(r), Plain(id))) then
 				-- the player (or another addon) tracks something else: that stays, no session for a while
 				pcall(Stop, false)
 				waitUntil = Now() + BACK_OFF
@@ -919,13 +1438,23 @@ function P.Status()
 	if not Supported() then parts[#parts + 1] = "not available in this client" end
 	if blocked then parts[#parts + 1] = "stopped (" .. blocked .. ")" end
 	if other then parts[#parts + 1] = "uses " .. other .. "'s locator" end
-	if running then parts[#parts + 1] = "measuring (" .. (inCall and "in call" or "one by one") .. ")" end
+	if running then
+		parts[#parts + 1] = "measuring (" .. (ScreenMode() and "screen" or inCall and "in call" or "one by one") .. ")"
+	end
 	if pending then parts[#parts + 1] = "gives the tracking back when the quest details close" end
 	if fix then
+		local unit = ScreenMode() and "px from %d marker places" or "yd from %d distances"
 		parts[#parts + 1] = ("place %.0f, %.0f, %.1f s old%s"):format(fix.x, fix.y, Now() - fix.t,
-			fix.misfit and fix.n > 0 and (", misfit %.1f yd from %d distances"):format(fix.misfit, fix.n) or "")
+			fix.misfit and fix.n > 0 and (", misfit %.1f " .. unit):format(fix.misfit, fix.n) or "")
 	end
-	if last then parts[#parts + 1] = ("last round: %d distances, %s"):format(last.n, last.why) end
+	if last then
+		parts[#parts + 1] = ("last round: %d %s, %s%s%s"):format(last.n, last.mode == "screen" and "marker places" or "distances",
+			last.why, last.mode == "screen" and last.misfit and last.misfit < 1e3 and (" (%.1f px)"):format(last.misfit) or "",
+			last.spread and (", sure within %.1f yd"):format(last.spread) or "")
+	end
+	if ScreenMode() and focalRatio then
+		parts[#parts + 1] = ("focal length %.1f %% of the setting's"):format(focalRatio * 100)
+	end
 	local inst = CurrentInstance()
 	if inst and gaveUp[inst] then parts[#parts + 1] = "too few flight masters answer here" end
 	return table.concat(parts, "; ")
@@ -939,6 +1468,8 @@ function P._Reset()
 	broken = nil
 	silent, tries, restUntil, waitUntil, nextLook, blocked, other, last = 0, 0, 0, 0, 0, nil, nil, nil
 	moving, stillSince, movingSince = false, 0, 0
+	pose, seenAt, screenFails, distancesWork = nil, {}, 0, nil
+	focalRatio, focalFov, focalTries = nil, nil, {}
 end
 P._Tick, P._events = Tick, events
 function P._Fix() return fix end

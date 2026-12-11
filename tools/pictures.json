@@ -92,7 +92,7 @@
     "labels": "f7f8a6a51b60dac2"
    }
   },
-  "version": "1.9.0"
+  "version": "1.10.4"
  },
  "Dungeon Quest Atlas": {
   "pictures": {
@@ -181,7 +181,7 @@
     "labels": "4794ed72a10ffeba"
    }
   },
-  "version": "4.02"
+  "version": "4.05"
  },
  "DungeonJournal": {
   "pictures": {
@@ -336,7 +336,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.3"
+  "version": "3.0.6"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -349,6 +349,11 @@
     "hash": "bbefc4a4f16635da",
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
+   },
+   "barrowdeeps": {
+    "hash": "dd22ebad007aeaac",
+    "key": "fdr:barrowdeeps",
+    "labels": "dd22ebad007aeaac"
    },
    "blackmawhold": {
     "hash": "e6a1b8dcdd6d3223",
@@ -755,6 +760,26 @@
     "key": "3065",
     "labels": "9f4a93323a4a97e9"
    },
+   "hyjalsummit": {
+    "hash": "5a79682fd7d0fe3c",
+    "key": "fdr:hyjalsummit",
+    "labels": "5a79682fd7d0fe3c"
+   },
+   "hyjalsummit_pinnacle": {
+    "hash": "5de5affadc2b344f",
+    "key": "fdr:hyjalsummit_pinnacle",
+    "labels": "5de5affadc2b344f"
+   },
+   "hyjalsummit_rootspire": {
+    "hash": "5fc9b7163731614b",
+    "key": "fdr:hyjalsummit_rootspire",
+    "labels": "5fc9b7163731614b"
+   },
+   "hyjalsummit_undergrove": {
+    "hash": "aa18c633b9e5d359",
+    "key": "fdr:hyjalsummit_undergrove",
+    "labels": "aa18c633b9e5d359"
+   },
    "kroldok": {
     "hash": "1c1b739ea160467b",
     "key": "3039",
@@ -771,7 +796,7 @@
     "labels": "4cfe41f8094bf4f7"
    }
   },
-  "version": "1.6.1"
+  "version": "1.7.0"
  },
  "Leatrix Maps": {
   "pictures": {
@@ -1186,7 +1211,7 @@
     "labels": "d61388f317151e8e"
    }
   },
-  "version": "1.60.39"
+  "version": "1.60.41"
  },
  "NeedRoll": {
   "pictures": {
@@ -1601,7 +1626,7 @@
     "labels": "9fa5415866b365d2"
    }
   },
-  "version": "v2.4.0"
+  "version": "v2.5.2"
  },
  "OpenMap": {
   "pictures": {

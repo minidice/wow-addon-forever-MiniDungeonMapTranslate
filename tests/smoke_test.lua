@@ -632,6 +632,19 @@ for _, t in ipairs(fdrCanvas.regions) do
 	if t.shown and t.layer == "BORDER" and t.sub == -3 then flat = flat + 1 end
 end
 assert(flat == #ns.Maps[3065], "FDR: one plain patch per label, got " .. flat)
+-- the raids (1.7.0): the addon's own drawings, north up, "fdr:<picture>" labels
+ForeverDungeonRoutes.Floors[1030521] = { image = { file = "maps\\barrowdeeps" } }
+ForeverDungeonRoutes.Floors[1029811] = { image = { file = "maps\\hyjalsummit" } }
+fdrView.angle = 0
+fdrView.floor = 1030521; fdrView:UpdateArt()
+assert(fdrShown(ns.Maps["fdr:barrowdeeps"][1].text.koKR) and #fdrLines() == 0, "FDR Barrow Deeps: labels, plain patches")
+-- Hyjal Summit: two names Babble has no translation for go by the game's name (area IDs in labels.json)
+local savedMap = C_Map
+C_Map = { GetAreaInfo = function(id) return id == 16587 and "남쪽봉우리게임" or nil end }
+fdrView.floor = 1029811; fdrView:UpdateArt()
+assert(fdrShown(ns.Maps["fdr:hyjalsummit"][1].text.koKR), "FDR Hyjal Summit title")
+assert(fdrShown("남쪽봉우리게임"), "FDR Hyjal Summit: game name for an area Babble lacks")
+C_Map = savedMap
 fdrView.angle = 3
 printed = {}
 slash("status")
@@ -1050,5 +1063,234 @@ canvas.art:Hide()
 tick()
 assert(not P._Running() and track.quest == 456 and track.pinID == nil, "position: one after the other: tracking given back")
 LAG = false
+
+-- the game since build 71309: no distances inside instances, but where the navigation marker shows on the screen.
+-- A simulated camera (pinhole, a frame of delay, markers off the screen held at its edge, 0.3 pixel noise).
+P._Reset()
+canvas.art:Hide()
+tick()
+local SW, SH = 1920, 1080
+WorldFrame = Region("Frame")
+WorldFrame:SetSize(SW, SH)
+function WorldFrame:GetCenter() return SW / 2, SH / 2 end
+function GetCVar(name) if name == "cameraFov" then return "90" end end
+local FOCAL = SH / 2 / math.tan(math.rad(90) * 0.3) -- the game's: as the field of view setting gives it
+local CAM = { yaw = 0, pitch = math.rad(-12), zoom = 12 }
+function GetCameraZoom() return CAM.zoom end
+local navFrame = Region("Frame")
+local navShown = { x = SW / 2, y = SH / 2, valid = true, clamped = false }
+local navNext = navShown
+local noise = 0
+local GLITCH
+local function camera()
+	local fx, fy, fz = math.cos(CAM.yaw) * math.cos(CAM.pitch), math.sin(CAM.yaw) * math.cos(CAM.pitch), math.sin(CAM.pitch)
+	return { TRUE.x - fx * CAM.zoom, TRUE.y - fy * CAM.zoom, TRUE.z + 2 - fz * CAM.zoom, CAM.yaw, CAM.pitch, FOCAL }
+end
+local function navFor()
+	local wx, wy, wz
+	if track.kind == 6 and track.pinType == 2 then
+		local n = ns.TaxiNodes[track.pinID]
+		wx, wy, wz = n[2], n[3], n[4]
+	else
+		wx, wy, wz = TRUE.x + 300, TRUE.y + 900, TRUE.z -- the quest
+	end
+	local x, y = P.Project(camera(), wx, wy, wz)
+	local half = 16
+	if not x or math.abs(x) > SW / 2 - half or math.abs(y) > SH / 2 - half then
+		return { x = half, y = SH - half, valid = true, clamped = true }
+	end
+	noise = (noise * 7 + 3) % 11
+	if GLITCH == track.pinID then x = x + 40 end -- a marker read wrong
+	return { x = SW / 2 + x + (noise - 5) * 0.06, y = SH / 2 + y + ((noise * 3) % 11 - 5) * 0.06, valid = true, clamped = false }
+end
+function navFrame:GetCenter() return navShown.x, navShown.y end
+C_Navigation = {
+	GetFrame = function() return navFrame end,
+	HasValidScreenPosition = function() return navShown.valid end,
+	WasClampedToScreen = function() return navShown.clamped end,
+}
+local function stick(n, dt)
+	for _ = 1, n or 1 do
+		CLOCK = CLOCK + (dt or 0.02)
+		navShown = navNext -- the game moves the marker a frame after a switch
+		navNext = navFor()
+		P._Tick()
+	end
+end
+-- a way to look with many flight masters on the screen
+standAt(226, 0.4, 0.55)
+local bestYaw, bestN = 0, -1
+for deg = 0, 355, 5 do
+	CAM.yaw = math.rad(deg)
+	local n = 0
+	for _, node in pairs(ns.TaxiNodes) do
+		if node[1] ~= 2 then
+			local x, y = P.Project(camera(), node[2], node[3], node[4])
+			if x and math.abs(x) < SW / 2 - 20 and math.abs(y) < SH / 2 - 20 then n = n + 1 end
+		end
+	end
+	if n > bestN then bestYaw, bestN = deg, n end
+end
+CAM.yaw = math.rad(bestYaw)
+assert(bestN >= 8, "screen test: flight masters on the screen " .. bestN)
+
+-- the camera fit itself: exact marker places -> the camera, then the player's place
+local exact = {}
+for id, node in pairs(ns.TaxiNodes) do
+	local x, y = P.Project(camera(), node[2], node[3], node[4])
+	if x and node[1] ~= 2 and math.abs(x) < SW / 2 - 20 and math.abs(y) < SH / 2 - 20 then
+		exact[#exact + 1] = { x = node[2], y = node[3], z = node[4], sx = x, sy = y }
+	end
+end
+local c0 = camera()
+local q, misfit = P.FitCamera({ c0[1] + 40, c0[2] - 30, c0[3] + 5, c0[4] + 0.05, c0[5] - 0.03, FOCAL * 0.95 }, exact, 6)
+local px, py = P.PlayerOf(q, CAM.zoom)
+assert(misfit < 0.01 and math.abs(px - TRUE.x) < 0.5 and math.abs(py - TRUE.y) < 0.5,
+	("screen: camera fit (misfit %.3f, %.2f %.2f yd off)"):format(misfit, px - TRUE.x, py - TRUE.y))
+
+-- in the game: Leatrix shows Gnomeregan, the player stands in it (one flight master's marker read wrong)
+GLITCH = exact[3] and nil
+for id, node in pairs(ns.TaxiNodes) do
+	local x, y = P.Project(camera(), node[2], node[3], node[4])
+	if not GLITCH and x and node[1] ~= 2 and math.abs(x) < SW / 2 - 60 and math.abs(y) < SH / 2 - 20 then GLITCH = id end
+end
+canvas.art:Show(); showGnomeregan()
+local t0 = CLOCK
+for _ = 1, 400 do
+	stick()
+	if P._Fix() then break end
+end
+local sf = P._Fix()
+assert(sf, "screen: a place (" .. P.Status() .. ")")
+local off = math.sqrt((sf.x - TRUE.x) ^ 2 + (sf.y - TRUE.y) ^ 2)
+assert(off < 3, ("screen: the right place, %.1f yd off (%s)"):format(off, P.Status()))
+assert(CLOCK - t0 < 2, ("screen: within two seconds (%.2f)"):format(CLOCK - t0))
+assert(P._Fix().n < 12, "screen: the wrong marker left out")
+GLITCH = nil
+assert(P.Status():find("measuring (screen)", 1, true), "screen: status")
+assert(navAlpha[2] == 0, "screen: the game's navigation marker hidden")
+local smk = assert(markerOf(canvas), "screen: marker")
+assert(smk.shown, "screen: marker shown")
+-- standing with the place: no switching
+stick(40)
+before = switches
+stick(100)
+assert(switches == before, "screen: standing with a place: no switching")
+-- walking north, the camera behind: places follow
+MOVING = true
+P._events.scripts.OnEvent(P._events, "PLAYER_STARTED_MOVING")
+local fixes, worst = 0, 0
+local lastT = P._Fix().t
+for _ = 1, 150 do
+	TRUE.x = TRUE.x + 0.14 -- 7 yards a second
+	stick()
+	local f = P._Fix()
+	if f.t ~= lastT then
+		lastT, fixes = f.t, fixes + 1
+		worst = math.max(worst, math.sqrt((f.x - TRUE.x) ^ 2 + (f.y - TRUE.y) ^ 2))
+	end
+end
+assert(fixes >= 3 and worst < 8, ("screen: walking: %d places, worst %.1f yd off"):format(fixes, worst))
+MOVING = false
+P._events.scripts.OnEvent(P._events, "PLAYER_STOPPED_MOVING")
+-- the player turns the camera while standing: the place still holds (no switching)
+stick(60)
+before = switches
+CAM.yaw = CAM.yaw + 0.4
+stick(60)
+assert(switches == before and P._Fix(), "screen: camera turned standing: place holds")
+-- walking again with the camera turned: a search finds the new camera
+MOVING = true
+P._events.scripts.OnEvent(P._events, "PLAYER_STARTED_MOVING")
+CAM.yaw = math.rad(bestYaw)
+lastT = P._Fix().t
+local again
+for _ = 1, 200 do
+	TRUE.y = TRUE.y + 0.1
+	stick()
+	if P._Fix().t ~= lastT then again = P._Fix(); break end
+end
+assert(again and math.sqrt((again.x - TRUE.x) ^ 2 + (again.y - TRUE.y) ^ 2) < 8, "screen: a place again after walking on")
+MOVING = false
+P._events.scripts.OnEvent(P._events, "PLAYER_STOPPED_MOVING")
+-- looking straight down: no flight master on the screen, no place, and the rounds slow down
+P._Reset()
+CAM.pitch = math.rad(-80)
+stick(400)
+assert(not P._Fix() and P.Status():find("too few on the screen", 1, true), "screen: looking down: no place (" .. P.Status() .. ")")
+before = switches
+stick(100) -- two seconds
+assert(switches - before < 60, "screen: looking down: switching slows down, " .. (switches - before))
+CAM.pitch = math.rad(-12)
+-- the map closes: the player's tracking comes back
+canvas.art:Hide()
+stick()
+assert(not P._Running() and track.quest == 456 and track.pinID == nil and navAlpha[2] == 1, "screen: tracking given back")
+-- the game keeps the marker's place secret: the locator stops, no error
+local realSecret = issecretvalue
+issecretvalue = function(v) return v == navShown.x end
+canvas.art:Show(); showGnomeregan()
+stick(20)
+assert(P.Status():find("secret", 1, true) and not P._Running(), "screen: secret marker place: stopped (" .. P.Status() .. ")")
+issecretvalue = realSecret
+canvas.art:Hide()
+stick()
+
+-- the player tracks a flight master of their own during a screen session: that is theirs, the session ends
+P._Reset()
+standAt(226, 0.4, 0.55)
+canvas.art:Show(); showGnomeregan()
+stick(20)
+assert(P._Running() and track.pinType == 2, "screen: session switching")
+local theirs
+for id, node in pairs(ns.TaxiNodes) do
+	if node[1] ~= 2 and id ~= track.pinID then theirs = id; break end
+end
+C_SuperTrack.SetSuperTrackedMapPin(2, theirs)
+assert(not P._Running() and track.pinID == theirs, "screen: the player's own flight master stays")
+canvas.art:Hide()
+stick()
+C_SuperTrack.SetSuperTrackedQuestID(456)
+
+-- a game whose focal length is not the one of the setting: standing rounds learn it, places come right
+P._Reset()
+FOCAL = FOCAL * 1.03
+canvas.art:Show(); showGnomeregan()
+for _ = 1, 12 do -- walk a little, stop, stand a while
+	MOVING = true
+	P._events.scripts.OnEvent(P._events, "PLAYER_STARTED_MOVING")
+	for _ = 1, 10 do TRUE.x = TRUE.x + 0.1; stick() end
+	MOVING = false
+	P._events.scripts.OnEvent(P._events, "PLAYER_STOPPED_MOVING")
+	stick(250)
+end
+local learned = tonumber(P.Status():match("focal length ([%d%.]+) %%"))
+assert(learned and math.abs(learned - 103) < 0.5, "screen: focal length learned (" .. P.Status() .. ")")
+MOVING = true
+P._events.scripts.OnEvent(P._events, "PLAYER_STARTED_MOVING")
+for _ = 1, 10 do TRUE.x = TRUE.x + 0.1; stick() end
+MOVING = false
+P._events.scripts.OnEvent(P._events, "PLAYER_STOPPED_MOVING")
+local lt = P._Fix() and P._Fix().t
+for _ = 1, 300 do
+	stick()
+	if P._Fix() and P._Fix().t ~= lt and P._Fix().t > CLOCK - 0.05 then break end
+end
+local lf2 = P._Fix()
+assert(lf2 and math.sqrt((lf2.x - TRUE.x) ^ 2 + (lf2.y - TRUE.y) ^ 2) < 3, "screen: right place with the learned focal length")
+FOCAL = FOCAL / 1.03
+canvas.art:Hide()
+stick()
+
+-- a game that tells distances again: back to the distance method
+P._Reset()
+C_Navigation.GetDistance = function() return trueDistance() end
+canvas.art:Show(); showGnomeregan()
+stick(40)
+assert(P.Status():find("in call", 1, true) or P.Status():find("one by one", 1, true), "screen: distances again: distance method (" .. P.Status() .. ")")
+C_Navigation.GetDistance = nil
+canvas.art:Hide()
+stick()
+assert(track.quest == 456 and track.pinID == nil, "screen: tracking given back at the end")
 
 realPrint("smoke test ok")

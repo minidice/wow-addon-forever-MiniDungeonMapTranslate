@@ -118,6 +118,11 @@ def main():
     marker_textures()
     if not os.path.isdir(FDR):
         sys.exit(f"Forever Dungeon Routes not found: {FDR} (set MDMT_FDR_DIR)")
+    # Forever Dungeon Routes is GPL-3.0 since 1.7.0 (MIT up to 1.6.x): the data here is 1.6.1's, under its MIT license
+    lic = re.search(r"^## X-License:\s*(.+)$", read(os.path.join(FDR, "ForeverDungeonRoutes.toc")), re.M)
+    if lic and "MIT" not in lic.group(1) and "--any-license" not in sys.argv:
+        sys.exit(f"Forever Dungeon Routes {fdr_version()} is {lic.group(1).strip()}, not MIT: build from 1.6.1 "
+                 "(MDMT_FDR_DIR = an unpacked 1.6.1) or keep Data/Position.lua as it is")
     nodes, fl, inst, pk = taxi_nodes(), floors(), instances(), picture_keys()
     maps = {}
     for floor, info in fl.items():

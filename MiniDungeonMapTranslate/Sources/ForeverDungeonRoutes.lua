@@ -6,7 +6,8 @@
 --   "picture"  the new Forever dungeons, Santiago Reyes' maps (maps\<name>.blp, the same pictures as Leatrix Maps' or
 --              an older version of them, "old:", tools/check_pictures.py 2026-12-07), turned north up (since FDR 1.3.7) through
 --              View:ToCanvas. The patches turn with the map and the names are written upright; on maps turned
---              10 degrees or more the English is redrawn upright too (Core.lua PreparePlace).
+--              10 degrees or more the English is redrawn upright too (Core.lua PreparePlace). Since 1.7.0 also the
+--              raids The Barrow Deeps and Hyjal Summit, the addon's own drawings, north up ("fdr:<name>").
 --   "gametiles" the game's own tiles (the client's language) and "minimap" the game's minimap pictures (no
 --              lettering): nothing to do.
 -- The small map fades the map art (View:UpdateMapAlpha): the labels follow (ns.SetLabelsAlpha).
@@ -34,6 +35,12 @@ local PICTURES = {
 	kroldok = 3039,
 	ruinsoflordaeron = 2999,
 	shapersterrace = "old:3001",
+	-- the raids, this addon's own drawings (1.7.0), north up
+	barrowdeeps = "fdr:barrowdeeps",
+	hyjalsummit = "fdr:hyjalsummit",
+	hyjalsummit_undergrove = "fdr:hyjalsummit_undergrove",
+	hyjalsummit_rootspire = "fdr:hyjalsummit_rootspire",
+	hyjalsummit_pinnacle = "fdr:hyjalsummit_pinnacle",
 }
 
 local view, currentKey, currentPlace

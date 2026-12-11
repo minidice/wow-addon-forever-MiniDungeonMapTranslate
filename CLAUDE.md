@@ -4,7 +4,7 @@ WoW Forever(클라이언트 Interface 16001)용 애드온. **던전 지도 애�
 
 - 설치 폴더 이름: `MiniDungeonMapTranslate` (이 저장소의 `MiniDungeonMapTranslate/` 폴더를 WoW `_forever_\Interface\AddOns\`에 복사·정션 링크)
 - WoW 애드온 경로: `D:\Game\BattleNet\World of Warcraft\_forever_\Interface\AddOns`
-- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**4.02**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **3.0.3**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.6.1**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.4.0**, 클래식 + 신규 던전 그림). **OpenMap**(CurseForge 1735937, **v0.8.17**, 클래식 + 신규 던전 그림)은 1.2.1(2026-12-07)에 추가, **게임에서 확인 완료(2026-12-07, 사용자)**. **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). 게임 내 테스트 목록: `Docs/test-checklist.md`
+- 지원 지도 애드온: Leatrix Maps (기준 버전 **1.60.39**, 2026-12-02 설치 확인; 1.0.0은 1.60.38), Dungeon Quest Atlas (**4.02**, 신규 Forever 던전만), DungeonJournal (Exehn, 폴더 `ForeverDungeonJournal`, **3.0.3**, 애드온 자체 그림을 쓰는 층만), Beester's Dungeon Maps (beest_er, 폴더 `BeestersDungeonMaps`, **1.9.0**, 자체 그림 층만) — **4개 모두 게임에서 확인 완료(2026-11-30, 사용자, 1.0.0)**. 1.1.0(2026-12-02)에 추가, **게임 내 미확인**: Forever Dungeon Routes (Checkov23, **1.6.1**, 클래식 타일 층 + 북쪽 위로 돌린 신규 던전 그림), NeedRoll (CurseForge flowmotion_X, TOC 작성자 mikebvs, **v2.4.0**, 클래식 + 신규 던전 그림). **OpenMap**(CurseForge 1735937, **v0.8.17**, 클래식 + 신규 던전 그림)은 1.2.1(2026-12-07)에 추가, **게임에서 확인 완료(2026-12-07, 사용자)**. **1.2.0(2026-12-03)**: Leatrix Maps·NeedRoll 던전 지도에 내 위치 표시(게임에서 확인 완료, 사용자). **2026-12-11 전체 점검**: Leatrix 1.60.41, DQA 4.05, DJ 3.0.6, BDM 1.10.4(이제 설치됨), FDR 1.7.0, NeedRoll v2.5.2로 업데이트 → 기존 그림 모두 같음(check_pictures), 후킹하는 구조도 모두 그대로(코드 확인). 새 그림은 FDR 공격대 지도 5장뿐(아래 FDR 절). **내 위치 표시: 게임 빌드 71309(2026-12-05)부터 인스턴스 안 `C_Navigation.GetDistance`가 nil → 2026-12-11 화면 방식으로 새로 씀(아래 Position 절, 게임에서 미확인)**. DQA·FDR도 `C_Navigation.GetFrame` 화면 위치 + 카메라 역산으로 바꿈. FDR 1.7.0은 GPL-3.0(1.6.x까지 MIT)이라 코드 복사 안 함. 게임 내 테스트 목록: `Docs/test-checklist.md`
 - GitHub: https://github.com/minidice/wow-addon-forever-MiniDungeonMapTranslate (공개 저장소)
 - 언어: Babble에 있는 10개(deDE esES esMX frFR itIT koKR ptBR ruRU zhCN zhTW). enUS/enGB는 할 일 없음 — 단 Forever Dungeon Routes가 10° 이상 돌려 그린 그림에서는 영문을 똑바로 다시 씀(1.1.0).
 - 이름 변경 이력: 2026-11-30 MiniLeatrixMapsKor → MiniDungeonMapTranslate (배포 전이라 SavedVariables 이전 없음)
@@ -26,7 +26,7 @@ MiniDungeonMapTranslate/      ← 실제 애드온
   Data/Labels.lua             생성 파일 (직접 수정 금지): ns.Maps[게임 지도 ID], ns.LeatrixKeys, ns.Glow
   Fonts.lua                   언어별 게임 글꼴 후보 + LibSharedMedia, 로드 가능 여부 검사, 선택 저장
   Core.lua                    범용 렌더러(ShowLabels/LayoutLabels/HideLabels), STYLES, /mdmt 명령
-  Position.lua                던전 안 내 위치(비행 조련사 거리 → 위치 계산, 지도 위 표시). Leatrix·NeedRoll만
+  Position.lua                던전 안 내 위치(비행 조련사 표시의 화면 위치 → 카메라 → 위치, 옛 클라이언트는 거리. 지도 위 표시). Leatrix·NeedRoll만
   Options.lua                 설정 창(게임 설정 > 애드온), /mdmt pos, /mdmt config
   Data/Position.lua           생성 파일(tools/build_position.py): ns.TaxiNodes, ns.PositionMaps[라벨 키]
   Textures/PlayerDot.tga, PlayerArrow.tga  생성 파일(build_position.py): 위치 표시(화살표는 게임 MinimapArrow가 없을 때만)
@@ -48,7 +48,7 @@ tools/
   unofficial_names.json       게임 데이터에 없는 지명의 임시 번역(언어별). 공식 표기가 생기면 삭제
   build_labels.py             패치 생성 + 번역 채우기 + 아틀라스 + Labels.lua + reference 미리보기
   check_pictures.py           지원 애드온의 그림이 라벨을 잰 그림과 같은지 검사 (애드온 업데이트 때마다) → pictures.json(해시)
-  build_position.py           Forever Dungeon Routes(MIT) Data에서 위치 데이터 생성(설치 경로 또는 MDMT_FDR_DIR) + 표시 텍스처
+  build_position.py           Forever Dungeon Routes 1.6.1(MIT, 1.7.0부터 GPL이라 거부) Data에서 위치 데이터 생성(설치 경로 또는 MDMT_FDR_DIR) + 표시 텍스처
   leatrix_keys.json           Leatrix의 모든 던전 지도 이미지 목록 (82개: 지도 ID, 키, 높이)
   measure.py                  박스 측정 도우미: grid(격자·확대), refine(밝은 글자 박스 힌트), overlay(박스 확인) → reference/measure/
 tests/smoke_test.lua          WoW API 목업 검증 (python tests/run_smoke_lupa.py로 실행)
@@ -71,9 +71,16 @@ reference/                    (git 제외) 미리보기
 
 - 사용자 요청: Leatrix Maps·NeedRoll 던전 지도에는 내 위치가 안 나옴(DJ·FDR·DQA는 나옴) → 그 두 애드온 지도로 열렸을 때만 표시, 설정으로 지도 애드온별 끄기, **기본 켜짐**(사용자 결정). 다른 애드온 지도에는 관여 안 함.
 - 던전 안에서는 `UnitPosition`이 nil이고 Forever에는 던전 uiMap이 없음 → FDR·DQA와 같은 방식: `C_SuperTrack.SetSuperTrackedMapPin(TaxiNode, id)`로 비행 조련사를 번갈아 추적하고 `C_Navigation.GetDistance()`를 읽어 최소제곱(가우스-뉴턴, 높이 시작값 4개)으로 위치 계산. 코드는 새로 씀(FDR Locator.lua 일부가 OneForAll 코드를 거의 그대로 따르고 그 라이선스가 불분명해서 방식만 참고). **DQA는 All Rights Reserved라 코드 참고 안 함.**
-- 데이터는 FDR(MIT, Checkov23)의 TaxiNodes·Floors(게임 UiMapAssignment 사각형)·Pictures(Santiago 그림의 world→uv 변환)·Dungeons(instanceID) → `Data/Position.lua`(MIT 고지 포함). 키는 라벨 키와 같음(게임 지도 ID / Leatrix 그림 키). 82장 중 `3001_2`(오색 돌무지 확대 그림)만 데이터 없음. Leatrix 279(통곡의 동굴, 다시 그린 그림)는 위치 표시 안 함. NeedRoll 자체 그림(`nr:`)도 없음.
+- 데이터는 FDR **1.6.1**(MIT, Checkov23)의 TaxiNodes·Floors(게임 UiMapAssignment 사각형)·Pictures(Santiago 그림의 world→uv 변환)·Dungeons(instanceID) → `Data/Position.lua`(MIT 고지 포함). **FDR 1.7.0부터 GPL-3.0** → `build_position.py`는 MIT가 아닌 FDR이면 멈춤(1.6.1 압축 푼 폴더를 `MDMT_FDR_DIR`로, 또는 지금 파일 유지). 키는 라벨 키와 같음(게임 지도 ID / Leatrix 그림 키). 82장 중 `3001_2`(오색 돌무지 확대 그림)만 데이터 없음. Leatrix 279(통곡의 동굴, 다시 그린 그림)는 위치 표시 안 함. NeedRoll 자체 그림(`nr:`)도 없음.
 - 세션: 그 지도가 보이고 설정이 켜져 있고, 지도의 instance = 현재 instance, 전투·죽음 아님일 때만. 시작 때 추적 상태(퀘스트·핀·웨이포인트·콘텐츠·비네트) 기록 → 끝날 때 돌려줌. 세션 중 길 안내 표시(SuperTrackedFrame) 투명. 남이 추적을 바꾸면(SUPER_TRACKING_CHANGED가 우리 비행 조련사가 아님) 세션 종료·5초 쉼, 그 선택 유지.
-- 측정: 먼저 "호출 안에서" 한 바퀴(전환 직후 거리가 바로 바뀌면) 6개 → 5개 이상·오차 4야드 이하면 위치. 두 번 실패하면 이후 그 게임 세션은 하나씩(전환 후 0.1초 뒤 읽기, 0.7초 응답 없으면 다음). 서서 위치를 찾으면 전환 멈춤(끊김 방지). 36번 연속 무응답이면 정지.
+- **화면 방식(2026-12-11, 게임 빌드 71309부터 인스턴스 안 `GetDistance`가 nil이라 새로 씀, 게임에서 미확인)**: `C_Navigation.GetFrame`이 있으면 이 방식(세션 중 `GetDistance`가 숫자를 4번 주면 그 게임 세션은 거리 방식으로 돌아감). 우리 진영 비행 조련사 전부를 후보로, 하나씩 추적 → 2프레임 뒤 표시(`GetFrame():GetCenter()` × 유효 배율) 읽기, 화면 가장자리 고정(`WasClampedToScreen`)·무효는 버림, 이전 표시와 1픽셀 이하로 같으면 아직 안 바뀐 것으로 보고 기다림(6프레임 **그리고** 0.15초 넘으면 다음). 서서 12개(걸을 때 8개) 모이면 핀홀 카메라(위치 3 + 좌우·위아래)를 맞춤: 지난 카메라에서 LM → 안 맞으면 좌우 36 × 위아래 13 격자(카메라 위치는 선형 최소제곱) 상위 3개를 LM, 가장 어긋난 표시를 빼며 다시 맞춤. 한 프레임에 한 단계씩.
+  - **초점거리는 맞추지 않고 고정**(리뷰 2026-12-11): 비행 조련사가 수백~수천 야드 밖이라 초점거리와 카메라 거리가 서로를 대신함 → 초점거리를 같이 맞추면 0.3픽셀 잡음에도 평균 5야드·최악 28야드, 걸을 때 초점거리 1% 오차 = 13~44야드 어긋남인데 오차 지표로는 안 걸림. 값은 `cameraFov` 설정에서(세로 반각 = 0.3 × 설정, **게임에서 맞는지 미확인**). 서서 따로 초점거리까지 맞춘 값이 1% 안으로 확실하고 5번이 0.5% 안으로 일치하며 지금 값과 다르면 그 값으로 바꿈(배운 값, `/mdmt pos`에 "focal length N % of the setting's", cameraFov가 바뀌면 버림).
+  - 받아들이는 조건: 오차 3픽셀(걸을 때 8, 1080 높이 기준), 위치 불확실성(JᵀJ 역행렬, 잡음 max(오차, 0.5픽셀)) 5야드(걸을 때 10) 이하("unsure"), 위아래 1.5 rad 이하, 던전 층·그림 범위(`ns.PositionMaps`) ± 150야드 안("outside the dungeon").
+  - 한 바퀴의 표시는 4초 지난 것, 멈춘 뒤인데 멈추기 전 것은 버림. 걷기 시작/멈춤 때 진행 중 바퀴 버림. 세션 시작 때 쉬는 시간 초기화.
+  - 화면 방식 세션의 "우리 비행 조련사"는 마지막으로 우리가 추적한 하나뿐(진영 전체를 우리 것으로 보면 플레이어가 고른 비행 조련사를 덮어씀).
+  - 캐릭터 = 카메라 앞 `GetCameraZoom` 야드(벽에 밀린 카메라는 오차, 알려진 한계). 서서 실패하면 쉬는 시간이 2초씩 늘어남(최대 10초). 카메라가 아래를 많이 보면 비행 조련사(지평선 근처)가 화면 위로 벗어나 위치 없음(알려진 한계). 표시 위치가 정수 픽셀로 반올림되면 정확도가 떨어짐(게임에서 확인 필요).
+  - 시뮬레이션 테스트(0.3픽셀 잡음): 서서 약 1초에 0.3야드, 걸을 때 최대 2.1야드, 초점거리 3% 다른 게임에서 배운 뒤 1.4야드, 한 프레임 최대 12ms(lupa). FDR 1.7.0은 GPL-3.0이라 코드 복사 안 함(방식만, FDR은 가장자리에 붙은 표시도 모형화함). DQA 방식(화면 안 표시만, 6 미지수)과 같은 계열이지만 DQA 코드는 참고 안 함.
+- 거리 방식(`GetFrame`이 없는 클라이언트, 옛 방식) 측정: 먼저 "호출 안에서" 한 바퀴(전환 직후 거리가 바로 바뀌면) 6개 → 5개 이상·오차 4야드 이하면 위치. 두 번 실패하면 이후 그 게임 세션은 하나씩(전환 후 0.1초 뒤 읽기, 0.7초 응답 없으면 다음). 서서 위치를 찾으면 전환 멈춤(끊김 방지). 36번 연속 무응답이면 정지.
 - **FDR과 다른 점**: FDR은 월드맵이 열려 있으면 세션을 안 돌림(추적이 바뀌면 퀘스트 상세가 닫힘, FDR GitHub issue 3). Leatrix 지도는 월드맵 안이라 우리는 **퀘스트 상세(QuestMapFrame.DetailsFrame)가 보일 때만** 전환을 멈추고, 그때 끝나면 상세가 닫힌 뒤 돌려줌. 툴팁이 보이는 동안에도 전환 안 함.
 - 다른 애드온 위치 계산기가 돌거나 FDR이 돌리려 하면(`ForeverDungeonRoutes.Locator:Busy()`/`:Wanted()`, `DungeonQuestAtlas.Locator.IsRunning()`) 우리는 멈추고 그쪽 위치(`Get`)를 표시(FDR은 우리를 확인하지 않아서 우리가 양보). 알려진 한계: 월드맵이 열려 있으면 FDR 세션이 멈춰 있어 그 위치가 따라오지 않음.
 - 리뷰(2026-12-03) 반영: 돌려줄 추적이 기다리는 중(퀘스트 상세 열림)에 세션이 다시 시작되면 그 기다리던 추적을 이어받음(안 그러면 우리 비행 조련사를 플레이어 것으로 기록해 퀘스트가 사라짐, 테스트 있음). 기다리는 중 추적이 우리 비행 조련사가 아닌 것으로 바뀔 때만 포기. 길 안내 표시는 0이 아닌 값으로만 복원. 길 안내 표시가 숨겨진 채 비행 조련사가 추적 중이면 다른 계산기 것으로 보고 시작 안 함. 거부된 비행 조련사는 인스턴스별. 오류가 나면 그 게임 세션 동안 전부 멈추고 표시 숨김.
@@ -96,6 +103,7 @@ reference/                    (git 제외) 미리보기
 - 작은 지도는 지도 그림을 반투명하게 그림(`UpdateMapAlpha`) → `ns.SetLabelsAlpha`로 라벨도 같은 투명도(패치도 같은 투명도라 영문이 약간 비칠 수 있음, 알려진 한계).
 - 지도 그림·타일은 canvas의 BACKGROUND, 방 강조는 BORDER Line → `ns.SetLabelsLayer(view.canvas, "BORDER")`로 패치를 그 아래에(리뷰 2026-12-02).
 - 1.5.2에서 검은바위 첨탑 상층 1~2층(1002295/6)은 타일이 없어 미니맵만 → fdr: 라벨 삭제.
+- **1.7.0(2026-12-11 확인)**: 새 공격대 지하굴(The Barrow Deeps, 층 1030521)·하이잘 정상(1029811~4: 정상, 아랫숲, 뿌리의 나선로, 꿈결속 최정상) 지도 5장 추가. FDR이 게임 파일 평면도로 **직접 그린 그림**(GPL, Santiago 그림 아님, `maps/CREDITS.txt`), 북쪽 위(`frame` 없음, 0°) → 라벨 키 `fdr:<그림 이름>`(1024x683), PICTURES에 등록. 지명 22개(제목 5 + 방 17) 중 Southern Peaks·Verdant Labyrinth(하이잘 정상 1층)는 Babble에 번역이 없음 → labels.json `area`(16587, 16590, FDR Rooms에서)로 게임 지명만 씀(클라이언트 언어일 때, **게임에서 이름을 주는지 미확인**), 다른 언어는 영문 유지. 다른 지도 애드온 6개에는 이 공격대 지도가 없음(2026-12-11 기준).
 - 빌드에 FDR 파일 필요: 설치 경로 또는 `MDMT_FDR_DIR`.
 
 ## 동작 원리: NeedRoll (v2.4.0 기준, UI/Overview.lua, UI/WorldMapOverlay.lua)

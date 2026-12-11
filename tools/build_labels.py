@@ -173,8 +173,11 @@ def load_map(key, by_map, leatrix_dir=DEFAULT_LEATRIX, dqa_dir=DEFAULT_DQA, dj_d
     "<game map ID>" = Leatrix Maps image of that dungeon level, "dqa:<KEY>" = Dungeon Quest Atlas picture,
     "dj:<name>" = DungeonJournal picture (only those that are not the same as a Leatrix picture),
     "bdm:<name>" = Beester's Dungeon Maps picture, "fdr:<uiMapID>" = Forever Dungeon Routes classic floor
-    (the game map where Leatrix changed its copy), "nr:<Name>" = NeedRoll picture,
+    (the game map where Leatrix changed its copy), "fdr:<picture>" = Forever Dungeon Routes' own drawing (maps/<picture>.blp),
+    "nr:<Name>" = NeedRoll picture,
     "om:<file ID>" = OpenMap's copy of a game map (its first tile), "old:<key>" = an older version of picture <key> (OLD)."""
+    if key.startswith("fdr:") and not key[4:].isdigit():  # "fdr:<picture>": its own drawings (raids, 1.7.0)
+        return fdr_picture(fdr_dir, key[4:]), 1024, 683, lua_str(key), "Forever Dungeon Routes picture " + key[4:]
     if key.startswith("fdr:"):
         return fdr_image(fdr_dir, key[4:]), DQA_W, DQA_H, lua_str(key), "Forever Dungeon Routes floor " + key[4:]
     if key.startswith("nr:"):
@@ -570,7 +573,8 @@ def main():
             if lab.get("lines", 1) > 1:
                 extra += ", lines = %d" % lab["lines"]
             # game name first (client language), the texts below are the fallback; not with a text override
-            ids = areas.get(lab["name"]) if not lab.get("text") else None
+            # labels.json "area": IDs the Babble index lacks (newer Forever areas, e.g. Hyjal Summit 1.60.1.71346)
+            ids = (lab.get("area") or areas.get(lab["name"])) if not lab.get("text") else None
             if ids:
                 extra += ", en = %s, area = { %s }" % (lua_str(lab["name"]), ", ".join(map(str, ids)))
                 n_area += 1
