@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.2 (2026-12-12)
 
 - Fixed: your position inside dungeons again. Since the game's build 71309 the game gives no distances inside instances; the position now comes from where the navigation marker shows on the screen, also when the game holds it at the screen's edge.
 - New: Forever Dungeon Routes 1.7.0's raid maps (The Barrow Deeps, Hyjal Summit).

@@ -1,4 +1,4 @@
-# CurseForge page text (MiniDungeonMapTranslate 1.2.1)
+# CurseForge page text (MiniDungeonMapTranslate 1.2.2)
 
 Paste the part between the lines into the CurseForge description (Markdown).
 Summary field (short description): Translates the English place names on WoW: Forever dungeon maps from Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes, NeedRoll and OpenMap into your game language.
@@ -22,7 +22,7 @@ Several map addons for **WoW: Forever** show dungeon maps as pictures with the p
 | Map addon | What gets translated |
 |---|---|
 | [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (dungeon maps option on) | All dungeon and raid maps: classic dungeons and raids, and the new Forever dungeons |
-| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | The new Forever dungeon maps (its classic maps already come from the game in your language) |
+| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | The new Forever dungeon maps and Onyxia's Lair (its other classic maps already come from the game in your language) |
 | [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | Floors drawn from its own pictures: the new Forever dungeons, Zul'Farrak, Wailing Caverns, Shadowfang Keep, Blackrock Spire, Sunken Temple |
 | [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | Floors drawn from its own pictures: the new Forever dungeons and the Sunken Temple lower level |
 | [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps (the drawn map, not the minimap pictures) |
@@ -35,7 +35,7 @@ You only need the map addon(s) you already use.
 
 Leatrix Maps and NeedRoll show no player position on their dungeon maps. While one of their dungeon maps of the dungeon you are in is open, MiniDungeonMapTranslate draws your position on it (an arrow while you walk).
 
-- Inside dungeons the game gives addons no position, so it is worked out from the distances to flight masters, the same way Forever Dungeon Routes and Dungeon Quest Atlas do it. It runs only while the map is open and you are out of combat.
+- Inside dungeons the game gives addons no position, so it is worked out from where the game shows the flight masters' navigation marker on the screen, the same way Forever Dungeon Routes and Dungeon Quest Atlas do it. It runs only while the map is open and you are out of combat.
 - Meanwhile the game's navigation marker is hidden and your tracked quest is set aside; it comes back when you close the map.
 - On by default. Turn it off per map addon: game menu > Options > AddOns > MiniDungeonMapTranslate, or `/mdmt pos leatrix`, `/mdmt pos needroll`.
 - Maps of other addons are left alone. If Forever Dungeon Routes' or Dungeon Quest Atlas' own locator is running, it is used instead.
@@ -79,7 +79,7 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 | 지도 애드온 | 번역되는 지도 |
 |---|---|
 | [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐) | 모든 던전·공격대 지도: 클래식 던전과 공격대, 신규 Forever 던전 |
-| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | 신규 Forever 던전 지도 (클래식 지도는 게임 지도를 써서 이미 게임 언어로 나옴) |
+| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | 신규 Forever 던전 지도와 오닉시아 둥지 (다른 클래식 지도는 게임 지도를 써서 이미 게임 언어로 나옴) |
 | [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 줄파락, 통곡의 동굴, 그림자송곳니 성채, 검은바위 첨탑, 가라앉은 사원 |
 | [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 가라앉은 사원 하층 |
 | [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | 클래식 던전·공격대(게임 지도의 영문 사본)와 신규 Forever 던전 지도 (미니맵 그림이 아닌 그려진 지도) |
@@ -93,7 +93,7 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 - 영문 지명을 양피지 패치로 덮고 게임 글꼴로 한국어 지명을 씁니다. 확대·이동·층 전환을 따라갑니다.
 - Forever Dungeon Routes는 신규 던전 지도를 북쪽이 위로 오게 돌려서 그립니다. 패치는 지도와 같이 돌리고 지명은 똑바로 씁니다. 10° 이상 돌아간 지도에서는 영어 클라이언트에서도 영문 지명을 똑바로 다시 씁니다.
 - 지명은 게임 클라이언트의 지역 이름과 공식 클라이언트 표기를 따릅니다. 게임에 없는 이름(지도 제작자가 붙인 이름)은 **임시 번역**이며 `/mdmt dump`로 확인할 수 있습니다.
-- **던전 안 내 위치(Leatrix Maps, NeedRoll):** 두 애드온의 던전 지도에는 내 위치가 나오지 않아, 지금 있는 던전의 지도가 열려 있으면 내 위치(걸을 때는 화살표)를 그립니다. 던전 안에서는 게임이 위치를 알려 주지 않아 비행 조련사까지의 거리로 계산합니다(Forever Dungeon Routes·Dungeon Quest Atlas와 같은 방식, 지도가 열려 있고 전투 중이 아닐 때만). 그동안 길 안내 표시는 숨겨지고, 추적하던 퀘스트는 지도를 닫으면 돌아옵니다. 기본 켜짐, 게임 메뉴 > 설정 > 애드온 > MiniDungeonMapTranslate 또는 `/mdmt pos leatrix`, `/mdmt pos needroll`로 끌 수 있습니다. 위치 좌표 데이터는 Forever Dungeon Routes(Checkov23, MIT), 화면 가장자리 표시 모형은 Forever Dungeon Routes 1.7.0(GNU GPL v3). 라이선스: GNU GPL v3 이상.
+- **던전 안 내 위치(Leatrix Maps, NeedRoll):** 두 애드온의 던전 지도에는 내 위치가 나오지 않아, 지금 있는 던전의 지도가 열려 있으면 내 위치(걸을 때는 화살표)를 그립니다. 던전 안에서는 게임이 위치를 알려 주지 않아 비행 조련사 길 안내 표시가 화면에 나오는 위치로 계산합니다(Forever Dungeon Routes·Dungeon Quest Atlas와 같은 방식, 지도가 열려 있고 전투 중이 아닐 때만). 그동안 길 안내 표시는 숨겨지고, 추적하던 퀘스트는 지도를 닫으면 돌아옵니다. 기본 켜짐, 게임 메뉴 > 설정 > 애드온 > MiniDungeonMapTranslate 또는 `/mdmt pos leatrix`, `/mdmt pos needroll`로 끌 수 있습니다. 위치 좌표 데이터는 Forever Dungeon Routes(Checkov23, MIT), 화면 가장자리 표시 모형은 Forever Dungeon Routes 1.7.0(GNU GPL v3). 라이선스: GNU GPL v3 이상.
 - 명령어: `/mdmt`(켜기/끄기), `/mdmt font`(글꼴), `/mdmt lang`(표시 언어), `/mdmt pos`(내 위치), `/mdmt config`(설정), `/mdmt status`, `/mdmt dump`
 - 지도 그림은 각 지도 애드온과 원작자의 것이며, 이 애드온은 그 파일을 포함하거나 수정하지 않습니다.
 
