@@ -1,12 +1,12 @@
 """Helpers for measuring label boxes on a map picture (writes only to reference/, which is git-ignored).
 
-  python tools/measure.py grid dqa:ALCAZ                 # whole picture with a 50 px coordinate grid
-  python tools/measure.py grid dqa:ALCAZ 300 40 700 200 3  # crop x0 y0 x1 y1 at 3x with a 10 px grid
-  python tools/measure.py refine dqa:ALCAZ x0 y0 x1 y1   # tight box of the bright lettering inside a rough box
-  python tools/measure.py overlay dqa:ALCAZ              # labels.json boxes drawn on the picture
-  python tools/measure.py overlay dqa:ALCAZ frag.json    # ... or the boxes of a fragment file
+  python tools/measure.py grid 2994                     # whole picture with a 50 px coordinate grid
+  python tools/measure.py grid 2994 300 40 700 200 3  # crop x0 y0 x1 y1 at 3x with a 10 px grid
+  python tools/measure.py refine 2994 x0 y0 x1 y1   # tight box of the bright lettering inside a rough box
+  python tools/measure.py overlay 2994                   # labels.json boxes drawn on the picture
+  python tools/measure.py overlay 2994 frag.json    # ... or the boxes of a fragment file
 
-Map keys are the labels.json keys: a game map ID (Leatrix Maps image) or "dqa:<KEY>" (Dungeon Quest Atlas).
+Map keys are the labels.json keys: a game map ID (Leatrix Maps image) or another addon's picture ("dj:<file>", "bdm:<name>", ...).
 """
 import json, os, sys
 import numpy as np

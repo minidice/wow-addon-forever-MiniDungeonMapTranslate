@@ -415,8 +415,10 @@ canvas.art:Hide()
 assert(shownCount(patches()) == 0, "hidden with the map art")
 
 ---------------------------------------------------------------- Dungeon Quest Atlas
--- Test data independent of the real labels: one label on a 1002-wide picture
-ns.Maps["dqa:TESTMAP"] = { iw = 1002, {
+-- Test data independent of the real labels: one label on a 1002-wide picture, in place of the labels of the
+-- picture DQA's THANES is (Leatrix 3065), put back after this section
+local thanesLabels = ns.Maps[3065]
+ns.Maps[3065] = { iw = 1002, {
 	id = "t", style = "label", x = 0.1, y = 0.1, w = 0.1, h = 0.05, cx = 0.15, cy = 0.125, mw = 0.094,
 	e = ns.Maps[226][2].e, text = { koKR = "시험 지역" } } }
 
@@ -437,7 +439,7 @@ local function dqaLabelShown()
 	end
 end
 dCanvas:SetSize(1002, 668)
-dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\THANES_1")
 local dFont = assert(dqaLabelShown(), "DQA new-dungeon label shown")
 assert(math.abs(dFont.size - 12) < 0.01, "DQA: style size in pixels of the 1002-wide picture")
 -- a classic dungeon floor (client texture, already translated) shows nothing
@@ -446,8 +448,19 @@ assert(not dqaLabelShown(), "DQA classic floor: no labels")
 -- a new dungeon without label data shows nothing
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\UNKNOWN_1")
 assert(not dqaLabelShown(), "DQA unknown picture: no labels")
+-- its own English copy of a game map (Onyxia's Lair, 4.11: always) -> the game map's labels
+local onyxia = ns.Maps[248][1].text.koKR
+local function dqaShows(text)
+	for _, f in ipairs(dCanvas.fonts or {}) do if f.shown and f.text == text then return true end end
+end
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\248_1")
+assert(dqaShows(onyxia), "DQA: its copy of the Onyxia's Lair map translated")
+-- ... but not a copy whose names are elsewhere than on our labels' picture
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\243_1")
+assert(not dqaShows(onyxia) and not dqaLabelShown() and #(dCanvas.fonts or {}) > 0, "DQA: Blackrock Depths copy left alone")
+for _, f in ipairs(dCanvas.fonts) do assert(not f.shown, "DQA 243: nothing shown") end
 -- zoom follows
-dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\THANES_1")
 dCanvas:SetSize(2004, 1336); dCanvas.scripts.OnSizeChanged(dCanvas)
 assert(math.abs(dqaLabelShown().size - 24) < 0.01, "DQA zoom")
 -- the same view is not hooked twice
@@ -465,11 +478,13 @@ miniCanvas:SetSize(501, 334)
 _G.DungeonQuestAtlasMiniPlan = mini
 mini:Show()
 dqaTicker.fn()
-miniCanvas.regions[1]:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\TESTMAP_1")
+miniCanvas.regions[1]:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\THANES_1")
 local miniFont
 for _, f in ipairs(miniCanvas.fonts or {}) do if f.shown and f.text == "시험 지역" then miniFont = f end end
 assert(miniFont and math.abs(miniFont.size - 6) < 0.01, "DQA small map: label shown")
 mini:Hide()
+ns.HideLabels(dCanvas); ns.HideLabels(miniCanvas)
+ns.Maps[3065] = thanesLabels
 
 ---------------------------------------------------------------- DungeonJournal
 local djHolder = djFrame.dungeonMapArtHolder
@@ -804,7 +819,7 @@ end
 assert(omN == 59, "OpenMap: 59 classic floors, got " .. omN)
 
 ---------------------------------------------------------------- every picture our sources name has labels
-for file, name in pairs({ DungeonJournal = "SAME_AS", BeestersDungeonMaps = "SAME_AS", ForeverDungeonRoutes = "PICTURES", NeedRoll = "PICTURES" }) do
+for file, name in pairs({ DungeonQuestAtlas = "PICTURES", DungeonJournal = "SAME_AS", BeestersDungeonMaps = "SAME_AS", ForeverDungeonRoutes = "PICTURES", NeedRoll = "PICTURES" }) do
 	local src = assert(io.open("MiniDungeonMapTranslate/Sources/" .. file .. ".lua")):read("*a")
 	local body, n = src:match("local " .. name .. " = {(.-)\n}"):gsub("%-%-[^\n]*", ""), 0
 	for pic, key in body:gmatch('([%w_]+)"?%]? = ("?[%w:_]+"?)') do

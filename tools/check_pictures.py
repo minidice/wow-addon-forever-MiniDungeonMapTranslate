@@ -82,11 +82,14 @@ def leatrix(labels, by_map):
 
 
 def dqa(labels, by_map):
-    names = {m.group(1) for f in os.listdir(bl.DEFAULT_DQA) if (m := re.match(r"([A-Z]+\d*)_1\.tga$", f))}
-    names |= {k[4:] for k in labels if k.startswith("dqa:")}
-    return {n: (f"dqa:{n}" if f"dqa:{n}" in labels else None,
-                (lambda n=n: bl.dqa_image(bl.DEFAULT_DQA, n)) if os.path.exists(os.path.join(bl.DEFAULT_DQA, n + "_1.tga")) else None)
-            for n in sorted(names)}
+    same = lua_table("DungeonQuestAtlas.lua", "PICTURES")
+    not_same = re.search(r"local NOT_SAME = \{(.*?)\}\n", read(SOURCES, "DungeonQuestAtlas.lua")).group(1)
+    names = {m.group(1) for f in os.listdir(bl.DEFAULT_DQA) if (m := re.match(r"(\w+)_1\.(?:tga|blp)$", f))}
+    for n in names:
+        if n.isdigit():  # its English copy of a game map
+            same[n] = None if f"[{n}]" in not_same else game_map_key(labels, n)
+    return {n: (same.get(n), (lambda n=n: bl.dqa_image(bl.DEFAULT_DQA, n)) if n in names else None)
+            for n in sorted(names | set(same))}
 
 
 def dungeon_journal(labels, by_map):

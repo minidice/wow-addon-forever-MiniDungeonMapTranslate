@@ -162,7 +162,10 @@ def dqa_image(dqa_dir, key, cache={}):
     if key not in cache:
         im = Image.new("RGB", (1024, 768))
         for n in range(1, 13):
-            tile = Image.open(os.path.join(dqa_dir, f"{key}_{n}.tga")).convert("RGB")
+            path = os.path.join(dqa_dir, f"{key}_{n}.tga")
+            if not os.path.exists(path):
+                path = path[:-4] + ".blp"  # its copies of game maps
+            tile = Image.open(path).convert("RGB")
             im.paste(tile.resize((256, 256)), ((n - 1) % 4 * 256, (n - 1) // 4 * 256))
         cache[key] = im.crop((0, 0, DQA_W, DQA_H))
     return cache[key]
@@ -552,7 +555,7 @@ def main():
            "ns.Glow = { 0, 1, 0, 1 }",
            "-- names from the game (area IDs) are written in capitals in these languages, like the map art",
            "ns.UpperLocales = { %s }" % ", ".join(f"{loc} = true" for loc in sorted(upper)), "",
-           "-- [game map ID] = Leatrix Maps image of that level, [\"dqa:<KEY>\"] = Dungeon Quest Atlas picture.",
+           "-- [game map ID] = Leatrix Maps image of that level (Dungeon Quest Atlas draws the same pictures).",
            "-- iw = image width in pixels (style sizes are in those pixels). x/y/w/h: eraser patch, cx/cy: text",
            "-- center, mw: max text width (fractions of the image), e: eraser texcoords, text: per locale",
            "-- (missing = keep the original). en/area: English name and AreaTable IDs; in game the client's own name",

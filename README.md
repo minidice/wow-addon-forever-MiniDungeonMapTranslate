@@ -30,7 +30,7 @@ python tools/check_pictures.py                     # 지도 애드온 업데이�
 
 ## 현재 지원
 - Leatrix Maps: 던전·공격대 지도 82장 전체 (클래식 + Forever 신규, 1.60.39)
-- Dungeon Quest Atlas: 신규 Forever 던전 17장
+- Dungeon Quest Atlas: 신규 Forever 던전 18장
 - DungeonJournal: 자체 그림 30장 (8장은 별도 `dj:` 라벨)
 - Beester's Dungeon Maps: 자체 그림 18장 (17장은 데이터 공유, 1장 별도)
 - Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장
