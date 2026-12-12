@@ -63,7 +63,8 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 ## Notes
 
 - The map pictures belong to the map addons and their artists (Blizzard Entertainment; Santiago Reyes, *Atlas de Azeroth: Forever*; Exehn's DungeonJournal edits). This addon does not include or change any of their files or pictures: the patches are generated from scratch (plain parchment, no pixels of the maps) and the names are drawn in game.
-- The flight master and dungeon floor coordinates for the position come from [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) by Checkov23 (MIT license).
+- The flight master and dungeon floor coordinates for the position come from [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) by Checkov23 (MIT license), and so does the model of how the game holds navigation markers at the screen's edge (GNU GPL v3).
+- License: GNU GPL v3 or later.
 - If a map addon changes the way it draws its maps, this addon switches itself off for that map addon instead of throwing errors, until it is updated.
 - Bug reports: please include a screenshot and the output of `/mdmt status` and `/mdmt dump`.
 
@@ -92,7 +93,7 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 - 영문 지명을 양피지 패치로 덮고 게임 글꼴로 한국어 지명을 씁니다. 확대·이동·층 전환을 따라갑니다.
 - Forever Dungeon Routes는 신규 던전 지도를 북쪽이 위로 오게 돌려서 그립니다. 패치는 지도와 같이 돌리고 지명은 똑바로 씁니다. 10° 이상 돌아간 지도에서는 영어 클라이언트에서도 영문 지명을 똑바로 다시 씁니다.
 - 지명은 게임 클라이언트의 지역 이름과 공식 클라이언트 표기를 따릅니다. 게임에 없는 이름(지도 제작자가 붙인 이름)은 **임시 번역**이며 `/mdmt dump`로 확인할 수 있습니다.
-- **던전 안 내 위치(Leatrix Maps, NeedRoll):** 두 애드온의 던전 지도에는 내 위치가 나오지 않아, 지금 있는 던전의 지도가 열려 있으면 내 위치(걸을 때는 화살표)를 그립니다. 던전 안에서는 게임이 위치를 알려 주지 않아 비행 조련사까지의 거리로 계산합니다(Forever Dungeon Routes·Dungeon Quest Atlas와 같은 방식, 지도가 열려 있고 전투 중이 아닐 때만). 그동안 길 안내 표시는 숨겨지고, 추적하던 퀘스트는 지도를 닫으면 돌아옵니다. 기본 켜짐, 게임 메뉴 > 설정 > 애드온 > MiniDungeonMapTranslate 또는 `/mdmt pos leatrix`, `/mdmt pos needroll`로 끌 수 있습니다. 위치 좌표 데이터는 Forever Dungeon Routes(Checkov23, MIT).
+- **던전 안 내 위치(Leatrix Maps, NeedRoll):** 두 애드온의 던전 지도에는 내 위치가 나오지 않아, 지금 있는 던전의 지도가 열려 있으면 내 위치(걸을 때는 화살표)를 그립니다. 던전 안에서는 게임이 위치를 알려 주지 않아 비행 조련사까지의 거리로 계산합니다(Forever Dungeon Routes·Dungeon Quest Atlas와 같은 방식, 지도가 열려 있고 전투 중이 아닐 때만). 그동안 길 안내 표시는 숨겨지고, 추적하던 퀘스트는 지도를 닫으면 돌아옵니다. 기본 켜짐, 게임 메뉴 > 설정 > 애드온 > MiniDungeonMapTranslate 또는 `/mdmt pos leatrix`, `/mdmt pos needroll`로 끌 수 있습니다. 위치 좌표 데이터는 Forever Dungeon Routes(Checkov23, MIT), 화면 가장자리 표시 모형은 Forever Dungeon Routes 1.7.0(GNU GPL v3). 라이선스: GNU GPL v3 이상.
 - 명령어: `/mdmt`(켜기/끄기), `/mdmt font`(글꼴), `/mdmt lang`(표시 언어), `/mdmt pos`(내 위치), `/mdmt config`(설정), `/mdmt status`, `/mdmt dump`
 - 지도 그림은 각 지도 애드온과 원작자의 것이며, 이 애드온은 그 파일을 포함하거나 수정하지 않습니다.
 

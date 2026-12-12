@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: your position inside dungeons again. Since the game's build 71309 the game gives no distances inside instances; the position now comes from where the navigation marker shows on the screen, also when the game holds it at the screen's edge.
+- New: Forever Dungeon Routes 1.7.0's raid maps (The Barrow Deeps, Hyjal Summit).
+- `/mdmt pos` shows more about the position (markers read, the last round, the game's values).
+- License: GNU GPL v3 or later (the screen-edge model comes from Forever Dungeon Routes 1.7.0, GPL).
+
+### 한국어
+
+- 수정: 던전 안 내 위치. 게임 빌드 71309부터 인스턴스 안에서 거리를 알려 주지 않아, 길 안내 표시가 화면에 나오는 위치(화면 가장자리에 붙은 것 포함)로 계산합니다.
+- 추가: Forever Dungeon Routes 1.7.0의 공격대 지도(지하굴, 하이잘 정상).
+- `/mdmt pos`에 위치 계산 상태를 더 자세히 표시.
+- 라이선스: GNU GPL v3 이상(화면 가장자리 모형을 Forever Dungeon Routes 1.7.0(GPL)에서 가져옴).
+
 ## 1.2.1 (2026-12-07)
 
 - New: OpenMap support. Classic dungeons and raids (OpenMap's English copies of the game maps) and the new Forever dungeon maps.

@@ -1094,14 +1094,18 @@ local function navFor()
 	else
 		wx, wy, wz = TRUE.x + 300, TRUE.y + 900, TRUE.z -- the quest
 	end
-	local x, y = P.Project(camera(), wx, wy, wz)
-	local half = 16
-	if not x or math.abs(x) > SW / 2 - half or math.abs(y) > SH / 2 - half then
-		return { x = half, y = SH - half, valid = true, clamped = true }
+	-- off the screen: held at the edge as Forever Dungeon Routes 1.7.0 models it, 10 pixels in
+	local g = P._Geometry()
+	g.inset = 10
+	local x, y = P.ShowPlace(camera(), wx, wy, wz, g)
+	if math.abs(x) >= SW / 2 - 10.01 or math.abs(y) >= SH / 2 - 10.01 then
+		return { x = SW / 2 + x, y = SH / 2 + y, valid = true, clamped = true }
 	end
 	noise = (noise * 7 + 3) % 11
 	if GLITCH == track.pinID then x = x + 40 end -- a marker read wrong
-	return { x = SW / 2 + x + (noise - 5) * 0.06, y = SH / 2 + y + ((noise * 3) % 11 - 5) * 0.06, valid = true, clamped = false }
+	-- a game that says clamped for markers well inside the screen too (maybe so, 2026-12-12)
+	return { x = SW / 2 + x + (noise - 5) * 0.06, y = SH / 2 + y + ((noise * 3) % 11 - 5) * 0.06, valid = true,
+		clamped = noise % 2 == 0 }
 end
 function navFrame:GetCenter() return navShown.x, navShown.y end
 C_Navigation = {
@@ -1165,7 +1169,8 @@ assert(sf, "screen: a place (" .. P.Status() .. ")")
 local off = math.sqrt((sf.x - TRUE.x) ^ 2 + (sf.y - TRUE.y) ^ 2)
 assert(off < 3, ("screen: the right place, %.1f yd off (%s)"):format(off, P.Status()))
 assert(CLOCK - t0 < 2, ("screen: within two seconds (%.2f)"):format(CLOCK - t0))
-assert(P._Fix().n < 12, "screen: the wrong marker left out")
+-- (with it the misfit would be over 8 pixels)
+assert(sf.misfit < 2, ("screen: the wrong marker left out (%s)"):format(P.Status()))
 GLITCH = nil
 assert(P.Status():find("measuring (screen)", 1, true), "screen: status")
 assert(navAlpha[2] == 0, "screen: the game's navigation marker hidden")
@@ -1279,6 +1284,38 @@ end
 local lf2 = P._Fix()
 assert(lf2 and math.sqrt((lf2.x - TRUE.x) ^ 2 + (lf2.y - TRUE.y) ^ 2) < 3, "screen: right place with the learned focal length")
 FOCAL = FOCAL / 1.03
+canvas.art:Hide()
+stick()
+
+-- few flight masters on the screen, the rest held at its edges (in game 2026-12-12): markers at the edge count too
+P._Reset()
+local fewYaw, fewN = nil, 99
+for deg = 0, 355, 5 do
+	CAM.yaw = math.rad(deg)
+	local n = 0
+	for _, node in pairs(ns.TaxiNodes) do
+		if node[1] ~= 2 then
+			local x, y = P.Project(camera(), node[2], node[3], node[4])
+			if x and math.abs(x) < SW / 2 - 20 and math.abs(y) < SH / 2 - 20 then n = n + 1 end
+		end
+	end
+	if n >= 4 and n < fewN then fewYaw, fewN = deg, n end
+end
+CAM.yaw = math.rad(fewYaw)
+canvas.art:Show(); showGnomeregan()
+local tf, slowest = CLOCK, 0
+for _ = 1, 600 do
+	local c0 = os.clock()
+	stick()
+	slowest = math.max(slowest, os.clock() - c0)
+	if P._Fix() then break end
+end
+local ff = P._Fix()
+assert(ff and math.sqrt((ff.x - TRUE.x) ^ 2 + (ff.y - TRUE.y) ^ 2) < 5,
+	("screen: %d on the screen: a place (%s)"):format(fewN, P.Status()))
+realPrint(("  %d on the screen: %.1f yd off after %.1f s, slowest frame %.0f ms"):format(fewN,
+	math.sqrt((ff.x - TRUE.x) ^ 2 + (ff.y - TRUE.y) ^ 2), CLOCK - tf, slowest * 1000))
+CAM.yaw = math.rad(bestYaw)
 canvas.art:Hide()
 stick()
 

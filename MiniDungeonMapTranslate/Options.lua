@@ -85,6 +85,13 @@ function O.Command(which)
 			return
 		end
 	end
-	ns.Print("내 위치 / my position:", ns.Position.Status())
+	ns.Print("내 위치 / my position:")
+	for part in (ns.Position.Status() .. "; "):gmatch("(.-); ") do print("  " .. part) end
+	for _, src in ipairs(ns.Sources or {}) do
+		if src.name == "Leatrix Maps" or src.name == "NeedRoll" then
+			local ok, text = pcall(src.Status or function() return "?" end)
+			print("  " .. src.name .. ": " .. tostring(ok and text or "?"))
+		end
+	end
 	print("  /mdmt pos leatrix, /mdmt pos needroll  켜기/끄기 (on/off), /mdmt config  설정 창 (settings)")
 end

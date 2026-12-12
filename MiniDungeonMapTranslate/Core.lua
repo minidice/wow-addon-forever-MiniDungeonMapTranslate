@@ -49,6 +49,7 @@ local function RingOffsets(n)
 end
 
 local sources = {}
+ns.Sources = sources -- for /mdmt pos
 local views = {} -- [frame] = { mapID = number|nil, widgets = {} }
 
 function ns.Print(...)
