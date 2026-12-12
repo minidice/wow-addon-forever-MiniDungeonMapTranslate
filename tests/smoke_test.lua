@@ -524,6 +524,11 @@ for i = 2, 6 do
 	djRender(DJ .. "Maps\\LowerBlackrockSpire" .. i)
 	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. i][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. i)
 end
+-- Hyjal Summit raid (3.0.8): four pictures of its own
+for _, n in ipairs({ "HyjalSummitMap", "HyjalSummitUndergroveMap", "HyjalSummitEmeraldAntechamberMap", "HyjalSummitDreamboundPinnacleMap" }) do
+	djRender(DJ .. n)
+	assert(djShown(ns.Maps["dj:" .. n][1].text.koKR), "DungeonJournal " .. n)
+end
 djRender(DJ .. "UpperBlackrockSpireMap")
 -- zoom
 djHolder:SetSize(1800, 1200); djHolder.scripts.OnSizeChanged(djHolder)

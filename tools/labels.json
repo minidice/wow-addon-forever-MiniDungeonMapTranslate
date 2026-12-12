@@ -634,6 +634,37 @@
         {"id": "magic", "name": "Depths of Forbidden Magic", "style": "label", "lines": 2, "text_box": [593, 230, 776, 278], "cover_box": [585, 224, 784, 284]}
       ]
     },
+    "dj:HyjalSummitMap": {
+      "labels": [
+        {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [599, 559, 851, 592], "cover_box": [594, 554, 856, 597]},
+        {"id": "undergrove", "name": "The Undergrove", "style": "label", "text_box": [600, 180, 729, 199], "cover_box": [592, 174, 737, 205]},
+        {"id": "rootspire", "name": "The Rootspire", "style": "label", "text_box": [412, 290, 520, 306], "cover_box": [404, 284, 528, 312]},
+        {"id": "verdant", "name": "Verdant Labyrinth", "style": "label", "area": [16590], "text_box": [599, 391, 784, 409], "cover_box": [591, 385, 792, 415]},
+        {"id": "avuuna", "name": "Avuuna's Nest", "style": "label", "text_box": [935, 369, 1010, 378], "cover_box": [927, 363, 1018, 384]},
+        {"id": "southern", "name": "Southern Peaks", "style": "label", "area": [16587], "text_box": [85, 537, 210, 550], "cover_box": [77, 531, 218, 556]}
+      ]
+    },
+    "dj:HyjalSummitUndergroveMap": {
+      "labels": [
+        {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [187, 528, 436, 562], "cover_box": [182, 523, 441, 567]},
+        {"id": "monolith", "name": "The Sunken Monolith", "style": "label", "text_box": [283, 322, 452, 339], "cover_box": [275, 316, 460, 345]},
+        {"id": "undergrove", "name": "The Undergrove", "style": "label", "text_box": [284, 435, 497, 458], "cover_box": [276, 429, 505, 464]},
+        {"id": "caverns", "name": "Hyjal Caverns", "style": "label", "text_box": [645, 423, 754, 438], "cover_box": [637, 417, 762, 444]},
+        {"id": "burial", "name": "Burial Chamber", "style": "label", "text_box": [773, 590, 919, 605], "cover_box": [765, 584, 927, 611]}
+      ]
+    },
+    "dj:HyjalSummitEmeraldAntechamberMap": {
+      "labels": [
+        {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [562, 78, 811, 114], "cover_box": [557, 73, 816, 119]},
+        {"id": "emerald", "name": "Emerald Antechamber", "style": "label", "text_box": [429, 259, 729, 277], "cover_box": [421, 253, 737, 283]}
+      ]
+    },
+    "dj:HyjalSummitDreamboundPinnacleMap": {
+      "labels": [
+        {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [392, 62, 645, 97], "cover_box": [387, 57, 650, 102]},
+        {"id": "pinnacle", "name": "Dreambound Pinnacle", "style": "label", "text_box": [59, 434, 327, 452], "cover_box": [51, 428, 335, 458]}
+      ]
+    },
     "dj:UpperBlackrockSpireMap": {
       "labels": [
         {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [504, 120, 862, 153], "cover_box": [499, 115, 867, 158]},

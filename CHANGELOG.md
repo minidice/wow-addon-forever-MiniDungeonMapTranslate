@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3 (2026-12-13)
+
+- New: DungeonJournal 3.0.8's Hyjal Summit raid maps (four floors).
+
+### 한국어
+
+- 추가: DungeonJournal 3.0.8의 하이잘 정상 공격대 지도(4개 층).
+
 ## 1.2.2 (2026-12-12)
 
 - Fixed: your position inside dungeons again. Since the game's build 71309 the game gives no distances inside instances; the position now comes from where the navigation marker shows on the screen, also when the game holds it at the screen's edge.

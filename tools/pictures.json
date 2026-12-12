@@ -518,6 +518,26 @@
     "key": "3065",
     "labels": "9f4a93323a4a97e9"
    },
+   "HyjalSummitDreamboundPinnacleMap": {
+    "hash": "b0bacbdc8577ecfb",
+    "key": "dj:HyjalSummitDreamboundPinnacleMap",
+    "labels": "b0bacbdc8577ecfb"
+   },
+   "HyjalSummitEmeraldAntechamberMap": {
+    "hash": "75dbeef4ae5d9aea",
+    "key": "dj:HyjalSummitEmeraldAntechamberMap",
+    "labels": "75dbeef4ae5d9aea"
+   },
+   "HyjalSummitMap": {
+    "hash": "807c5bc5411ff479",
+    "key": "dj:HyjalSummitMap",
+    "labels": "807c5bc5411ff479"
+   },
+   "HyjalSummitUndergroveMap": {
+    "hash": "0a53448f9962fa6f",
+    "key": "dj:HyjalSummitUndergroveMap",
+    "labels": "0a53448f9962fa6f"
+   },
    "KroldokMap": {
     "hash": "5e14a94e3b5d634f",
     "key": "3039",
@@ -599,7 +619,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.7"
+  "version": "3.0.8"
  },
  "Forever Dungeon Routes": {
   "pictures": {
