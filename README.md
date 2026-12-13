@@ -4,7 +4,7 @@
 
 - 지원:
   - [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐)
-  - [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) — 신규 Forever 던전 지도, 오닉시아 둥지 (다른 클래식 던전은 게임 지도를 써서 이미 번역됨)
+  - [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) — 신규 Forever 던전 지도, 하이잘 정상 공격대, 오닉시아 둥지 (다른 클래식 던전은 게임 지도를 써서 이미 번역됨)
   - [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) — 애드온 자체 그림을 쓰는 층(신규 Forever 던전, 하이잘 정상 공격대, 줄파락, 통곡의 동굴, 검은바위 첨탑 등). 게임 지도를 쓰는 층은 이미 번역됨
   - [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) — 자체 그림 층(신규 Forever 던전, 가라앉은 사원 하층). 클래식 층은 게임 지도라 이미 번역됨
   - Forever Dungeon Routes — 클래식 던전(영문 지도 사본)과 신규 던전 그림. 신규 던전 그림은 북쪽이 위로 오게 돌려 그려지므로, 지우개는 같이 돌리고 지명은 똑바로 씀. 10° 이상 돌아간 그림은 영어 클라이언트에서도 영문 지명을 똑바로 다시 씀
@@ -29,9 +29,9 @@ python tools/check_pictures.py                     # 지도 애드온 업데이�
 자세한 구조와 작업 방법은 `CLAUDE.md` 참고.
 
 ## 현재 지원
-- Leatrix Maps: 던전·공격대 지도 82장 전체 (클래식 + Forever 신규, 1.60.39)
-- Dungeon Quest Atlas: 신규 Forever 던전 18장
-- DungeonJournal: 자체 그림 34장 (12장은 별도 `dj:` 라벨)
+- Leatrix Maps: 던전·공격대 지도 87장 전체 (클래식 + Forever 신규 던전·공격대, 1.60.42)
+- Dungeon Quest Atlas: 신규 Forever 던전 18장, 하이잘 정상 4장
+- DungeonJournal: 자체 그림 34장 (8장은 별도 `dj:` 라벨)
 - Beester's Dungeon Maps: 자체 그림 18장 (17장은 데이터 공유, 1장 별도)
 - Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장
 - NeedRoll: 클래식 71개 층(FDR과 같은 게임 지도) + 신규 던전 그림 13장(3장 별도 `nr:` 라벨)

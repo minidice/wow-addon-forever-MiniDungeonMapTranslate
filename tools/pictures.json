@@ -418,6 +418,26 @@
     "key": "2998",
     "labels": "13688cd228ed14df"
    },
+   "HYJAL": {
+    "hash": "0b39933197c5c5ef",
+    "key": "2981",
+    "labels": "d84d2c626dc2970e"
+   },
+   "HYJAL2": {
+    "hash": "98d929a9733be91c",
+    "key": "2981_2",
+    "labels": "dea4b0adf0020751"
+   },
+   "HYJAL3": {
+    "hash": "dfeeb393119d27e3",
+    "key": "2981_3",
+    "labels": "47ce72a6e5a355a7"
+   },
+   "HYJAL4": {
+    "hash": "032731f42ba28288",
+    "key": "2981_4",
+    "labels": "f689995196a3122e"
+   },
    "KROLDOK": {
     "hash": "e1411a0626c16895",
     "key": "3039",
@@ -444,7 +464,7 @@
     "labels": "9f4a93323a4a97e9"
    }
   },
-  "version": "4.11"
+  "version": "4.12"
  },
  "DungeonJournal": {
   "pictures": {
@@ -520,23 +540,23 @@
    },
    "HyjalSummitDreamboundPinnacleMap": {
     "hash": "b0bacbdc8577ecfb",
-    "key": "dj:HyjalSummitDreamboundPinnacleMap",
-    "labels": "b0bacbdc8577ecfb"
+    "key": "2981_4",
+    "labels": "f689995196a3122e"
    },
    "HyjalSummitEmeraldAntechamberMap": {
     "hash": "75dbeef4ae5d9aea",
-    "key": "dj:HyjalSummitEmeraldAntechamberMap",
-    "labels": "75dbeef4ae5d9aea"
+    "key": "2981_3",
+    "labels": "47ce72a6e5a355a7"
    },
    "HyjalSummitMap": {
     "hash": "807c5bc5411ff479",
-    "key": "dj:HyjalSummitMap",
-    "labels": "807c5bc5411ff479"
+    "key": "2981",
+    "labels": "d84d2c626dc2970e"
    },
    "HyjalSummitUndergroveMap": {
     "hash": "0a53448f9962fa6f",
-    "key": "dj:HyjalSummitUndergroveMap",
-    "labels": "0a53448f9962fa6f"
+    "key": "2981_2",
+    "labels": "dea4b0adf0020751"
    },
    "KroldokMap": {
     "hash": "5e14a94e3b5d634f",
@@ -1363,6 +1383,26 @@
     "key": "2974_6",
     "labels": "0abdc38328f88bd3"
    },
+   "2981 6:0:0": {
+    "hash": "d84d2c626dc2970e",
+    "key": "2981",
+    "labels": "d84d2c626dc2970e"
+   },
+   "2981_2 6:1024:0": {
+    "hash": "dea4b0adf0020751",
+    "key": "2981_2",
+    "labels": "dea4b0adf0020751"
+   },
+   "2981_3 6:0:684": {
+    "hash": "47ce72a6e5a355a7",
+    "key": "2981_3",
+    "labels": "47ce72a6e5a355a7"
+   },
+   "2981_4 6:1024:684": {
+    "hash": "f689995196a3122e",
+    "key": "2981_4",
+    "labels": "f689995196a3122e"
+   },
    "2994 4:2048:684": {
     "hash": "9a2c51c8fd85024e",
     "key": "2994",
@@ -1427,6 +1467,11 @@
     "hash": "d7dfffcc7d7a5a6e",
     "key": "305",
     "labels": "d7dfffcc7d7a5a6e"
+   },
+   "3052 7:0:0": {
+    "hash": "32a992637d8ad3bc",
+    "key": "3052",
+    "labels": "32a992637d8ad3bc"
    },
    "306 :0:0": {
     "hash": "4d30c50042986278",
@@ -1494,7 +1539,7 @@
     "labels": "d61388f317151e8e"
    }
   },
-  "version": "1.60.41"
+  "version": "1.60.42"
  },
  "NeedRoll": {
   "pictures": {

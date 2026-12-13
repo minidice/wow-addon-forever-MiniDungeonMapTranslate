@@ -1,8 +1,8 @@
--- Source: Leatrix Maps (1.60.39) dungeon maps.
+-- Source: Leatrix Maps (1.60.42) dungeon maps.
 -- Leatrix draws them on its own unnamed frames:
 --   WorldMapFrame.ScrollContainer > overlay (has .bg) > canvas (has .art texture)
--- canvas.art shows a 1024 x h slice of Leatrix_Maps_Dungeon_Art{"",2,3,4,5}.blp chosen with SetTexCoord
--- (texture coordinates are fractions of the file: 4096 x 4096, Art5 2048 x 2048 since 1.60.39, Leatrix artSizes).
+-- canvas.art shows a 1024 x h slice of Leatrix_Maps_Dungeon_Art{"",2,...,7}.blp chosen with SetTexCoord
+-- (texture coordinates are fractions of the file: 4096 x 4096, Art5 and Art6 2048 x 2048, Art7 1024 x 1024, Leatrix artSizes).
 -- We hook canvas.art SetTexture/SetTexCoord, work out "<suffix>:<x>:<y>", look up the game map ID
 -- in ns.LeatrixKeys and hand the canvas (= the whole map image) to the renderer.
 -- Leatrix shows no player position on these maps: Position.lua draws it on the canvas (setting "leatrix").
@@ -10,7 +10,7 @@
 local _, ns = ...
 
 local ART_SIZE = 4096
-local ART_SIZES = { ["5"] = 2048 } -- files that are not 4096 x 4096 (square)
+local ART_SIZES = { ["5"] = 2048, ["6"] = 2048, ["7"] = 1024 } -- files that are not 4096 x 4096 (square)
 local MAX_TRIES = 10
 
 local canvas, art, lastTexture, currentKey

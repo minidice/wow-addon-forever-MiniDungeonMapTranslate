@@ -1,4 +1,4 @@
--- Source: DungeonJournal by Exehn (ForeverDungeonJournal 3.0.3) dungeon map.
+-- Source: DungeonJournal by Exehn (ForeverDungeonJournal 3.0.8) dungeon map.
 -- The journal draws a floor in _G.ForeverDungeonJournalFrame.dungeonMapArtHolder (also moved onto the world map
 -- by its world map overlay). Floors with the game's own map use the client's tiles, which are already in the
 -- client's language; floors with an addon picture (Forever dungeons, Zul'Farrak, Sunken Temple, ...) show it in
@@ -16,6 +16,7 @@ local SAME_AS = {
 	ShadowfangKeep1Fresh = 310, ShadowfangKeep6Fresh = 315, LowerBlackrockSpire1 = 253,
 	BlackmawHoldGroveMap = "old:2974", BlackmawHoldFesteringGrottoMap = "2974_2", BlackmawHoldFallenGroveMap = "2974_3",
 	BlackmawHoldEldersMap = "2974_4", BlackmawHoldBurrowMap = "2974_5", BlackmawHoldForbiddenMagicMap = "2974_6",
+	HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4",
 }
 -- other pictures have their own labels: "dj:<file name>" (e.g. dj:UpperBlackrockSpireMap)
 

@@ -291,6 +291,14 @@ canvas.art:SetTexCoord((1024 + 0.5) / 2048, (2048 - 0.5) / 2048, 0.5 / 2048, (68
 assert(mainFont(ns.Maps["3001_2"][2].text.koKR), "Leatrix Art5 key (2048 wide): Prismatic Talus")
 canvas.art:SetTexCoord(0.5 / 2048, (1024 - 0.5) / 2048, 0.5 / 2048, (683 - 0.5) / 2048)
 assert(mainFont(ns.Maps["2970_2"][2].text.koKR), "Leatrix Art5 0,0: Atal'Byzal (the DungeonJournal picture's labels)")
+-- Leatrix 1.60.42's raids: Hyjal Summit (Art6, 2048 x 2048) and the temporary Barrow Deeps map (Art7, 1024 x 1024)
+for _, f in ipairs({ { 6, 2048, 0, 0, 2981 }, { 6, 2048, 1024, 0, "2981_2" }, { 6, 2048, 0, 684, "2981_3" }, { 6, 2048, 1024, 684, "2981_4" }, { 7, 1024, 0, 0, 3052 } }) do
+	local size, x, y, labels = f[2], f[3], f[4], ns.Maps[f[5]]
+	canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art" .. f[1])
+	canvas.art:SetTexCoord((x + 0.5) / size, (x + 1024 - 0.5) / size, (y + 0.5) / size, (y + 683 - 0.5) / size)
+	assert(mainFont(labels[#labels].text.koKR or labels[1].text.koKR), "Leatrix raid map " .. f[5])
+	assert(mainFont(labels[1].text.koKR), "Leatrix raid map title " .. f[5])
+end
 showStratholme()
 
 -- Too-wide label shrinks to the patch width
@@ -456,6 +464,10 @@ end
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\248_1")
 assert(dqaShows(onyxia), "DQA: its copy of the Onyxia's Lair map translated")
 -- ... but not a copy whose names are elsewhere than on our labels' picture
+for n, key in pairs({ HYJAL = 2981, HYJAL2 = "2981_2", HYJAL3 = "2981_3", HYJAL4 = "2981_4" }) do -- raid maps (4.12)
+	dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\" .. n .. "_1")
+	assert(dqaShows(ns.Maps[key][2].text.koKR), "DQA " .. n)
+end
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\243_1")
 assert(not dqaShows(onyxia) and not dqaLabelShown() and #(dCanvas.fonts or {}) > 0, "DQA: Blackrock Depths copy left alone")
 for _, f in ipairs(dCanvas.fonts) do assert(not f.shown, "DQA 243: nothing shown") end
@@ -524,10 +536,10 @@ for i = 2, 6 do
 	djRender(DJ .. "Maps\\LowerBlackrockSpire" .. i)
 	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. i][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. i)
 end
--- Hyjal Summit raid (3.0.8): four pictures of its own
-for _, n in ipairs({ "HyjalSummitMap", "HyjalSummitUndergroveMap", "HyjalSummitEmeraldAntechamberMap", "HyjalSummitDreamboundPinnacleMap" }) do
+-- Hyjal Summit raid (3.0.8): the same pictures as Leatrix 1.60.42
+for n, key in pairs({ HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4" }) do
 	djRender(DJ .. n)
-	assert(djShown(ns.Maps["dj:" .. n][1].text.koKR), "DungeonJournal " .. n)
+	assert(djShown(ns.Maps[key][2].text.koKR), "DungeonJournal " .. n)
 end
 djRender(DJ .. "UpperBlackrockSpireMap")
 -- zoom

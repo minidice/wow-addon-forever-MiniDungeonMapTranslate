@@ -900,5 +900,60 @@
   "y": 2736,
   "h": 683,
   "key": "4:2048:2736"
+ },
+ {
+  "instance": 2981,
+  "dungeon": "Hyjal Summit",
+  "map": "2981",
+  "level": null,
+  "art": "6",
+  "x": 0,
+  "y": 0,
+  "h": 683,
+  "key": "6:0:0"
+ },
+ {
+  "instance": 2981,
+  "dungeon": "Hyjal Summit",
+  "map": "2981_2",
+  "level": "The Undergrove",
+  "art": "6",
+  "x": 1024,
+  "y": 0,
+  "h": 683,
+  "key": "6:1024:0"
+ },
+ {
+  "instance": 2981,
+  "dungeon": "Hyjal Summit",
+  "map": "2981_3",
+  "level": "Emerald Antechamber",
+  "art": "6",
+  "x": 0,
+  "y": 684,
+  "h": 683,
+  "key": "6:0:684"
+ },
+ {
+  "instance": 2981,
+  "dungeon": "Hyjal Summit",
+  "map": "2981_4",
+  "level": "Dreambound Pinnacle",
+  "art": "6",
+  "x": 1024,
+  "y": 684,
+  "h": 683,
+  "key": "6:1024:684"
+ },
+ {
+  "instance": 3052,
+  "dungeon": "The Barrow Deeps",
+  "map": "3052",
+  "level": null,
+  "art": "7",
+  "x": 0,
+  "y": 0,
+  "h": 683,
+  "key": "7:0:0"
  }
 ]

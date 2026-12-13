@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.4 (2026-12-13)
+
+- New: Leatrix Maps 1.60.42's raid maps: Hyjal Summit (four floors) and The Barrow Deeps (Leatrix Maps' temporary map, only its title has a name to translate).
+- New: Dungeon Quest Atlas 4.12's Hyjal Summit raid maps (four floors).
+
+### 한국어
+
+- 추가: Leatrix Maps 1.60.42의 공격대 지도: 하이잘 정상(4개 층), 지하굴(Leatrix Maps의 임시 지도라 번역할 지명은 제목뿐).
+- 추가: Dungeon Quest Atlas 4.12의 하이잘 정상 공격대 지도(4개 층).
+
 ## 1.2.3 (2026-12-13)
 
 - New: DungeonJournal 3.0.8's Hyjal Summit raid maps (four floors).

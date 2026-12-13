@@ -1,4 +1,4 @@
--- Source: Dungeon Quest Atlas (4.11) dungeon maps.
+-- Source: Dungeon Quest Atlas (4.12) dungeon maps.
 -- Its classic dungeons use the client's own (already translated) Blizzard map textures; the new WoW Forever
 -- dungeons, drawn by Santiago Reyes, have English names. Where the client has no tile (and always for Onyxia's
 -- Lair, 4.11, which names none) it draws its own English copy of the game map, Art\Maps\<map ID>_1..12.
@@ -27,6 +27,7 @@ local PICTURES = {
 	BLACKMAW1 = 2974, BLACKMAW2 = "2974_2", BLACKMAW3 = "2974_3", BLACKMAW4 = "2974_4", BLACKMAW5 = "2974_5",
 	BLACKMAW6 = "2974_6",
 	DALARAN1 = "2959_2", DALARAN2 = 2959, DROWNED = 2970, DROWNED2 = "2970_2",
+	HYJAL = 2981, HYJAL2 = "2981_2", HYJAL3 = "2981_3", HYJAL4 = "2981_4",
 	EXCAVATION = 2998, KROLDOK = 3039, LORDAERON = 2999, SHAPERS = 3001, SHAPERS2 = "3001_2", THANES = 3065,
 }
 

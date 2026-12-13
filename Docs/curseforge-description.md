@@ -1,4 +1,4 @@
-# CurseForge page text (MiniDungeonMapTranslate 1.2.3)
+# CurseForge page text (MiniDungeonMapTranslate 1.2.4)
 
 Paste the part between the lines into the CurseForge description (Markdown).
 Summary field (short description): Translates the English place names on WoW: Forever dungeon maps from Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes, NeedRoll and OpenMap into your game language.
@@ -21,8 +21,8 @@ Several map addons for **WoW: Forever** show dungeon maps as pictures with the p
 
 | Map addon | What gets translated |
 |---|---|
-| [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (dungeon maps option on) | All dungeon and raid maps: classic dungeons and raids, and the new Forever dungeons |
-| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | The new Forever dungeon maps and Onyxia's Lair (its other classic maps already come from the game in your language) |
+| [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (dungeon maps option on) | All dungeon and raid maps: classic dungeons and raids, and the new Forever dungeons and raids |
+| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | The new Forever dungeon maps, the Hyjal Summit raid and Onyxia's Lair (its other classic maps already come from the game in your language) |
 | [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | Floors drawn from its own pictures: the new Forever dungeons, the Hyjal Summit raid, Zul'Farrak, Wailing Caverns, Shadowfang Keep, Blackrock Spire, Sunken Temple |
 | [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | Floors drawn from its own pictures: the new Forever dungeons and the Sunken Temple lower level |
 | [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | Classic dungeons and raids (its English copies of the game maps) and the new Forever dungeon maps (the drawn map, not the minimap pictures) |
@@ -78,8 +78,8 @@ German, Spanish (EU and Latin America), French, Italian, Brazilian Portuguese, R
 
 | 지도 애드온 | 번역되는 지도 |
 |---|---|
-| [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐) | 모든 던전·공격대 지도: 클래식 던전과 공격대, 신규 Forever 던전 |
-| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | 신규 Forever 던전 지도와 오닉시아 둥지 (다른 클래식 지도는 게임 지도를 써서 이미 게임 언어로 나옴) |
+| [Leatrix Maps](https://www.curseforge.com/wow/addons/leatrix-maps) (던전 지도 옵션 켜짐) | 모든 던전·공격대 지도: 클래식 던전과 공격대, 신규 Forever 던전과 공격대 |
+| [Dungeon Quest Atlas](https://www.curseforge.com/wow/addons/dungeon-quest-atlas) | 신규 Forever 던전 지도, 하이잘 정상 공격대, 오닉시아 둥지 (다른 클래식 지도는 게임 지도를 써서 이미 게임 언어로 나옴) |
 | [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 하이잘 정상 공격대, 줄파락, 통곡의 동굴, 그림자송곳니 성채, 검은바위 첨탑, 가라앉은 사원 |
 | [Beester's Dungeon Maps](https://www.curseforge.com/wow/addons/beesters-dungeon-maps) | 애드온 자체 그림을 쓰는 층: 신규 Forever 던전, 가라앉은 사원 하층 |
 | [Forever Dungeon Routes](https://www.curseforge.com/wow/addons/forever-dungeon-routes) | 클래식 던전·공격대(게임 지도의 영문 사본)와 신규 Forever 던전 지도 (미니맵 그림이 아닌 그려진 지도) |

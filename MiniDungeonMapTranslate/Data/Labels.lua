@@ -4986,7 +4986,7 @@ ns.Maps = {
 		  unofficial = { koKR = true },
 		},
 	},
-	["dj:HyjalSummitMap"] = { iw = 1024, page = 3, -- DungeonJournal HyjalSummitMap
+	[2981] = { iw = 1024, page = 3, -- Hyjal Summit / -
 		{ id = "title", style = "title", -- Hyjal Summit
 		  x = 0.58008, y = 0.81113, w = 0.25586, h = 0.06296, cx = 0.70801, cy = 0.84261, mw = 0.24051,
 		  e = { 0.193359, 0.449219, 0.150391, 0.192383 },
@@ -5058,7 +5058,7 @@ ns.Maps = {
 		},
 		},
 	},
-	["dj:HyjalSummitUndergroveMap"] = { iw = 1024, page = 3, -- DungeonJournal HyjalSummitUndergroveMap
+	["2981_2"] = { iw = 1024, page = 3, -- Hyjal Summit / The Undergrove
 		{ id = "title", style = "title", -- Hyjal Summit
 		  x = 0.17773, y = 0.76574, w = 0.25293, h = 0.06442, cx = 0.30420, cy = 0.79795, mw = 0.23775,
 		  e = { 0.000000, 0.252930, 0.106445, 0.149414 },
@@ -5141,7 +5141,7 @@ ns.Maps = {
 		},
 		},
 	},
-	["dj:HyjalSummitEmeraldAntechamberMap"] = { iw = 1024, page = 3, -- DungeonJournal HyjalSummitEmeraldAntechamberMap
+	["2981_3"] = { iw = 1024, page = 3, -- Hyjal Summit / Emerald Antechamber
 		{ id = "title", style = "title", -- Hyjal Summit
 		  x = 0.54395, y = 0.10688, w = 0.25293, h = 0.06735, cx = 0.67041, cy = 0.14056, mw = 0.23775,
 		  e = { 0.082031, 0.334961, 0.059570, 0.104492 },
@@ -5176,7 +5176,7 @@ ns.Maps = {
 		},
 		},
 	},
-	["dj:HyjalSummitDreamboundPinnacleMap"] = { iw = 1024, page = 3, -- DungeonJournal HyjalSummitDreamboundPinnacleMap
+	["2981_4"] = { iw = 1024, page = 3, -- Hyjal Summit / Dreambound Pinnacle
 		{ id = "title", style = "title", -- Hyjal Summit
 		  x = 0.37793, y = 0.08346, w = 0.25684, h = 0.06589, cx = 0.50635, cy = 0.11640, mw = 0.24143,
 		  e = { 0.640625, 0.897461, 0.059570, 0.103516 },
@@ -5211,10 +5211,28 @@ ns.Maps = {
 		},
 		},
 	},
+	[3052] = { iw = 1024, page = 3, -- The Barrow Deeps / -
+		{ id = "title", style = "title", -- The Barrow Deeps
+		  x = 0.29590, y = 0.03953, w = 0.40820, h = 0.06296, cx = 0.49951, cy = 0.06881, mw = 0.38371,
+		  e = { 0.450195, 0.858398, 0.150391, 0.192383 },
+		  src = "THE BARROW DEEPS",
+		  text = {
+			deDE = "DIE TIEFENGRABHÜGEL",
+			esES = "CAVERNAS DEL TÚMULO",
+			esMX = "LAS CAVERNAS DEL TÚMULO",
+			frFR = "LES PROFONDEURS DES SAISONS",
+			koKR = "지하굴",
+			ptBR = "PROFUNDEZAS TUMULARES",
+			ruRU = "ОБИТЕЛЬ",
+			zhCN = "深穴",
+			zhTW = "地深獸穴",
+		},
+		},
+	},
 	["dj:UpperBlackrockSpireMap"] = { iw = 1024, page = 3, -- DungeonJournal UpperBlackrockSpireMap
 		{ id = "title", style = "title", en = "Blackrock Spire", area = { 1583, 17804 }, -- Blackrock Spire
 		  x = 0.48730, y = 0.16837, w = 0.35938, h = 0.06296, cx = 0.66699, cy = 0.19985, mw = 0.33781,
-		  e = { 0.450195, 0.809570, 0.150391, 0.192383 },
+		  e = { 0.000000, 0.359375, 0.194336, 0.236328 },
 		  src = "BLACKROCK SPIRE",
 		  text = {
 			deDE = "SCHWARZFELSSPITZE",
@@ -5265,7 +5283,7 @@ ns.Maps = {
 		},
 		{ id = "blackhand", style = "label", lines = 2, -- Hall of Blackhand
 		  x = 0.40137, y = 0.33529, w = 0.09961, h = 0.06149, cx = 0.45117, cy = 0.36603, mw = 0.09363,
-		  e = { 0.607422, 0.707031, 0.194336, 0.235352 },
+		  e = { 0.000000, 0.099609, 0.237305, 0.278320 },
 		  src = "HALL OF\nBLACKHAND",
 		  text = {
 			deDE = "SCHWARZFAUSTHALLE",
@@ -5388,7 +5406,7 @@ ns.Maps = {
 	["2994_2"] = { iw = 1024, page = 3, -- Alcaz Prison / Maximum Security Unit
 		{ id = "title", style = "title", en = "Alcaz Prison", area = { 16620 }, -- Alcaz Prison
 		  x = 0.16699, y = 0.12445, w = 0.29492, h = 0.06149, cx = 0.31445, cy = 0.15520, mw = 0.27723,
-		  e = { 0.000000, 0.294922, 0.237305, 0.278320 },
+		  e = { 0.100586, 0.395508, 0.237305, 0.278320 },
 		  src = "ALCAZ PRISON",
 		  text = {
 			deDE = "DAS GEFÄNGNIS VON ALCAZ",
@@ -6636,7 +6654,7 @@ ns.Maps = {
 	["old:2974"] = { iw = 1024, page = 3, -- older picture of 2974 (dj BlackmawHoldGroveMap)
 		{ id = "title", style = "title", en = "Blackmaw Hold", area = { 1216, 16554 }, -- Blackmaw Hold
 		  x = 0.53906, y = 0.08346, w = 0.30664, h = 0.06296, cx = 0.69238, cy = 0.11493, mw = 0.28824,
-		  e = { 0.000000, 0.306641, 0.194336, 0.236328 },
+		  e = { 0.360352, 0.666992, 0.194336, 0.236328 },
 		  src = "BLACKMAW HOLD",
 		  text = {
 			deDE = "SCHWARZSCHLUNDFESTE",
@@ -6819,7 +6837,7 @@ ns.Maps = {
 		},
 		{ id = "regrowth", style = "label", lines = 2, -- Regrowth Vestibule
 		  x = 0.48340, y = 0.20937, w = 0.09375, h = 0.06296, cx = 0.53027, cy = 0.24085, mw = 0.08812,
-		  e = { 0.307617, 0.401367, 0.194336, 0.236328 },
+		  e = { 0.667969, 0.761719, 0.194336, 0.236328 },
 		  src = "REGROWTH\nVESTIBULE",
 		  text = {
 			deDE = "DAS VESTIBÜL DES\nNACHWACHSENS",
@@ -6844,7 +6862,7 @@ ns.Maps = {
 		},
 		{ id = "tarpits", style = "label", lines = 2, -- Loris' Tar Pits
 		  x = 0.36230, y = 0.46120, w = 0.07422, h = 0.06296, cx = 0.39941, cy = 0.49268, mw = 0.06977,
-		  e = { 0.402344, 0.476562, 0.194336, 0.236328 },
+		  e = { 0.762695, 0.836914, 0.194336, 0.236328 },
 		  src = "LORIS'\nTAR PITS",
 		  text = {
 			koKR = "로리스의\n타르 구덩이", -- UNOFFICIAL: tools/unofficial_names.json
@@ -6862,7 +6880,7 @@ ns.Maps = {
 		},
 		{ id = "assim", style = "label", lines = 2, en = "Pillar of Assimilation", area = { 16929, 16986 }, -- Pillar of Assimilation
 		  x = 0.60156, y = 0.65154, w = 0.11523, h = 0.06149, cx = 0.65918, cy = 0.68228, mw = 0.10832,
-		  e = { 0.295898, 0.411133, 0.237305, 0.278320 },
+		  e = { 0.396484, 0.511719, 0.237305, 0.278320 },
 		  src = "PILLAR OF\nASSIMILATION",
 		  text = {
 			deDE = "SÄULE DER\nASSIMILIERUNG",
@@ -6944,7 +6962,7 @@ ns.Maps = {
 		},
 		{ id = "enfeeble", style = "label", lines = 2, -- Enfeeblement Chamber
 		  x = 0.52539, y = 0.29136, w = 0.14551, h = 0.06149, cx = 0.59814, cy = 0.32211, mw = 0.13678,
-		  e = { 0.412109, 0.557617, 0.237305, 0.278320 },
+		  e = { 0.512695, 0.658203, 0.237305, 0.278320 },
 		  src = "ENFEEBLEMENT\nCHAMBER",
 		  text = {
 			deDE = "DIE\nENTKRÄFTUNGSKAMMER",
@@ -6960,7 +6978,7 @@ ns.Maps = {
 		},
 		{ id = "shimmer", style = "label", lines = 2, -- Shimmering Cavern
 		  x = 0.21191, y = 0.51391, w = 0.13086, h = 0.06149, cx = 0.27734, cy = 0.54466, mw = 0.12301,
-		  e = { 0.558594, 0.689453, 0.237305, 0.278320 },
+		  e = { 0.659180, 0.790039, 0.237305, 0.278320 },
 		  src = "SHIMMERING\nCAVERN",
 		  text = {
 			deDE = "DIE SCHIMMERNDE\nHÖHLE",
@@ -6976,7 +6994,7 @@ ns.Maps = {
 		},
 		{ id = "vault", style = "label", lines = 2, -- Vault of Chains
 		  x = 0.78125, y = 0.14202, w = 0.10059, h = 0.06149, cx = 0.83105, cy = 0.17277, mw = 0.09455,
-		  e = { 0.690430, 0.791016, 0.237305, 0.278320 },
+		  e = { 0.791016, 0.891602, 0.237305, 0.278320 },
 		  src = "VAULT OF\nCHAINS",
 		  text = {
 			deDE = "DAS VERLIES\nDER KETTEN",
@@ -7024,7 +7042,7 @@ ns.Maps = {
 		},
 		{ id = "vordanaar", style = "label", lines = 2, -- Vor'danaar Prison
 		  x = 0.70703, y = 0.54612, w = 0.12891, h = 0.06296, cx = 0.77100, cy = 0.57760, mw = 0.12117,
-		  e = { 0.477539, 0.606445, 0.194336, 0.236328 },
+		  e = { 0.837891, 0.966797, 0.194336, 0.236328 },
 		  src = "VOR'DANAAR\nPRISON",
 		  text = {
 			deDE = "DAS\nVOR'DANAARGEFÄNGNIS",
@@ -7324,4 +7342,9 @@ ns.LeatrixKeys = {
 	["4:2048:2052"] = "2974_4", -- Blackmaw Hold / Depths of the Elders
 	["4:3072:2052"] = "2974_5", -- Blackmaw Hold / Depths of the Burrow
 	["4:2048:2736"] = "2974_6", -- Blackmaw Hold / Depths of Forbidden Magic
+	["6:0:0"] = 2981, -- Hyjal Summit / -
+	["6:1024:0"] = "2981_2", -- Hyjal Summit / The Undergrove
+	["6:0:684"] = "2981_3", -- Hyjal Summit / Emerald Antechamber
+	["6:1024:684"] = "2981_4", -- Hyjal Summit / Dreambound Pinnacle
+	["7:0:0"] = 3052, -- The Barrow Deeps / -
 }

@@ -634,7 +634,7 @@
         {"id": "magic", "name": "Depths of Forbidden Magic", "style": "label", "lines": 2, "text_box": [593, 230, 776, 278], "cover_box": [585, 224, 784, 284]}
       ]
     },
-    "dj:HyjalSummitMap": {
+    "2981": {
       "labels": [
         {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [599, 559, 851, 592], "cover_box": [594, 554, 856, 597]},
         {"id": "undergrove", "name": "The Undergrove", "style": "label", "text_box": [600, 180, 729, 199], "cover_box": [592, 174, 737, 205]},
@@ -644,7 +644,7 @@
         {"id": "southern", "name": "Southern Peaks", "style": "label", "area": [16587], "text_box": [85, 537, 210, 550], "cover_box": [77, 531, 218, 556]}
       ]
     },
-    "dj:HyjalSummitUndergroveMap": {
+    "2981_2": {
       "labels": [
         {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [187, 528, 436, 562], "cover_box": [182, 523, 441, 567]},
         {"id": "monolith", "name": "The Sunken Monolith", "style": "label", "text_box": [283, 322, 452, 339], "cover_box": [275, 316, 460, 345]},
@@ -653,16 +653,21 @@
         {"id": "burial", "name": "Burial Chamber", "style": "label", "text_box": [773, 590, 919, 605], "cover_box": [765, 584, 927, 611]}
       ]
     },
-    "dj:HyjalSummitEmeraldAntechamberMap": {
+    "2981_3": {
       "labels": [
         {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [562, 78, 811, 114], "cover_box": [557, 73, 816, 119]},
         {"id": "emerald", "name": "Emerald Antechamber", "style": "label", "text_box": [429, 259, 729, 277], "cover_box": [421, 253, 737, 283]}
       ]
     },
-    "dj:HyjalSummitDreamboundPinnacleMap": {
+    "2981_4": {
       "labels": [
         {"id": "title", "name": "Hyjal Summit", "style": "title", "text_box": [392, 62, 645, 97], "cover_box": [387, 57, 650, 102]},
         {"id": "pinnacle", "name": "Dreambound Pinnacle", "style": "label", "text_box": [59, 434, 327, 452], "cover_box": [51, 428, 335, 458]}
+      ]
+    },
+    "3052": {
+      "labels": [
+        {"id": "title", "name": "The Barrow Deeps", "style": "title", "text_box": [304, 33, 719, 61], "cover_box": [303, 27, 721, 70]}
       ]
     },
     "dj:UpperBlackrockSpireMap": {
