@@ -345,6 +345,8 @@ def pack_pages(groups):
 
 def split_lines(text, loc, want):
     """Split a long translation into `want` (1 or 2) lines like the English label."""
+    if "\n" in text:  # line break chosen by hand (tools/unofficial_names.json)
+        return text.split("\n")
     if want < 2:
         return [text]
     if " " in text:

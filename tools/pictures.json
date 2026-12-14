@@ -198,7 +198,8 @@
    },
    "243": {
     "hash": "f8fe819c5b60c56d",
-    "key": null
+    "key": "dqa:243",
+    "labels": "f8fe819c5b60c56d"
    },
    "248": {
     "hash": "1d96387cd2dc22f3",
@@ -232,11 +233,13 @@
    },
    "255": {
     "hash": "581efab2d1f6d65c",
-    "key": null
+    "key": "dqa:255",
+    "labels": "581efab2d1f6d65c"
    },
    "279": {
     "hash": "6950885b26c54005",
-    "key": null
+    "key": "dqa:279",
+    "labels": "6950885b26c54005"
    },
    "280": {
     "hash": "866b7882a75f9036",
@@ -363,6 +366,21 @@
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
    },
+   "BARROW": {
+    "hash": "3f71b0ef948e841a",
+    "key": "dj:BarrowDeepsMap",
+    "labels": "143123d73fc97020"
+   },
+   "BARROW2": {
+    "hash": "a85b42953e0508f4",
+    "key": "dj:BarrowDeepsVordanaarPrisonMap",
+    "labels": "37de431b19f5cfee"
+   },
+   "BARROW3": {
+    "hash": "8d9beafe05eadbd3",
+    "key": "dj:BarrowDeepsShadowExpanseMap",
+    "labels": "4765edaaecaa89c5"
+   },
    "BLACKMAW1": {
     "hash": "7115eac000490406",
     "key": "2974",
@@ -464,7 +482,7 @@
     "labels": "9f4a93323a4a97e9"
    }
   },
-  "version": "4.12"
+  "version": "4.13"
  },
  "DungeonJournal": {
   "pictures": {
@@ -477,6 +495,21 @@
     "hash": "cc24b12575de0d52",
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
+   },
+   "BarrowDeepsMap": {
+    "hash": "143123d73fc97020",
+    "key": "dj:BarrowDeepsMap",
+    "labels": "143123d73fc97020"
+   },
+   "BarrowDeepsShadowExpanseMap": {
+    "hash": "4765edaaecaa89c5",
+    "key": "dj:BarrowDeepsShadowExpanseMap",
+    "labels": "4765edaaecaa89c5"
+   },
+   "BarrowDeepsVordanaarPrisonMap": {
+    "hash": "37de431b19f5cfee",
+    "key": "dj:BarrowDeepsVordanaarPrisonMap",
+    "labels": "37de431b19f5cfee"
    },
    "BlackmawHoldBurrowMap": {
     "hash": "600b6bc3593edb60",
@@ -593,6 +626,11 @@
     "key": "dj:LowerBlackrockSpire6",
     "labels": "771fde9fc02da6d4"
    },
+   "OnyxiasLairMap": {
+    "hash": "fe70c8fa69a7cb6f",
+    "key": "248",
+    "labels": "a71e776c61ac4b35"
+   },
    "RuinsOfLordaeronMap": {
     "hash": "9cea860fc254eaa1",
     "key": "old:2999",
@@ -639,7 +677,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.8"
+  "version": "3.0.9"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -1954,7 +1992,7 @@
     "labels": "9fa5415866b365d2"
    }
   },
-  "version": "v2.5.4"
+  "version": "v2.6.0"
  },
  "OpenMap": {
   "pictures": {

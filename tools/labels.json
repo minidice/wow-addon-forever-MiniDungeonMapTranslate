@@ -943,6 +943,76 @@
       "labels": [
         {"id": "title", "name": "Dreambound Pinnacle", "style": "title", "text_box": [212, 31, 815, 54], "cover_box": [205, 26, 822, 59]}
       ]
+    },
+    "dj:BarrowDeepsMap": {
+      "labels": [
+        {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [148, 553, 458, 588], "cover_box": [143, 548, 463, 593]},
+        {"id": "hyjal", "name": "Mount Hyjal Entrance", "style": "label", "lines": 2, "text_box": [200, 69, 307, 104], "cover_box": [192, 63, 315, 110]},
+        {"id": "silken", "name": "Silken Hollow", "style": "label", "text_box": [640, 69, 759, 86], "cover_box": [632, 63, 767, 92]},
+        {"id": "fungi", "name": "Fungi Forest", "style": "label", "text_box": [521, 171, 620, 187], "cover_box": [513, 165, 628, 193]},
+        {"id": "lucent", "name": "Lucent Grotto", "style": "label", "text_box": [704, 196, 821, 212], "cover_box": [696, 190, 829, 218]},
+        {"id": "shimmer", "name": "Shimmering Cavern", "style": "label", "text_box": [378, 298, 533, 315], "cover_box": [370, 292, 541, 321]},
+        {"id": "winter", "name": "Winterspring Entrance", "style": "label", "text_box": [237, 431, 420, 447], "cover_box": [229, 425, 428, 453]},
+        {"id": "den", "name": "Blackmaw Den", "style": "label", "text_box": [684, 460, 802, 476], "cover_box": [676, 454, 810, 482]},
+        {"id": "seer", "name": "Lair of the Seer", "src": ["LIAR OF THE SEER"], "style": "label", "text_box": [797, 556, 920, 572], "cover_box": [789, 550, 928, 578]},
+        {"id": "hold", "name": "Blackmaw Hold Entrance", "style": "label", "lines": 2, "text_box": [720, 622, 849, 657], "cover_box": [712, 616, 857, 663]}
+      ]
+    },
+    "dj:BarrowDeepsVordanaarPrisonMap": {
+      "labels": [
+        {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [584, 60, 888, 95], "cover_box": [579, 55, 893, 100]},
+        {"id": "enfeeble", "name": "Enfeeblement Chamber", "src": ["EFEEBLEMENT CHAMBER"], "style": "label", "text_box": [299, 112, 443, 127], "cover_box": [291, 106, 451, 133]},
+        {"id": "sayllase", "name": "Sayllase's Condolences", "style": "label", "text_box": [390, 267, 506, 279], "cover_box": [382, 261, 514, 285]},
+        {"id": "sailas", "name": "Sai'las' Torment", "style": "label", "text_box": [601, 290, 681, 302], "cover_box": [593, 284, 689, 308]},
+        {"id": "betrayer", "name": "Betrayer's Cell", "style": "label", "text_box": [482, 332, 581, 347], "cover_box": [474, 326, 589, 353]},
+        {"id": "faldras", "name": "Faldras' Reflection", "style": "label", "text_box": [605, 456, 699, 468], "cover_box": [597, 450, 707, 474]},
+        {"id": "felina", "name": "Felina Madness", "style": "label", "text_box": [393, 474, 468, 486], "cover_box": [385, 468, 476, 492]},
+        {"id": "desire", "name": "Prison of Desire", "style": "label", "text_box": [376, 619, 483, 635], "cover_box": [368, 613, 491, 641]},
+        {"id": "vordanaar", "name": "Vor'danaar Prison", "style": "label", "text_box": [80, 487, 317, 511], "cover_box": [72, 481, 325, 517]}
+      ]
+    },
+    "dj:BarrowDeepsShadowExpanseMap": {
+      "labels": [
+        {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [342, 49, 645, 84], "cover_box": [337, 44, 650, 89]},
+        {"id": "vault", "name": "Vault of Chains", "style": "label", "lines": 2, "text_box": [566, 154, 621, 183], "cover_box": [558, 148, 629, 189]},
+        {"id": "raven", "name": "Seat of the Raven", "style": "label", "lines": 2, "text_box": [383, 375, 453, 406], "cover_box": [375, 369, 461, 412]},
+        {"id": "shadow", "name": "The Shadow Expanse", "style": "label", "lines": 2, "text_box": [646, 371, 792, 421], "cover_box": [638, 365, 800, 427]}
+      ]
+    },
+    "dqa:243": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Depths", "style": "title", "text_box": [128, 41, 470, 65], "cover_box": [123, 36, 475, 70]},
+        {"id": "summoners", "name": "Summoners' Tomb", "style": "label", "lines": 2, "text_box": [477, 104, 555, 127], "cover_box": [469, 98, 563, 133]},
+        {"id": "lyceum", "name": "The Lyceum", "style": "label", "lines": 2, "text_box": [643, 67, 691, 89], "cover_box": [635, 61, 699, 95]},
+        {"id": "imperial", "name": "The Imperial Seat", "style": "label", "lines": 2, "text_box": [858, 124, 941, 149], "cover_box": [850, 118, 949, 155]},
+        {"id": "mold", "name": "Mold Foundry", "style": "label", "lines": 2, "text_box": [397, 219, 452, 243], "cover_box": [389, 213, 460, 249]},
+        {"id": "molten", "name": "Molten Core", "style": "label", "text_box": [665, 204, 747, 216], "cover_box": [657, 198, 755, 222]},
+        {"id": "chamber", "name": "Chamber of Enchantment", "style": "label", "text_box": [540, 252, 630, 287], "cover_box": [532, 246, 638, 293]},
+        {"id": "guzzler", "name": "The Grim Guzzler", "style": "label", "lines": 2, "text_box": [414, 354, 500, 377], "cover_box": [406, 348, 508, 383]},
+        {"id": "shadowforge", "name": "Shadowforge City", "style": "label", "lines": 2, "text_box": [559, 343, 649, 366], "cover_box": [551, 337, 657, 372]},
+        {"id": "domicile", "name": "The Domicile", "style": "label", "lines": 2, "text_box": [497, 483, 554, 506], "cover_box": [489, 477, 562, 512]},
+        {"id": "west", "name": "West Garrison", "style": "label", "lines": 2, "text_box": [275, 513, 335, 538], "cover_box": [267, 507, 343, 544]},
+        {"id": "ring", "name": "Ring of the Law", "style": "label", "text_box": [510, 532, 553, 567], "cover_box": [502, 526, 561, 573]},
+        {"id": "shrine", "name": "Shrine of Thaurissan", "style": "label", "text_box": [584, 582, 657, 607], "cover_box": [576, 576, 665, 613]},
+        {"id": "east", "name": "East Garrison", "style": "label", "lines": 2, "text_box": [344, 612, 406, 636], "cover_box": [336, 606, 414, 642]}
+      ]
+    },
+    "dqa:255": {
+      "labels": [
+        {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [380, 25, 750, 49], "cover_box": [375, 20, 755, 54]},
+        {"id": "binding", "name": "Hall of Binding", "style": "label", "lines": 2, "text_box": [256, 119, 285, 142], "cover_box": [238, 113, 291, 148]},
+        {"id": "rookery", "name": "The Rookery", "style": "label", "text_box": [295, 249, 372, 262], "cover_box": [287, 243, 380, 268]},
+        {"id": "battle", "name": "Chamber of Battle", "style": "label", "lines": 2, "text_box": [543, 333, 617, 356], "cover_box": [535, 327, 625, 362]}
+      ]
+    },
+    "dqa:279": {
+      "labels": [
+        {"id": "title", "name": "Wailing Caverns", "style": "title", "text_box": [555, 55, 873, 80], "cover_box": [550, 50, 878, 85]},
+        {"id": "dreamer", "name": "Dreamer's Rock", "style": "label", "text_box": [296, 43, 394, 56], "cover_box": [288, 37, 402, 62]},
+        {"id": "pit", "name": "Pit of Fangs", "style": "label", "lines": 2, "text_box": [84, 109, 126, 135], "cover_box": [76, 103, 134, 141]},
+        {"id": "screaming", "name": "Screaming Gully", "style": "label", "lines": 2, "text_box": [473, 196, 543, 222], "cover_box": [465, 190, 551, 228]},
+        {"id": "crag", "name": "Crag of the Everliving", "style": "label", "lines": 2, "text_box": [651, 455, 724, 478], "cover_box": [643, 449, 732, 484]}
+      ]
     }
   }
 }

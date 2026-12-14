@@ -463,14 +463,17 @@ local function dqaShows(text)
 end
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\248_1")
 assert(dqaShows(onyxia), "DQA: its copy of the Onyxia's Lair map translated")
--- ... but not a copy whose names are elsewhere than on our labels' picture
 for n, key in pairs({ HYJAL = 2981, HYJAL2 = "2981_2", HYJAL3 = "2981_3", HYJAL4 = "2981_4" }) do -- raid maps (4.12)
 	dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\" .. n .. "_1")
 	assert(dqaShows(ns.Maps[key][2].text.koKR), "DQA " .. n)
 end
+-- a copy whose names are elsewhere than on the shared labels' picture has its own labels
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\243_1")
-assert(not dqaShows(onyxia) and not dqaLabelShown() and #(dCanvas.fonts or {}) > 0, "DQA: Blackrock Depths copy left alone")
-for _, f in ipairs(dCanvas.fonts) do assert(not f.shown, "DQA 243: nothing shown") end
+assert(not dqaShows(onyxia) and dqaShows(ns.Maps["dqa:243"][1].text.koKR), "DQA: Blackrock Depths copy has its own labels")
+for n, key in pairs({ ["226"] = 226, ["255"] = "dqa:255", ["279"] = "dqa:279", BARROW = "dj:BarrowDeepsMap", BARROW2 = "dj:BarrowDeepsVordanaarPrisonMap", BARROW3 = "dj:BarrowDeepsShadowExpanseMap" }) do
+	dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\" .. n .. "_1")
+	assert(dqaShows(ns.Maps[key][2].text.koKR), "DQA " .. n)
+end
 -- zoom follows
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\THANES_1")
 dCanvas:SetSize(2004, 1336); dCanvas.scripts.OnSizeChanged(dCanvas)
@@ -537,10 +540,12 @@ for i = 2, 6 do
 	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. i][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. i)
 end
 -- Hyjal Summit raid (3.0.8): the same pictures as Leatrix 1.60.42
-for n, key in pairs({ HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4" }) do
+for n, key in pairs({ BarrowDeepsMap = "dj:BarrowDeepsMap", BarrowDeepsVordanaarPrisonMap = "dj:BarrowDeepsVordanaarPrisonMap", BarrowDeepsShadowExpanseMap = "dj:BarrowDeepsShadowExpanseMap", HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4" }) do
 	djRender(DJ .. n)
 	assert(djShown(ns.Maps[key][2].text.koKR), "DungeonJournal " .. n)
 end
+djRender(DJ .. "OnyxiasLairMap") -- 3.0.9
+assert(djShown(ns.Maps[248][1].text.koKR), "DungeonJournal OnyxiasLairMap")
 djRender(DJ .. "UpperBlackrockSpireMap")
 -- zoom
 djHolder:SetSize(1800, 1200); djHolder.scripts.OnSizeChanged(djHolder)

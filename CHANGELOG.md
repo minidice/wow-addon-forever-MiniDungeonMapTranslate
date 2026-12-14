@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.5 (2026-12-14)
+
+- New: The Barrow Deeps raid maps (three floors) of Dungeon Quest Atlas 4.13 and DungeonJournal 3.0.9, and DungeonJournal's Onyxia's Lair map.
+- Dungeon Quest Atlas 4.13 now draws its own English images for every classic dungeon, on every client: their place names are translated too, with their own labels for Blackrock Depths, Blackrock Spire and Wailing Caverns.
+- Checked with NeedRoll v2.6.0 and the current versions of the other map addons.
+
+### 한국어
+
+- 추가: Dungeon Quest Atlas 4.13과 DungeonJournal 3.0.9의 지하굴 공격대 지도(3개 층), DungeonJournal의 오닉시아의 둥지 지도.
+- Dungeon Quest Atlas 4.13은 이제 모든 클라이언트에서 클래식 던전을 자체 영문 그림으로 그림: 이 지도들의 지명도 번역(검은바위 나락, 검은바위 첨탑, 통곡의 동굴은 전용 라벨).
+- NeedRoll v2.6.0과 다른 지도 애드온의 최신 버전에서 확인.
+
 ## 1.2.4 (2026-12-13)
 
 - New: Leatrix Maps 1.60.42's raid maps: Hyjal Summit (four floors) and The Barrow Deeps (Leatrix Maps' temporary map, only its title has a name to translate).

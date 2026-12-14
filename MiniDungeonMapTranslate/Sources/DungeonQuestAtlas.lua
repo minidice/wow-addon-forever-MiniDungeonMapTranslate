@@ -1,14 +1,14 @@
--- Source: Dungeon Quest Atlas (4.12) dungeon maps.
--- Its classic dungeons use the client's own (already translated) Blizzard map textures; the new WoW Forever
--- dungeons, drawn by Santiago Reyes, have English names. Where the client has no tile (and always for Onyxia's
--- Lair, 4.11, which names none) it draws its own English copy of the game map, Art\Maps\<map ID>_1..12.
+-- Source: Dungeon Quest Atlas (4.13) dungeon maps.
+-- The new WoW Forever dungeons and raids, drawn by Santiago Reyes, have English names. Classic dungeons are its own
+-- English copies of the game maps, Art\Maps\<map ID>_1..12, on every client since 4.13 (before, the client's own
+-- translated textures, and these copies only where the client had none).
 -- Each map view ("plan", UI/DungeonMap.lua CreatePlan) is:
 --   viewport (clips; field padMain = "PAD_NEXT_FLOOR") > canvas (the whole 1002 x 668 picture)
 --   canvas has 12 BACKGROUND tile textures, the first created first; pins are child frames.
 -- Plans are created lazily (world map overlay, main window, raid panel, the small map kept on screen), so we
 -- look for them while those windows are open and hook the first tile's SetTexture:
 --   "...\DungeonQuestAtlas\Art\Maps\ALCAZ_1" -> PICTURES.ALCAZ; "...\Art\Maps\248_1" -> ns.GameMapKey(248);
---   anything else (the client's tiles) -> no labels.
+--   anything else (the client's tiles, up to 4.12) -> no labels.
 
 local _, ns = ...
 
@@ -24,15 +24,13 @@ local ticker
 -- (tools/check_pictures.py, 2026-12-12; before, DQA had its own versions with "dqa:<KEY>" labels)
 local PICTURES = {
 	ALCAZ = 2994, ALCAZ2 = "2994_2",
+	BARROW = "dj:BarrowDeepsMap", BARROW2 = "dj:BarrowDeepsVordanaarPrisonMap", BARROW3 = "dj:BarrowDeepsShadowExpanseMap", -- DungeonJournal's
 	BLACKMAW1 = 2974, BLACKMAW2 = "2974_2", BLACKMAW3 = "2974_3", BLACKMAW4 = "2974_4", BLACKMAW5 = "2974_5",
 	BLACKMAW6 = "2974_6",
 	DALARAN1 = "2959_2", DALARAN2 = 2959, DROWNED = 2970, DROWNED2 = "2970_2",
 	HYJAL = 2981, HYJAL2 = "2981_2", HYJAL3 = "2981_3", HYJAL4 = "2981_4",
 	EXCAVATION = 2998, KROLDOK = 3039, LORDAERON = 2999, SHAPERS = 3001, SHAPERS2 = "3001_2", THANES = 3065,
 }
-
--- its copies of game maps whose names are not where our labels are (243, 255: Leatrix moved them; 279: room names)
-local NOT_SAME = { [243] = true, [255] = true, [279] = true }
 
 -- "Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\ALCAZ_1" -> 2994, "...\\248_1" -> 248; game textures -> nil
 local function MapKey(texture)
@@ -41,7 +39,11 @@ local function MapKey(texture)
 	local key = s:match("\\dungeonquestatlas\\art\\maps\\(%w+)_1$")
 	if not key then return nil end
 	local id = tonumber(key)
-	if id then return not NOT_SAME[id] and ns.GameMapKey(id) or nil end
+	if id then
+		-- copies whose names are not where the shared labels are (243, 255, 279) have their own
+		local own = "dqa:" .. id
+		return ns.Maps and ns.Maps[own] and own or ns.GameMapKey(id)
+	end
 	return PICTURES[key:upper()]
 end
 
