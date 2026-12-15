@@ -1,4 +1,4 @@
--- Source: Dungeon Quest Atlas (4.13) dungeon maps.
+-- Source: Dungeon Quest Atlas (4.14) dungeon maps.
 -- The new WoW Forever dungeons and raids, drawn by Santiago Reyes, have English names. Classic dungeons are its own
 -- English copies of the game maps, Art\Maps\<map ID>_1..12, on every client since 4.13 (before, the client's own
 -- translated textures, and these copies only where the client had none).
@@ -24,7 +24,7 @@ local ticker
 -- (tools/check_pictures.py, 2026-12-12; before, DQA had its own versions with "dqa:<KEY>" labels)
 local PICTURES = {
 	ALCAZ = 2994, ALCAZ2 = "2994_2",
-	BARROW = "dj:BarrowDeepsMap", BARROW2 = "dj:BarrowDeepsVordanaarPrisonMap", BARROW3 = "dj:BarrowDeepsShadowExpanseMap", -- DungeonJournal's
+	BARROW = 3052, BARROW2 = "3052_2", BARROW3 = "3052_3", -- also DungeonJournal's (Leatrix 1.60.43)
 	BLACKMAW1 = 2974, BLACKMAW2 = "2974_2", BLACKMAW3 = "2974_3", BLACKMAW4 = "2974_4", BLACKMAW5 = "2974_5",
 	BLACKMAW6 = "2974_6",
 	DALARAN1 = "2959_2", DALARAN2 = 2959, DROWNED = 2970, DROWNED2 = "2970_2",

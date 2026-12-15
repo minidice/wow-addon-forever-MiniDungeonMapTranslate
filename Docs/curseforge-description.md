@@ -1,4 +1,4 @@
-# CurseForge page text (MiniDungeonMapTranslate 1.2.5)
+# CurseForge page text (MiniDungeonMapTranslate 1.2.6)
 
 Paste the part between the lines into the CurseForge description (Markdown).
 Summary field (short description): Translates the English place names on WoW: Forever dungeon maps from Leatrix Maps, Dungeon Quest Atlas, DungeonJournal, Beester's Dungeon Maps, Forever Dungeon Routes, NeedRoll and OpenMap into your game language.

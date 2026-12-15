@@ -634,7 +634,7 @@ def main():
     if used_unofficial:
         print("UNOFFICIAL (temporary) names in use, from tools/unofficial_names.json:")
         for loc, en, t in sorted(set(used_unofficial)):
-            print(f"  {loc}  {en} -> {t}")
+            print(f"  {loc}  {en} -> {t}".replace(chr(10), " / "))
     for loc in sorted(missing):
         names = sorted(set(missing[loc]))
         print(f"no translation, English kept: {loc} {len(names)}" + (f": {', '.join(names)}" if loc == "koKR" else ""))

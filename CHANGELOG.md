@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.6 (2026-12-15)
+
+- Leatrix Maps 1.60.43: The Barrow Deeps now has three drawn floors instead of the temporary map, all translated. Leatrix Maps' maps are also found when it changes the size of its picture files.
+- DungeonJournal 3.0.10: the new Lower Blackrock Spire floors (Entrance and Urok) are translated.
+- Checked with Dungeon Quest Atlas 4.14, Forever Dungeon Routes 1.7.1, OpenMap v0.8.19 and the current versions of the other map addons.
+
+### 한국어
+
+- Leatrix Maps 1.60.43: 지하굴이 임시 지도에서 그려진 지도 3개 층으로 바뀌어 모두 번역. Leatrix Maps가 그림 파일 크기를 바꿔도 지도를 알아봄.
+- DungeonJournal 3.0.10: 검은바위 첨탑 하층의 새 층(입구, 우로크) 번역.
+- Dungeon Quest Atlas 4.14, Forever Dungeon Routes 1.7.1, OpenMap v0.8.19와 다른 지도 애드온의 최신 버전에서 확인.
+
 ## 1.2.5 (2026-12-14)
 
 - New: The Barrow Deeps raid maps (three floors) of Dungeon Quest Atlas 4.13 and DungeonJournal 3.0.9, and DungeonJournal's Onyxia's Lair map.

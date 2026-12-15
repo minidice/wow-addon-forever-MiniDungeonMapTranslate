@@ -955,5 +955,27 @@
   "y": 0,
   "h": 683,
   "key": "7:0:0"
+ },
+ {
+  "instance": 3052,
+  "dungeon": "The Barrow Deeps",
+  "map": "3052_2",
+  "level": "Vor'danar Prison",
+  "art": "7",
+  "x": 1024,
+  "y": 0,
+  "h": 683,
+  "key": "7:1024:0"
+ },
+ {
+  "instance": 3052,
+  "dungeon": "The Barrow Deeps",
+  "map": "3052_3",
+  "level": "The Shadow Expanse",
+  "art": "7",
+  "x": 0,
+  "y": 684,
+  "h": 683,
+  "key": "7:0:684"
  }
 ]

@@ -665,11 +665,6 @@
         {"id": "pinnacle", "name": "Dreambound Pinnacle", "style": "label", "text_box": [59, 434, 327, 452], "cover_box": [51, 428, 335, 458]}
       ]
     },
-    "3052": {
-      "labels": [
-        {"id": "title", "name": "The Barrow Deeps", "style": "title", "text_box": [304, 33, 719, 61], "cover_box": [303, 27, 721, 70]}
-      ]
-    },
     "dj:UpperBlackrockSpireMap": {
       "labels": [
         {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [504, 120, 862, 153], "cover_box": [499, 115, 867, 158]},
@@ -700,7 +695,7 @@
         {"id": "atalbyzal", "name": "Atal'Byzal", "style": "label", "text_box": [694, 296, 804, 315], "cover_box": [686, 290, 812, 321]}
       ]
     },
-    "dj:LowerBlackrockSpire2": {
+    "dj:LowerBlackrockSpireEntrance": {
       "labels": [
         {"id": "title", "name": "Blackrock Spire", "style": "title", "text_box": [379, 26, 686, 49], "cover_box": [374, 21, 691, 54]},
         {"id": "mokdoom", "name": "Mok'Doom", "style": "label", "text_box": [355, 344, 424, 356], "cover_box": [347, 338, 432, 362]},
@@ -720,6 +715,12 @@
         {"id": "hordemar", "name": "Hordemar City", "style": "label", "text_box": [452, 285, 546, 297], "cover_box": [444, 279, 554, 303]},
         {"id": "tazzalor", "name": "Tazz'Alor", "src": ["TAZZ'ALAOR"], "style": "label", "text_box": [576, 384, 647, 395], "cover_box": [568, 378, 655, 401]},
         {"id": "skitterweb", "name": "Skitterweb Tunnels", "style": "label", "lines": 2, "text_box": [596, 491, 661, 512], "cover_box": [588, 485, 669, 518]}
+      ]
+    },
+    "dj:LowerBlackrockSpireUrok": {
+      "labels": [
+        {"id": "title", "name": "Lower Blackrock Spire", "style": "title", "text_box": [316, 26, 744, 49], "cover_box": [311, 21, 749, 54]},
+        {"id": "skitterweb", "name": "Skitterweb Tunnels", "style": "label", "lines": 2, "text_box": [472, 402, 539, 422], "cover_box": [464, 396, 547, 428]}
       ]
     },
     "dj:LowerBlackrockSpire5": {
@@ -944,7 +945,7 @@
         {"id": "title", "name": "Dreambound Pinnacle", "style": "title", "text_box": [212, 31, 815, 54], "cover_box": [205, 26, 822, 59]}
       ]
     },
-    "dj:BarrowDeepsMap": {
+    "3052": {
       "labels": [
         {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [148, 553, 458, 588], "cover_box": [143, 548, 463, 593]},
         {"id": "hyjal", "name": "Mount Hyjal Entrance", "style": "label", "lines": 2, "text_box": [200, 69, 307, 104], "cover_box": [192, 63, 315, 110]},
@@ -958,7 +959,7 @@
         {"id": "hold", "name": "Blackmaw Hold Entrance", "style": "label", "lines": 2, "text_box": [720, 622, 849, 657], "cover_box": [712, 616, 857, 663]}
       ]
     },
-    "dj:BarrowDeepsVordanaarPrisonMap": {
+    "3052_2": {
       "labels": [
         {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [584, 60, 888, 95], "cover_box": [579, 55, 893, 100]},
         {"id": "enfeeble", "name": "Enfeeblement Chamber", "src": ["EFEEBLEMENT CHAMBER"], "style": "label", "text_box": [299, 112, 443, 127], "cover_box": [291, 106, 451, 133]},
@@ -971,7 +972,7 @@
         {"id": "vordanaar", "name": "Vor'danaar Prison", "style": "label", "text_box": [80, 487, 317, 511], "cover_box": [72, 481, 325, 517]}
       ]
     },
-    "dj:BarrowDeepsShadowExpanseMap": {
+    "3052_3": {
       "labels": [
         {"id": "title", "name": "The Barrow Deeps", "src": ["BARROW DEEPS"], "style": "title", "text_box": [342, 49, 645, 84], "cover_box": [337, 44, 650, 89]},
         {"id": "vault", "name": "Vault of Chains", "style": "label", "lines": 2, "text_box": [566, 154, 621, 183], "cover_box": [558, 148, 629, 189]},

@@ -291,8 +291,10 @@ canvas.art:SetTexCoord((1024 + 0.5) / 2048, (2048 - 0.5) / 2048, 0.5 / 2048, (68
 assert(mainFont(ns.Maps["3001_2"][2].text.koKR), "Leatrix Art5 key (2048 wide): Prismatic Talus")
 canvas.art:SetTexCoord(0.5 / 2048, (1024 - 0.5) / 2048, 0.5 / 2048, (683 - 0.5) / 2048)
 assert(mainFont(ns.Maps["2970_2"][2].text.koKR), "Leatrix Art5 0,0: Atal'Byzal (the DungeonJournal picture's labels)")
--- Leatrix 1.60.42's raids: Hyjal Summit (Art6, 2048 x 2048) and the temporary Barrow Deeps map (Art7, 1024 x 1024)
-for _, f in ipairs({ { 6, 2048, 0, 0, 2981 }, { 6, 2048, 1024, 0, "2981_2" }, { 6, 2048, 0, 684, "2981_3" }, { 6, 2048, 1024, 684, "2981_4" }, { 7, 1024, 0, 0, 3052 } }) do
+-- Leatrix 1.60.42's raids: Hyjal Summit (Art6, 2048 x 2048); 1.60.43: Barrow Deeps (Art7, now 2048 x 2048).
+-- The file size comes from the slice width: Art7 at 1024 x 1024 (1.60.42) still gives its key
+for _, f in ipairs({ { 6, 2048, 0, 0, 2981 }, { 6, 2048, 1024, 0, "2981_2" }, { 6, 2048, 0, 684, "2981_3" }, { 6, 2048, 1024, 684, "2981_4" },
+	{ 7, 2048, 0, 0, 3052 }, { 7, 2048, 1024, 0, "3052_2" }, { 7, 2048, 0, 684, "3052_3" }, { 7, 1024, 0, 0, 3052 } }) do
 	local size, x, y, labels = f[2], f[3], f[4], ns.Maps[f[5]]
 	canvas.art:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art" .. f[1])
 	canvas.art:SetTexCoord((x + 0.5) / size, (x + 1024 - 0.5) / size, (y + 0.5) / size, (y + 683 - 0.5) / size)
@@ -470,7 +472,7 @@ end
 -- a copy whose names are elsewhere than on the shared labels' picture has its own labels
 dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\243_1")
 assert(not dqaShows(onyxia) and dqaShows(ns.Maps["dqa:243"][1].text.koKR), "DQA: Blackrock Depths copy has its own labels")
-for n, key in pairs({ ["226"] = 226, ["255"] = "dqa:255", ["279"] = "dqa:279", BARROW = "dj:BarrowDeepsMap", BARROW2 = "dj:BarrowDeepsVordanaarPrisonMap", BARROW3 = "dj:BarrowDeepsShadowExpanseMap" }) do
+for n, key in pairs({ ["226"] = 226, ["255"] = "dqa:255", ["279"] = "dqa:279", BARROW = 3052, BARROW2 = "3052_2", BARROW3 = "3052_3" }) do
 	dTile:SetTexture("Interface\\AddOns\\DungeonQuestAtlas\\Art\\Maps\\" .. n .. "_1")
 	assert(dqaShows(ns.Maps[key][2].text.koKR), "DQA " .. n)
 end
@@ -533,14 +535,12 @@ assert(djShown(ns.Maps["2970_2"][2].text.koKR), "DungeonJournal DrownedCityAtalB
 djRender(DJ .. "BlackmawHoldGroveMap")
 for _, l in ipairs(ns.Maps["old:2974"]) do assert(djShown(l.text.koKR), "DungeonJournal Blackmaw Hold: " .. l.id) end
 -- Lower Blackrock Spire (3.0.3): its own English pictures
-djRender(DJ .. "Maps\\LowerBlackrockSpire1")
-assert(djShown(ns.Maps[253][1].text.koKR), "DungeonJournal LowerBlackrockSpire1 -> 253")
-for i = 2, 6 do
-	djRender(DJ .. "Maps\\LowerBlackrockSpire" .. i)
-	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. i][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. i)
+for _, n in ipairs({ "Entrance", "3", "4", "Urok", "5", "6" }) do -- 3.0.10: Entrance (was 1 and 2), Urok new
+	djRender(DJ .. "Maps\\LowerBlackrockSpire" .. n)
+	assert(djShown(ns.Maps["dj:LowerBlackrockSpire" .. n][2].text.koKR), "DungeonJournal LowerBlackrockSpire" .. n)
 end
 -- Hyjal Summit raid (3.0.8): the same pictures as Leatrix 1.60.42
-for n, key in pairs({ BarrowDeepsMap = "dj:BarrowDeepsMap", BarrowDeepsVordanaarPrisonMap = "dj:BarrowDeepsVordanaarPrisonMap", BarrowDeepsShadowExpanseMap = "dj:BarrowDeepsShadowExpanseMap", HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4" }) do
+for n, key in pairs({ BarrowDeepsMap = 3052, BarrowDeepsVordanaarPrisonMap = "3052_2", BarrowDeepsShadowExpanseMap = "3052_3", HyjalSummitMap = 2981, HyjalSummitUndergroveMap = "2981_2", HyjalSummitEmeraldAntechamberMap = "2981_3", HyjalSummitDreamboundPinnacleMap = "2981_4" }) do
 	djRender(DJ .. n)
 	assert(djShown(ns.Maps[key][2].text.koKR), "DungeonJournal " .. n)
 end

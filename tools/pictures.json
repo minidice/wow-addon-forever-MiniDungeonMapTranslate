@@ -368,18 +368,18 @@
    },
    "BARROW": {
     "hash": "3f71b0ef948e841a",
-    "key": "dj:BarrowDeepsMap",
-    "labels": "143123d73fc97020"
+    "key": "3052",
+    "labels": "53e7fd91faab9652"
    },
    "BARROW2": {
     "hash": "a85b42953e0508f4",
-    "key": "dj:BarrowDeepsVordanaarPrisonMap",
-    "labels": "37de431b19f5cfee"
+    "key": "3052_2",
+    "labels": "09aec7acae7a05d3"
    },
    "BARROW3": {
     "hash": "8d9beafe05eadbd3",
-    "key": "dj:BarrowDeepsShadowExpanseMap",
-    "labels": "4765edaaecaa89c5"
+    "key": "3052_3",
+    "labels": "7f4165274d5a19f1"
    },
    "BLACKMAW1": {
     "hash": "7115eac000490406",
@@ -482,7 +482,7 @@
     "labels": "9f4a93323a4a97e9"
    }
   },
-  "version": "4.13"
+  "version": "4.14"
  },
  "DungeonJournal": {
   "pictures": {
@@ -498,18 +498,18 @@
    },
    "BarrowDeepsMap": {
     "hash": "143123d73fc97020",
-    "key": "dj:BarrowDeepsMap",
-    "labels": "143123d73fc97020"
+    "key": "3052",
+    "labels": "53e7fd91faab9652"
    },
    "BarrowDeepsShadowExpanseMap": {
     "hash": "4765edaaecaa89c5",
-    "key": "dj:BarrowDeepsShadowExpanseMap",
-    "labels": "4765edaaecaa89c5"
+    "key": "3052_3",
+    "labels": "7f4165274d5a19f1"
    },
    "BarrowDeepsVordanaarPrisonMap": {
     "hash": "37de431b19f5cfee",
-    "key": "dj:BarrowDeepsVordanaarPrisonMap",
-    "labels": "37de431b19f5cfee"
+    "key": "3052_2",
+    "labels": "09aec7acae7a05d3"
    },
    "BlackmawHoldBurrowMap": {
     "hash": "600b6bc3593edb60",
@@ -596,16 +596,6 @@
     "key": "3039",
     "labels": "5c64f5354143f4b8"
    },
-   "LowerBlackrockSpire1": {
-    "hash": "2d0e2ec142f2c33f",
-    "key": "253",
-    "labels": "55c7b024fb0ca6f7"
-   },
-   "LowerBlackrockSpire2": {
-    "hash": "7295084581873e86",
-    "key": "dj:LowerBlackrockSpire2",
-    "labels": "7295084581873e86"
-   },
    "LowerBlackrockSpire3": {
     "hash": "710807e1a2a7d1ad",
     "key": "dj:LowerBlackrockSpire3",
@@ -625,6 +615,16 @@
     "hash": "771fde9fc02da6d4",
     "key": "dj:LowerBlackrockSpire6",
     "labels": "771fde9fc02da6d4"
+   },
+   "LowerBlackrockSpireEntrance": {
+    "hash": "463bf3f520224c23",
+    "key": "dj:LowerBlackrockSpireEntrance",
+    "labels": "463bf3f520224c23"
+   },
+   "LowerBlackrockSpireUrok": {
+    "hash": "a938a0d9703795f1",
+    "key": "dj:LowerBlackrockSpireUrok",
+    "labels": "a938a0d9703795f1"
    },
    "OnyxiasLairMap": {
     "hash": "fe70c8fa69a7cb6f",
@@ -677,7 +677,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.9"
+  "version": "3.0.10"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -1137,7 +1137,7 @@
     "labels": "4cfe41f8094bf4f7"
    }
   },
-  "version": "1.7.0"
+  "version": "1.7.1"
  },
  "Leatrix Maps": {
   "pictures": {
@@ -1507,9 +1507,19 @@
     "labels": "d7dfffcc7d7a5a6e"
    },
    "3052 7:0:0": {
-    "hash": "32a992637d8ad3bc",
+    "hash": "53e7fd91faab9652",
     "key": "3052",
-    "labels": "32a992637d8ad3bc"
+    "labels": "53e7fd91faab9652"
+   },
+   "3052_2 7:1024:0": {
+    "hash": "09aec7acae7a05d3",
+    "key": "3052_2",
+    "labels": "09aec7acae7a05d3"
+   },
+   "3052_3 7:0:684": {
+    "hash": "7f4165274d5a19f1",
+    "key": "3052_3",
+    "labels": "7f4165274d5a19f1"
    },
    "306 :0:0": {
     "hash": "4d30c50042986278",
@@ -1577,7 +1587,7 @@
     "labels": "d61388f317151e8e"
    }
   },
-  "version": "1.60.42"
+  "version": "1.60.43"
  },
  "NeedRoll": {
   "pictures": {
@@ -2387,6 +2397,6 @@
     "labels": "b70db91c91dffd2b"
    }
   },
-  "version": "v0.8.18"
+  "version": "v0.8.19"
  }
 }
