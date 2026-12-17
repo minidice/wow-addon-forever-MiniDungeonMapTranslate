@@ -14,7 +14,7 @@
    "blackmaw1": {
     "hash": "11c9753ffd95fc2e",
     "key": "old:2974",
-    "labels": "4cdfe3263fdc7adc"
+    "labels": "553fa8004d2133cb"
    },
    "blackmaw2": {
     "hash": "be39f9979c120ab2",
@@ -44,7 +44,7 @@
    "dal1": {
     "hash": "7928b434a9fbf566",
     "key": "old:2959",
-    "labels": "af6ec70730b3e5f4"
+    "labels": "48bfe900cc66cd09"
    },
    "dal2": {
     "hash": "30b25bdf0c211375",
@@ -84,7 +84,7 @@
    "shaper1": {
     "hash": "442651f5a86e4063",
     "key": "old:3001",
-    "labels": "4cfe41f8094bf4f7"
+    "labels": "546290f0c7253994"
    },
    "st2": {
     "hash": "f7f8a6a51b60dac2",
@@ -482,117 +482,117 @@
     "labels": "9f4a93323a4a97e9"
    }
   },
-  "version": "4.14"
+  "version": "4.16"
  },
  "DungeonJournal": {
   "pictures": {
    "AlcazPrisonMap": {
-    "hash": "8481104cdbedb7e0",
+    "hash": "85ef63679966bf5c",
     "key": "2994",
     "labels": "9a2c51c8fd85024e"
    },
    "AlcazPrisonMap2": {
-    "hash": "cc24b12575de0d52",
+    "hash": "67cfbff5b7fad9c2",
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
    },
    "BarrowDeepsMap": {
-    "hash": "143123d73fc97020",
+    "hash": "653e245a9a09c62c",
     "key": "3052",
     "labels": "53e7fd91faab9652"
    },
    "BarrowDeepsShadowExpanseMap": {
-    "hash": "4765edaaecaa89c5",
+    "hash": "f6d7ae336abf9ce5",
     "key": "3052_3",
     "labels": "7f4165274d5a19f1"
    },
    "BarrowDeepsVordanaarPrisonMap": {
-    "hash": "37de431b19f5cfee",
+    "hash": "5075bab4981ba787",
     "key": "3052_2",
     "labels": "09aec7acae7a05d3"
    },
    "BlackmawHoldBurrowMap": {
-    "hash": "600b6bc3593edb60",
+    "hash": "a47c53d74e1fb44a",
     "key": "2974_5",
     "labels": "75467b906241fd15"
    },
    "BlackmawHoldEldersMap": {
-    "hash": "229e36a66c3ca4fa",
+    "hash": "75d8cbc2fa523541",
     "key": "2974_4",
     "labels": "81c0ec875d37d6d1"
    },
    "BlackmawHoldFallenGroveMap": {
-    "hash": "bcc431c656020b1e",
+    "hash": "803f2c48e2408fd5",
     "key": "2974_3",
     "labels": "d063bf82e18ef301"
    },
    "BlackmawHoldFesteringGrottoMap": {
-    "hash": "9d27c301b1ea25f9",
+    "hash": "5d2daf0b0c777445",
     "key": "2974_2",
     "labels": "aeae60fa9e7150ba"
    },
    "BlackmawHoldForbiddenMagicMap": {
-    "hash": "cf4d5d3bc0dba80a",
+    "hash": "0f94341a773b07ee",
     "key": "2974_6",
     "labels": "0abdc38328f88bd3"
    },
    "BlackmawHoldGroveMap": {
-    "hash": "4cdfe3263fdc7adc",
+    "hash": "553fa8004d2133cb",
     "key": "old:2974",
-    "labels": "4cdfe3263fdc7adc"
+    "labels": "553fa8004d2133cb"
    },
    "DalaranCityMap": {
-    "hash": "af6ec70730b3e5f4",
+    "hash": "48bfe900cc66cd09",
     "key": "old:2959",
-    "labels": "af6ec70730b3e5f4"
+    "labels": "48bfe900cc66cd09"
    },
    "DalaranUnderbellyMap": {
-    "hash": "e1f268bd9789fc49",
+    "hash": "7259ec4959dacda2",
     "key": "2959_2",
     "labels": "1c06109ac2ee5b3b"
    },
    "DrownedCityAtalByzalMap": {
-    "hash": "0929b9a8ac7b574a",
+    "hash": "331659ad5ce79db3",
     "key": "2970_2",
     "labels": "b6d9ad5c0bd700e2"
    },
    "DrownedCityMap": {
-    "hash": "04d8ac0a3013ce96",
+    "hash": "e4e4f97989f6cb1b",
     "key": "2970",
     "labels": "b70db91c91dffd2b"
    },
    "ExcavationSiteMap": {
-    "hash": "3c1d6010ea26d575",
+    "hash": "73d70a10cbe04731",
     "key": "2998",
     "labels": "13688cd228ed14df"
    },
    "HallOfThanesMap": {
-    "hash": "e458144cb4af9675",
+    "hash": "b58712d4a27da845",
     "key": "3065",
     "labels": "9f4a93323a4a97e9"
    },
    "HyjalSummitDreamboundPinnacleMap": {
-    "hash": "b0bacbdc8577ecfb",
+    "hash": "812f91eff978dcdf",
     "key": "2981_4",
     "labels": "f689995196a3122e"
    },
    "HyjalSummitEmeraldAntechamberMap": {
-    "hash": "75dbeef4ae5d9aea",
+    "hash": "994d232da79308d6",
     "key": "2981_3",
     "labels": "47ce72a6e5a355a7"
    },
    "HyjalSummitMap": {
-    "hash": "807c5bc5411ff479",
+    "hash": "b56ecf55bed4bd80",
     "key": "2981",
     "labels": "d84d2c626dc2970e"
    },
    "HyjalSummitUndergroveMap": {
-    "hash": "0a53448f9962fa6f",
+    "hash": "1b57f8bccd0dbedd",
     "key": "2981_2",
     "labels": "dea4b0adf0020751"
    },
    "KroldokMap": {
-    "hash": "5e14a94e3b5d634f",
+    "hash": "49a6a7dd31946a4b",
     "key": "3039",
     "labels": "5c64f5354143f4b8"
    },
@@ -617,24 +617,24 @@
     "labels": "771fde9fc02da6d4"
    },
    "LowerBlackrockSpireEntrance": {
-    "hash": "463bf3f520224c23",
+    "hash": "051a77c3c8869927",
     "key": "dj:LowerBlackrockSpireEntrance",
-    "labels": "463bf3f520224c23"
+    "labels": "051a77c3c8869927"
    },
    "LowerBlackrockSpireUrok": {
-    "hash": "a938a0d9703795f1",
+    "hash": "7dd99dd222caf9cc",
     "key": "dj:LowerBlackrockSpireUrok",
-    "labels": "a938a0d9703795f1"
+    "labels": "7dd99dd222caf9cc"
    },
    "OnyxiasLairMap": {
-    "hash": "fe70c8fa69a7cb6f",
+    "hash": "75ca07b442be28eb",
     "key": "248",
     "labels": "a71e776c61ac4b35"
    },
    "RuinsOfLordaeronMap": {
-    "hash": "9cea860fc254eaa1",
+    "hash": "013c1906c0c7a063",
     "key": "old:2999",
-    "labels": "9cea860fc254eaa1"
+    "labels": "013c1906c0c7a063"
    },
    "ShadowfangKeep1Fresh": {
     "hash": "c9c06badb3212b07",
@@ -652,32 +652,32 @@
     "labels": "95464eee978c1dd4"
    },
    "ShapersTerraceMap": {
-    "hash": "4cfe41f8094bf4f7",
+    "hash": "546290f0c7253994",
     "key": "old:3001",
-    "labels": "4cfe41f8094bf4f7"
+    "labels": "546290f0c7253994"
    },
    "SunkenTempleMap": {
-    "hash": "9bd1976eb643488a",
+    "hash": "0c1ad098a6e26932",
     "key": "dj:SunkenTempleMap",
-    "labels": "9bd1976eb643488a"
+    "labels": "0c1ad098a6e26932"
    },
    "UpperBlackrockSpireMap": {
-    "hash": "9e5d440e010a7b19",
+    "hash": "2e276bfb3f0c119e",
     "key": "dj:UpperBlackrockSpireMap",
-    "labels": "9e5d440e010a7b19"
+    "labels": "2e276bfb3f0c119e"
    },
    "WailingCavernsFull": {
-    "hash": "6bfb126b935ee50b",
+    "hash": "4dc332e46a8579e4",
     "key": "279",
     "labels": "585be3066682f4c5"
    },
    "ZulFarrakMap": {
-    "hash": "464eba055e132d51",
+    "hash": "0120e09aaec01b0e",
     "key": "219",
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.10"
+  "version": "3.0.11"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -699,7 +699,7 @@
    "blackmawhold": {
     "hash": "e6a1b8dcdd6d3223",
     "key": "old:2974",
-    "labels": "4cdfe3263fdc7adc"
+    "labels": "553fa8004d2133cb"
    },
    "blackmawhold_burrow": {
     "hash": "e948aaa7a6567b1a",
@@ -729,7 +729,7 @@
    "dalaran": {
     "hash": "168c731c299fe74c",
     "key": "old:2959",
-    "labels": "af6ec70730b3e5f4"
+    "labels": "48bfe900cc66cd09"
    },
    "dalaran_underbelly": {
     "hash": "d9158f8b2f40e3f7",
@@ -1134,10 +1134,10 @@
    "shapersterrace": {
     "hash": "4563d2f407d893e6",
     "key": "old:3001",
-    "labels": "4cfe41f8094bf4f7"
+    "labels": "546290f0c7253994"
    }
   },
-  "version": "1.7.1"
+  "version": "1.7.2"
  },
  "Leatrix Maps": {
   "pictures": {
@@ -1594,7 +1594,7 @@
    "blackmawhold": {
     "hash": "8b9720ddc197f8db",
     "key": "old:2974",
-    "labels": "4cdfe3263fdc7adc"
+    "labels": "553fa8004d2133cb"
    },
    "blackmawhold1": {
     "hash": "5f4481e6e57c2a1b",
@@ -1624,7 +1624,7 @@
    "cityofdalaran": {
     "hash": "f00933d3cadddf54",
     "key": "old:2959",
-    "labels": "af6ec70730b3e5f4"
+    "labels": "48bfe900cc66cd09"
    },
    "classic ahnqiraj1": {
     "hash": "a4f6f1b4fd1f4917",
@@ -2014,7 +2014,7 @@
    "2974": {
     "hash": "7bea991af92082c5",
     "key": "old:2974",
-    "labels": "4cdfe3263fdc7adc"
+    "labels": "553fa8004d2133cb"
    },
    "2998": {
     "hash": "38db9de411ec392c",
@@ -2397,6 +2397,6 @@
     "labels": "b70db91c91dffd2b"
    }
   },
-  "version": "v0.8.19"
+  "version": "v0.8.19.1"
  }
 }

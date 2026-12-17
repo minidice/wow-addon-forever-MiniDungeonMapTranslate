@@ -94,7 +94,7 @@ def dqa(labels, by_map):
 def dungeon_journal(labels, by_map):
     same = lua_table("DungeonJournal.lua", "SAME_AS")
     journal = read(bl.DEFAULT_DJ, "..", "Core", "Journal.lua")
-    drawn = set(re.findall(r'[{ ]texture = "Interface\\\\AddOns\\\\ForeverDungeonJournal\\\\Media\\\\(?:Maps\\\\)?(\w+)"', journal))
+    drawn = set(re.findall(r'[{ ]texture = "Interface\\\\AddOns\\\\ForeverDungeonJournal\\\\Media\\\\(?:Maps\\\\)?(\w+)(?:\.blp)?"', journal))
     drawn -= {"SerpentStatue"}  # no map
     out = {}
     for n in sorted(drawn | set(same) | {k[3:] for k in labels if k.startswith("dj:")}):

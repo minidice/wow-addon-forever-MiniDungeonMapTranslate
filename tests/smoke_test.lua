@@ -526,6 +526,10 @@ assert(djShown(ns.Maps[310][1].text.koKR) and not djShown(ns.Maps[219][1].text.k
 -- a picture with its own labels
 djRender(DJ .. "UpperBlackrockSpireMap")
 assert(djShown(ns.Maps["dj:UpperBlackrockSpireMap"][1].text.koKR), "dj: own labels")
+djRender(DJ .. "Maps\\LowerBlackrockSpireUrok.blp") -- 3.0.11 names its pictures with ".blp"
+assert(djShown(ns.Maps["dj:LowerBlackrockSpireUrok"][2].text.koKR), "DungeonJournal path ending in .blp")
+djRender(DJ .. "HyjalSummitMap.blp")
+assert(djShown(ns.Maps[2981][2].text.koKR), "DungeonJournal .blp path, Leatrix labels")
 -- pictures that Leatrix 1.60.39 also shows: labels under the Leatrix key
 djRender(DJ .. "AlcazPrisonMap2")
 assert(djShown(ns.Maps["2994_2"][2].text.koKR), "DungeonJournal AlcazPrisonMap2 -> 2994_2")
