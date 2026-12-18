@@ -677,7 +677,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.11"
+  "version": "3.0.12"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -1587,7 +1587,7 @@
     "labels": "d61388f317151e8e"
    }
   },
-  "version": "1.60.43"
+  "version": "1.60.44"
  },
  "NeedRoll": {
   "pictures": {
@@ -2002,7 +2002,7 @@
     "labels": "9fa5415866b365d2"
    }
   },
-  "version": "v2.6.0"
+  "version": "v2.6.1"
  },
  "OpenMap": {
   "pictures": {
