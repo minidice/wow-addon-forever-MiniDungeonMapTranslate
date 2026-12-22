@@ -1,4 +1,5 @@
 """Check every supported map addon's pictures against the pictures our labels were measured on.
+(tools/check_all.py runs this, and checks versions and the code we hook, too: start there.)
 
   python tools/check_pictures.py            # check the installed map addons (about a minute)
   python tools/check_pictures.py --accept   # ... and record what was found as checked (tools/pictures.json)
@@ -23,6 +24,7 @@ import json
 import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -214,17 +216,17 @@ def save_comparison(name, ref, img, cells):
     return os.path.relpath(path, bl.ROOT)
 
 
-def main():
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--accept", action="store_true", help="record what was found as checked")
-    args = ap.parse_args()
-
+def load_tables():
     labels = json.load(open(os.path.join(bl.ROOT, "tools", "labels.json"), encoding="utf-8"))["maps"]
     by_map = {e["map"]: e for e in json.load(open(os.path.join(bl.ROOT, "tools", "leatrix_keys.json"), encoding="utf-8"))}
     lock = json.load(open(LOCK, encoding="utf-8")) if os.path.exists(LOCK) else {}
-    new_lock, problems = {}, 0
+    return labels, by_map, lock
+
+
+def check_addon(addon):
+    """One addon of ADDON_LIST: (summary line, findings, its new pictures.json entry)."""
+    _, folder, toc, pictures = next(a for a in ADDON_LIST if a[0] == addon)
+    labels, by_map, lock = load_tables()
     refs = {}  # label key -> (image, hash)
 
     def reference(key):
@@ -233,66 +235,85 @@ def main():
             refs[key] = (img, pixel_hash(img))
         return refs[key]
 
-    for addon, folder, toc, pictures in ADDON_LIST:
-        if not os.path.exists(os.path.join(folder, toc + ".toc")):
-            print(f"{addon}: not installed, not checked")
-            if addon in lock:
-                new_lock[addon] = lock[addon]
+    if not os.path.exists(os.path.join(folder, toc + ".toc")):
+        return f"{addon}: not installed, not checked", [], lock.get(addon)
+    ver, old = version(folder, toc), lock.get(addon, {})
+    changed = "" if old.get("version") in (None, ver) else f"  (was {old['version']}: check the code our source hooks)"
+    pics, count, shown = {}, 0, []
+    for name, (key, load) in pictures(labels, by_map).items():
+        count += 1
+        if load is None:
+            shown.append(f"  GONE      {name} (labels {key})")
             continue
-        ver, old = version(folder, toc), lock.get(addon, {})
-        changed = "" if old.get("version") in (None, ver) else f"  (was {old['version']}: check the code our source hooks)"
-        pics, count, shown = {}, 0, []
-        for name, (key, load) in pictures(labels, by_map).items():
-            count += 1
-            if load is None:
-                shown.append(f"  GONE      {name} (labels {key})")
-                continue
-            img = load()
-            entry = {"key": key, "hash": pixel_hash(img)}
-            if key is None:
-                pics[name] = entry
-                if old.get("pictures", {}).get(name) != entry:
-                    shown.append(f"  NEW       {name}: no labels")
-                continue
-            # a Leatrix picture is its own labels' picture: nothing to compare it with but its last accepted state
-            try:
-                ref, ref_hash = (img, entry["hash"]) if addon == "Leatrix Maps" else reference(key)
-            except (SystemExit, OSError) as e:
-                shown.append(f"  UNCHECKED {name}: the picture of labels {key} is not here ({e})")
-                if name in old.get("pictures", {}):
-                    pics[name] = old["pictures"][name]
-                continue
-            entry["labels"] = ref_hash
+        img = load()
+        entry = {"key": key, "hash": pixel_hash(img)}
+        if key is None:
             pics[name] = entry
-            if old.get("pictures", {}).get(name) == entry:
-                continue
-            if entry["hash"] == ref_hash and key.split(":")[0] not in ("dqa", "dj", "bdm", "fdr", "nr", "om", "old") and addon != "Leatrix Maps":
-                continue
-            if ref is img or entry["hash"] == ref_hash:
-                before = old.get("pictures", {}).get(name)
-                if before and before["hash"] != entry["hash"]:
-                    shown.append(f"  DIFFERENT {name}: the labels of {key} were measured on an earlier picture")
-                elif not before:
-                    shown.append(f"  (first)   {name}: labels {key}, taken as measured on this picture")
-                continue
-            cells = differing_cells(ref, img)
-            off = labels_off(ref, img, key, labels)
-            if cells or off:
-                path = save_comparison(f"{addon}_{name}", ref, img, cells)
-                shown.append(f"  {'LABELS   ' if off else 'DIFFERENT'} {name}: not the picture of labels {key}, {len(cells)} places differ"
-                             + (f", labels {', '.join(off)}" if off else "") + f": {path}")
-        found = [s for s in shown if not s.startswith("  (first)")]
-        problems += len(found)
-        first = len(shown) - len(found)
-        print(f"{addon} {ver}: {count} pictures, {len(found)} to look at" + (f", {first} recorded for the first time" if first else "") + changed)
-        for s in found:
-            print(s)
-        new_lock[addon] = {"version": ver, "pictures": pics}
+            if old.get("pictures", {}).get(name) != entry:
+                shown.append(f"  NEW       {name}: no labels")
+            continue
+        # a Leatrix picture is its own labels' picture: nothing to compare it with but its last accepted state
+        try:
+            ref, ref_hash = (img, entry["hash"]) if addon == "Leatrix Maps" else reference(key)
+        except (SystemExit, OSError) as e:
+            shown.append(f"  UNCHECKED {name}: the picture of labels {key} is not here ({e})")
+            if name in old.get("pictures", {}):
+                pics[name] = old["pictures"][name]
+            continue
+        entry["labels"] = ref_hash
+        pics[name] = entry
+        if old.get("pictures", {}).get(name) == entry:
+            continue
+        if entry["hash"] == ref_hash and key.split(":")[0] not in ("dqa", "dj", "bdm", "fdr", "nr", "om", "old") and addon != "Leatrix Maps":
+            continue
+        if ref is img or entry["hash"] == ref_hash:
+            before = old.get("pictures", {}).get(name)
+            if before and before["hash"] != entry["hash"]:
+                shown.append(f"  DIFFERENT {name}: the labels of {key} were measured on an earlier picture")
+            elif not before:
+                shown.append(f"  (first)   {name}: labels {key}, taken as measured on this picture")
+            continue
+        cells = differing_cells(ref, img)
+        off = labels_off(ref, img, key, labels)
+        if cells or off:
+            path = save_comparison(f"{addon}_{name}", ref, img, cells)
+            shown.append(f"  {'LABELS   ' if off else 'DIFFERENT'} {name}: not the picture of labels {key}, {len(cells)} places differ"
+                         + (f", labels {', '.join(off)}" if off else "") + f": {path}")
+    found = [s for s in shown if not s.startswith("  (first)")]
+    first = len(shown) - len(found)
+    summary = (f"{addon} {ver}: {count} pictures, {len(found)} to look at" + (f", {first} recorded for the first time" if first else "") + changed)
+    return summary, found, {"version": ver, "pictures": pics}
 
+
+def check_all(addons=None):
+    """{ addon: check_addon } of the addons (default all), several at a time."""
+    addons = addons or [a[0] for a in ADDON_LIST]
+    with ProcessPoolExecutor(max_workers=max(1, min(len(addons), (os.cpu_count() or 2) // 2))) as pool:
+        return dict(zip(addons, pool.map(check_addon, addons)))
+
+
+def accept(results):
+    """Record results of check_all in tools/pictures.json (other addons keep theirs)."""
+    lock = load_tables()[2]
+    lock.update({addon: entry for addon, (_, _, entry) in results.items() if entry})
+    with open(LOCK, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(lock, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--accept", action="store_true", help="record what was found as checked")
+    args = ap.parse_args()
+
+    results, problems = check_all(), 0
+    for summary, found, _ in results.values():
+        print("\n".join([summary] + found))
+        problems += len(found)
     if args.accept:
-        with open(LOCK, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(new_lock, f, indent=1, sort_keys=True)
-            f.write("\n")
+        accept(results)
         print("recorded in", os.path.relpath(LOCK, bl.ROOT))
     elif problems:
         print(f"{problems} to look at; once checked: python tools/check_pictures.py --accept")

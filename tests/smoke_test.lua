@@ -746,6 +746,14 @@ nrTile:SetTexture(NR .. "HallOfThanes_1")
 assert(nrShown(nrView, ns.Maps[3065][1].text.koKR), "NeedRoll: Santiago picture = Leatrix 3065")
 nrTile:SetTexture(NR .. "UpperBlackrockSpire2_1")
 assert(nrShown(nrView, ns.Maps["nr:UpperBlackrockSpire2"][2].text.koKR), "NeedRoll: its own picture")
+-- the raids (v2.6.2): Leatrix Maps' pictures, no player position data
+for name, key in pairs({ BarrowDeeps = 3052, BarrowDeepsPrison = "3052_2", BarrowDeepsShadowExpanse = "3052_3", HyjalSummit = 2981,
+	HyjalSummitUndergrove = "2981_2", HyjalSummitAntechamber = "2981_3", HyjalSummitPinnacle = "2981_4" }) do
+	nrTile:SetTexture(NR .. name .. "_1")
+	local last = ns.Maps[key][#ns.Maps[key]] -- every floor has the same title: look at another label, too
+	assert(nrShown(nrView, ns.Maps[key][1].text.koKR), "NeedRoll raid title: " .. name)
+	assert(not last.text.koKR or nrShown(nrView, last.text.koKR), "NeedRoll raid room: " .. name)
+end
 nrTile:SetTexture(449580) -- the game's own tiles (client language)
 assert(shownCount(nrView.canvas.fonts) == 0 and nrPatches(nrView) == 0, "NeedRoll game tiles: nothing")
 -- the world map layer, made later

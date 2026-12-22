@@ -1,4 +1,4 @@
--- Source: NeedRoll by mikebvs (v2.4.0) dungeon and raid maps.
+-- Source: NeedRoll by mikebvs (v2.6.2) dungeon and raid maps.
 -- NeedRoll keeps everything in its own namespace, so its map views are found by their shape: a frame with .clip,
 -- .canvas, .pins and .tiles (12 textures, UI\Overview.lua ns.UI.CreateMapLayer). There is one in its window
 -- (global NeedRollFrame / NeedRollNativeFrame / NeedRollDarkFrame / NeedRollElvUIFrame, one per skin) and one laid
@@ -51,6 +51,9 @@ local PICTURES = { -- Media\Maps\<Name> (lower case) -> labels
 	blackmawhold4 = "2974_6",
 	upperblackrockspire1 = "nr:UpperBlackrockSpire1",
 	upperblackrockspire2 = "nr:UpperBlackrockSpire2",
+	-- the raids (v2.6.2)
+	barrowdeeps = 3052, barrowdeepsprison = "3052_2", barrowdeepsshadowexpanse = "3052_3",
+	hyjalsummit = 2981, hyjalsummitundergrove = "2981_2", hyjalsummitantechamber = "2981_3", hyjalsummitpinnacle = "2981_4",
 }
 
 local WINDOWS = { "NeedRollFrame", "NeedRollNativeFrame", "NeedRollDarkFrame", "NeedRollElvUIFrame" }

@@ -24,7 +24,8 @@ python -m pip install pillow numpy lupa
 python tools/build_labels.py --preview koKR,deDE   # 지우개 패치·아틀라스·Data/Labels.lua 생성 + reference/ 미리보기
 python tools/build_position.py                     # 내 위치 데이터(Data/Position.lua)·표시 텍스처 생성 (Forever Dungeon Routes 필요)
 python tests/run_smoke_lupa.py                     # 목업 테스트
-python tools/check_pictures.py                     # 지도 애드온 업데이트 후: 그림이 바뀌었는지 전부 검사
+python tools/check_all.py                          # 지도 애드온 업데이트 후: 버전·그림·후킹하는 코드 중 바뀐 것만 알려 줌 (--accept로 기록)
+python tools/check_pictures.py                     # (그림 검사만)
 ```
 자세한 구조와 작업 방법은 `CLAUDE.md` 참고.
 
@@ -34,6 +35,6 @@ python tools/check_pictures.py                     # 지도 애드온 업데이�
 - DungeonJournal: 자체 그림 38장 (9장은 별도 `dj:` 라벨)
 - Beester's Dungeon Maps: 자체 그림 18장 (17장은 데이터 공유, 1장 별도)
 - Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장
-- NeedRoll: 클래식 71개 층(FDR과 같은 게임 지도) + 신규 던전 그림 13장(3장 별도 `nr:` 라벨)
+- NeedRoll: 클래식 71개 층(FDR과 같은 게임 지도) + 신규 던전 그림 13장(3장 별도 `nr:` 라벨) + 공격대 그림 7장(지하굴, 하이잘 정상)
 - 지도 애드온마다 같은 던전 그림의 판이 다를 수 있어, Leatrix Maps보다 옛 판인 그림 5장은 별도 `old:` 라벨을 씁니다
 - OpenMap: 클래식 63개 층(59개는 게임 지도 라벨 공유, 스칼로맨스 4개 층은 별도 `om:` 라벨) + 신규 던전 그림 15장

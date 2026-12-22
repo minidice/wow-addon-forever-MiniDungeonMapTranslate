@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.7 (2026-12-19)
+
+- New: NeedRoll v2.6.2's raid maps: The Barrow Deeps (three floors) and Hyjal Summit (four floors).
+- Checked with Leatrix Maps 1.60.44, Dungeon Quest Atlas 4.16, DungeonJournal 3.0.12, Forever Dungeon Routes 1.7.3, OpenMap v0.8.19.2 and the current Beester's Dungeon Maps.
+
+### 한국어
+
+- 추가: NeedRoll v2.6.2의 공격대 지도: 지하굴(3개 층), 하이잘 정상(4개 층).
+- Leatrix Maps 1.60.44, Dungeon Quest Atlas 4.16, DungeonJournal 3.0.12, Forever Dungeon Routes 1.7.3, OpenMap v0.8.19.2, Beester's Dungeon Maps 최신 버전에서 확인.
+
 ## 1.2.6 (2026-12-15)
 
 - Leatrix Maps 1.60.43: The Barrow Deeps now has three drawn floors instead of the temporary map, all translated. Leatrix Maps' maps are also found when it changes the size of its picture files.
