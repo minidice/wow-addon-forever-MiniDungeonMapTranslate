@@ -115,7 +115,7 @@
    "UI/DungeonMap.lua tiles?\\[?n?\\]?(:SetTexture| = canvas:CreateTexture)": "b8cbff11066019c0",
    "UI/MainFrame.lua CreateFrame\\(\"Frame\", \"DungeonQuestAtlasFrame\"": "6d25bf48ecac4915"
   },
-  "version": "4.16"
+  "version": "4.19"
  },
  "DungeonJournal": {
   "art": [
@@ -201,13 +201,35 @@
    "Core/Journal.lua ^FDJ\\.RenderCustomDungeonMap = function": "b9658a9ab1a897b3",
    "Core/Journal.lua dungeonMapArtTiles|dungeonMapArtHolder = ": "cae0d7588f978c55"
   },
-  "version": "3.0.12"
+  "version": "4.0.2"
  },
  "Forever Dungeon Routes": {
   "art": [
+   "arenas/alaro",
+   "arenas/amethrax",
+   "arenas/ancientofdecay",
+   "arenas/bandalar",
+   "arenas/battalion",
+   "arenas/chillhowl",
+   "arenas/council",
+   "arenas/dellynar",
+   "arenas/eclipse",
+   "arenas/gharalis",
+   "arenas/gloomlurker",
+   "arenas/kathris",
+   "arenas/khalith",
+   "arenas/nythus",
+   "arenas/onyxia",
+   "arenas/sayaad",
+   "arenas/sonya",
+   "arenas/stillwind",
+   "arenas/sylvestris",
+   "arenas/tangleclaw",
+   "arenas/umbrinoth",
+   "arenas/well",
+   "arenas/wildking",
    "maps/alcazprison",
    "maps/alcazprison_maximumsecurity",
-   "maps/barrowdeeps",
    "maps/blackmawhold",
    "maps/blackmawhold_burrow",
    "maps/blackmawhold_elders",
@@ -220,24 +242,27 @@
    "maps/drownedcity_atalbyzal",
    "maps/excavationsite",
    "maps/hallofthanes",
-   "maps/hyjalsummit",
-   "maps/hyjalsummit_pinnacle",
-   "maps/hyjalsummit_rootspire",
-   "maps/hyjalsummit_undergrove",
    "maps/kroldok",
+   "maps/raid_barrowdeeps",
+   "maps/raid_barrowdeeps_prison",
+   "maps/raid_barrowdeeps_shadowexpanse",
+   "maps/raid_hyjalsummit",
+   "maps/raid_hyjalsummit_pinnacle",
+   "maps/raid_hyjalsummit_rootspire",
+   "maps/raid_hyjalsummit_undergrove",
    "maps/ruinsoflordaeron",
    "maps/shapersterrace"
   ],
   "code": {
    "Locator.lua ^function Locator:Busy\\(": "e9b2c21ce4796177",
-   "Locator.lua ^function Locator:Get\\(": "75841207762e6e33",
+   "Locator.lua ^function Locator:Get\\(": "e832737f063f92cb",
    "Locator.lua ^function Locator:Wanted\\(": "9ea6513ebe7d0107",
    "MapView.lua ^function View:ToCanvas\\(": "db35488f95a9f518",
-   "MapView.lua ^function View:UpdateArt\\(": "dee4e44b7553393a",
-   "MapView.lua ^function View:UpdateMapAlpha\\(": "433840e5750efb5c",
+   "MapView.lua ^function View:UpdateArt\\(": "5ff87a73b0f29bcf",
+   "MapView.lua ^function View:UpdateMapAlpha\\(": "f02eacd4251fc0cc",
    "MapView.lua self\\.(canvas|picture) = |DR\\.MapView\\b": "3bbd09e5cade5c5c"
   },
-  "version": "1.7.3"
+  "version": "1.8.0"
  },
  "Leatrix Maps": {
   "art": [
@@ -248,16 +273,17 @@
    "Leatrix_Maps_Dungeon_Art5",
    "Leatrix_Maps_Dungeon_Art6",
    "Leatrix_Maps_Dungeon_Art7",
-   "Leatrix_Maps_Globe"
+   "Leatrix_Maps_Globe",
+   "Leatrix_Maps_Masks"
   ],
   "code": {
    "Leatrix_Maps.lua CreateFrame\\([^)]*WorldMapFrame\\.ScrollContainer": "5d38d86e61af5206",
    "Leatrix_Maps.lua \\b(artPath|artSizes|bundledArt|usingTiles)\\b": "3762f29a7dca4b23",
    "Leatrix_Maps.lua \\bcanvas\\.art\\b": "eb4b79969742ca3d",
-   "Leatrix_Maps.lua \\blocal (container|overlay|canvas) = ": "2aeec32af66e5186",
-   "Leatrix_Maps.lua \\boverlay\\.bg\\b": "c3a48c971ecbb33f"
+   "Leatrix_Maps.lua \\boverlay\\.bg\\b": "c3a48c971ecbb33f",
+   "Leatrix_Maps.lua local container = WorldMapFrame\\.ScrollContainer\\b|local overlay = CreateFrame|local canvas = CreateFrame": "b7b5ff47b494ec92"
   },
-  "version": "1.60.44"
+  "version": "1.60.47"
  },
  "NeedRoll": {
   "art": [
@@ -363,7 +389,7 @@
    "UI/Theme.lua NeedRoll\\w*Frame|\\\"NeedRoll\\\"": "012038ad6161eed1",
    "UI/WorldMapOverlay.lua ^local function CreateLayer\\(": "3c1ab04d9c6bf0f8"
   },
-  "version": "v2.6.2"
+  "version": "v2.6.4"
  },
  "OpenMap": {
   "art": [

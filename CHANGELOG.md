@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.8 (2026-12-26)
+
+- Forever Dungeon Routes 1.8.0: its raid maps (The Barrow Deeps, three floors; Hyjal Summit, four floors) are now Santiago Reyes' maps, turned north up like its dungeon maps: translated again.
+- Checked with Leatrix Maps 1.60.47, Dungeon Quest Atlas 4.19, DungeonJournal 4.0.2, NeedRoll v2.6.4 and the current versions of the other map addons.
+
+### 한국어
+
+- Forever Dungeon Routes 1.8.0: 공격대 지도(지하굴 3개 층, 하이잘 정상 4개 층)가 Santiago Reyes의 지도로 바뀌고 던전 지도처럼 북쪽이 위로 돌려 그려짐: 다시 번역.
+- Leatrix Maps 1.60.47, Dungeon Quest Atlas 4.19, DungeonJournal 4.0.2, NeedRoll v2.6.4와 다른 지도 애드온의 최신 버전에서 확인.
+
 ## 1.2.7 (2026-12-19)
 
 - New: NeedRoll v2.6.2's raid maps: The Barrow Deeps (three floors) and Hyjal Summit (four floors).

@@ -673,17 +673,22 @@ for _, t in ipairs(fdrCanvas.regions) do
 	if t.shown and t.layer == "BORDER" and t.sub == -3 then flat = flat + 1 end
 end
 assert(flat == #ns.Maps[3065], "FDR: one plain patch per label, got " .. flat)
--- the raids (1.7.0): the addon's own drawings, north up, "fdr:<picture>" labels
-ForeverDungeonRoutes.Floors[1030521] = { image = { file = "maps\\barrowdeeps" } }
-ForeverDungeonRoutes.Floors[1029811] = { image = { file = "maps\\hyjalsummit" } }
+-- the raids (1.8.0): Santiago Reyes' maps = Leatrix Maps' pictures, turned like the other pictures
+ForeverDungeonRoutes.Floors[1030521] = { image = { file = "maps\\raid_barrowdeeps" } }
+ForeverDungeonRoutes.Floors[1029811] = { image = { file = "maps\\raid_hyjalsummit" } }
+ForeverDungeonRoutes.Floors[1029813] = { image = { file = "maps\\raid_hyjalsummit_rootspire" } }
 fdrView.angle = 0
 fdrView.floor = 1030521; fdrView:UpdateArt()
-assert(fdrShown(ns.Maps["fdr:barrowdeeps"][1].text.koKR) and #fdrLines() == 0, "FDR Barrow Deeps: labels, plain patches")
+assert(fdrShown(ns.Maps[3052][1].text.koKR) and #fdrLines() == 0, "FDR Barrow Deeps: Leatrix labels, plain patches")
+fdrView.angle = 30
+fdrView.floor = 1029813; fdrView:UpdateArt()
+assert(fdrShown(ns.Maps["2981_3"][2].text.koKR) and #fdrLines() > 0, "FDR Rootspire floor: Emerald Antechamber labels, turned")
+fdrView.angle = 0
 -- Hyjal Summit: two names Babble has no translation for go by the game's name (area IDs in labels.json)
 local savedMap = C_Map
 C_Map = { GetAreaInfo = function(id) return id == 16587 and "남쪽봉우리게임" or nil end }
 fdrView.floor = 1029811; fdrView:UpdateArt()
-assert(fdrShown(ns.Maps["fdr:hyjalsummit"][1].text.koKR), "FDR Hyjal Summit title")
+assert(fdrShown(ns.Maps[2981][1].text.koKR), "FDR Hyjal Summit title")
 assert(fdrShown("남쪽봉우리게임"), "FDR Hyjal Summit: game name for an area Babble lacks")
 C_Map = savedMap
 fdrView.angle = 3

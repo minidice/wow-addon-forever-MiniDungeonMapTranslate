@@ -34,7 +34,7 @@ python tools/check_pictures.py                     # (그림 검사만)
 - Dungeon Quest Atlas: 신규 Forever 던전 18장, 하이잘 정상 4장, 지하굴 3장, 클래식 게임 지도 사본 전체(3장은 별도 `dqa:` 라벨)
 - DungeonJournal: 자체 그림 38장 (9장은 별도 `dj:` 라벨)
 - Beester's Dungeon Maps: 자체 그림 18장 (17장은 데이터 공유, 1장 별도)
-- Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장
+- Forever Dungeon Routes: 클래식 타일 층 69개(10개는 별도 `fdr:` 라벨) + 신규 던전 그림 17장 + 공격대 그림 7장(1.8.0부터, Leatrix 라벨)
 - NeedRoll: 클래식 71개 층(FDR과 같은 게임 지도) + 신규 던전 그림 13장(3장 별도 `nr:` 라벨) + 공격대 그림 7장(지하굴, 하이잘 정상)
 - 지도 애드온마다 같은 던전 그림의 판이 다를 수 있어, Leatrix Maps보다 옛 판인 그림 5장은 별도 `old:` 라벨을 씁니다
 - OpenMap: 클래식 63개 층(59개는 게임 지도 라벨 공유, 스칼로맨스 4개 층은 별도 `om:` 라벨) + 신규 던전 그림 15장

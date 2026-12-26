@@ -7,7 +7,7 @@
 --              an older version of them, "old:", tools/check_pictures.py 2026-12-07), turned north up (since FDR 1.3.7) through
 --              View:ToCanvas. The patches turn with the map and the names are written upright; on maps turned
 --              10 degrees or more the English is redrawn upright too (Core.lua PreparePlace). Since 1.7.0 also the
---              raids The Barrow Deeps and Hyjal Summit, the addon's own drawings, north up ("fdr:<name>").
+--              raids The Barrow Deeps and Hyjal Summit (since 1.8.0 Santiago Reyes' maps, Leatrix Maps' pictures).
 --   "gametiles" the game's own tiles (the client's language) and "minimap" the game's minimap pictures (no
 --              lettering): nothing to do.
 -- The small map fades the map art (View:UpdateMapAlpha): the labels follow (ns.SetLabelsAlpha).
@@ -35,12 +35,12 @@ local PICTURES = {
 	kroldok = 3039,
 	ruinsoflordaeron = 2999,
 	shapersterrace = "old:3001",
-	-- the raids, this addon's own drawings (1.7.0), north up
-	barrowdeeps = "fdr:barrowdeeps",
-	hyjalsummit = "fdr:hyjalsummit",
-	hyjalsummit_undergrove = "fdr:hyjalsummit_undergrove",
-	hyjalsummit_rootspire = "fdr:hyjalsummit_rootspire",
-	hyjalsummit_pinnacle = "fdr:hyjalsummit_pinnacle",
+	-- the raids: Santiago Reyes' maps since 1.8.0 (Leatrix Maps' pictures), turned north up like the others
+	-- (1.7.x drew its own, with "fdr:<picture>" labels until MiniDungeonMapTranslate 1.2.7)
+	raid_barrowdeeps = 3052, raid_barrowdeeps_prison = "3052_2", raid_barrowdeeps_shadowexpanse = "3052_3",
+	raid_hyjalsummit = 2981, raid_hyjalsummit_undergrove = "2981_2",
+	raid_hyjalsummit_rootspire = "2981_3", -- "The Rootspire" floor shows the Emerald Antechamber picture
+	raid_hyjalsummit_pinnacle = "2981_4",
 }
 
 local view, currentKey, currentPlace

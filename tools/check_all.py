@@ -48,7 +48,8 @@ F, L = "function", "lines"
 # addon -> (CurseForge project, [(file, F = the block from this line to its "end" | L = every line with this, regex)])
 WATCH = {
     "Leatrix Maps": ("298842", [
-        ("Leatrix_Maps.lua", L, r"\blocal (container|overlay|canvas) = "),
+        # (the names container and canvas are used all over the file for other things: only these exact lines)
+        ("Leatrix_Maps.lua", L, r"local container = WorldMapFrame\.ScrollContainer\b|local overlay = CreateFrame|local canvas = CreateFrame"),
         ("Leatrix_Maps.lua", L, r"\boverlay\.bg\b"),
         ("Leatrix_Maps.lua", L, r"\bcanvas\.art\b"),
         ("Leatrix_Maps.lua", L, r"\b(artPath|artSizes|bundledArt|usingTiles)\b"),

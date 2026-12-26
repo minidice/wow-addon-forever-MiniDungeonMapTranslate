@@ -357,132 +357,132 @@
     "labels": "e99d770bcfe10cc8"
    },
    "ALCAZ": {
-    "hash": "ef3c87542971f880",
+    "hash": "c9ff6ea40068c944",
     "key": "2994",
     "labels": "9a2c51c8fd85024e"
    },
    "ALCAZ2": {
-    "hash": "07b5b9f4064952bb",
+    "hash": "396d88aa89a03680",
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
    },
    "BARROW": {
-    "hash": "3f71b0ef948e841a",
+    "hash": "401657dfc58e7ca7",
     "key": "3052",
     "labels": "53e7fd91faab9652"
    },
    "BARROW2": {
-    "hash": "a85b42953e0508f4",
+    "hash": "21fba4249d9dd4ed",
     "key": "3052_2",
     "labels": "09aec7acae7a05d3"
    },
    "BARROW3": {
-    "hash": "8d9beafe05eadbd3",
+    "hash": "0972565e49b19d1e",
     "key": "3052_3",
     "labels": "7f4165274d5a19f1"
    },
    "BLACKMAW1": {
-    "hash": "7115eac000490406",
+    "hash": "42e1d6caa69134ae",
     "key": "2974",
     "labels": "4c53ccfe0a55ff7c"
    },
    "BLACKMAW2": {
-    "hash": "3cc7a10cc8af982c",
+    "hash": "dbd0712d12466c40",
     "key": "2974_2",
     "labels": "aeae60fa9e7150ba"
    },
    "BLACKMAW3": {
-    "hash": "7190e7ec444ea98f",
+    "hash": "e8140a80aea3a451",
     "key": "2974_3",
     "labels": "d063bf82e18ef301"
    },
    "BLACKMAW4": {
-    "hash": "1a8d84cbe08d8c82",
+    "hash": "57ab5e3656c3eed3",
     "key": "2974_4",
     "labels": "81c0ec875d37d6d1"
    },
    "BLACKMAW5": {
-    "hash": "a238e64e6a8bec50",
+    "hash": "7787b1da4422f7b2",
     "key": "2974_5",
     "labels": "75467b906241fd15"
    },
    "BLACKMAW6": {
-    "hash": "e33ec2bb7e293650",
+    "hash": "0c65c7ce1a5f249f",
     "key": "2974_6",
     "labels": "0abdc38328f88bd3"
    },
    "DALARAN1": {
-    "hash": "c2782c15ef886304",
+    "hash": "d888eb67d2ce3681",
     "key": "2959_2",
     "labels": "1c06109ac2ee5b3b"
    },
    "DALARAN2": {
-    "hash": "7d474ce8b8192f93",
+    "hash": "09dceb41011f0a53",
     "key": "2959",
     "labels": "6a2c39ba75dc641b"
    },
    "DROWNED": {
-    "hash": "116de84fd5a21822",
+    "hash": "5c3c3c8092362cc5",
     "key": "2970",
     "labels": "b70db91c91dffd2b"
    },
    "DROWNED2": {
-    "hash": "c0324b35625b03c8",
+    "hash": "217cdce72548008e",
     "key": "2970_2",
     "labels": "b6d9ad5c0bd700e2"
    },
    "EXCAVATION": {
-    "hash": "8f70f96ce969d22b",
+    "hash": "6a8e5ef73d987c13",
     "key": "2998",
     "labels": "13688cd228ed14df"
    },
    "HYJAL": {
-    "hash": "0b39933197c5c5ef",
+    "hash": "67254b20a82c9d57",
     "key": "2981",
     "labels": "d84d2c626dc2970e"
    },
    "HYJAL2": {
-    "hash": "98d929a9733be91c",
+    "hash": "00dc17c403089a0f",
     "key": "2981_2",
     "labels": "dea4b0adf0020751"
    },
    "HYJAL3": {
-    "hash": "dfeeb393119d27e3",
+    "hash": "3e42eeb2b4d70a61",
     "key": "2981_3",
     "labels": "47ce72a6e5a355a7"
    },
    "HYJAL4": {
-    "hash": "032731f42ba28288",
+    "hash": "44ba4c30fe002271",
     "key": "2981_4",
     "labels": "f689995196a3122e"
    },
    "KROLDOK": {
-    "hash": "e1411a0626c16895",
+    "hash": "caab3a58f7f47e2b",
     "key": "3039",
     "labels": "5c64f5354143f4b8"
    },
    "LORDAERON": {
-    "hash": "5722762a2b62d64e",
+    "hash": "ad0a3dc85734831d",
     "key": "2999",
     "labels": "09ba505d68b1c11b"
    },
    "SHAPERS": {
-    "hash": "1f851040b44951b8",
+    "hash": "840410c9c3220047",
     "key": "3001",
     "labels": "686eed327eb40586"
    },
    "SHAPERS2": {
-    "hash": "426d55d241c92ed6",
+    "hash": "3a4b9a75c2cd00b0",
     "key": "3001_2",
     "labels": "78d8fae44b1886d2"
    },
    "THANES": {
-    "hash": "334253e2d3415d86",
+    "hash": "32d90bab27fa2848",
     "key": "3065",
     "labels": "9f4a93323a4a97e9"
    }
   },
-  "version": "4.16"
+  "version": "4.19"
  },
  "DungeonJournal": {
   "pictures": {
@@ -677,7 +677,7 @@
     "labels": "87b053c299f96290"
    }
   },
-  "version": "3.0.12"
+  "version": "4.0.2"
  },
  "Forever Dungeon Routes": {
   "pictures": {
@@ -690,11 +690,6 @@
     "hash": "bbefc4a4f16635da",
     "key": "2994_2",
     "labels": "0c1dada2274b34b0"
-   },
-   "barrowdeeps": {
-    "hash": "dd22ebad007aeaac",
-    "key": "fdr:barrowdeeps",
-    "labels": "dd22ebad007aeaac"
    },
    "blackmawhold": {
     "hash": "e6a1b8dcdd6d3223",
@@ -1101,30 +1096,45 @@
     "key": "3065",
     "labels": "9f4a93323a4a97e9"
    },
-   "hyjalsummit": {
-    "hash": "5a79682fd7d0fe3c",
-    "key": "fdr:hyjalsummit",
-    "labels": "5a79682fd7d0fe3c"
-   },
-   "hyjalsummit_pinnacle": {
-    "hash": "5de5affadc2b344f",
-    "key": "fdr:hyjalsummit_pinnacle",
-    "labels": "5de5affadc2b344f"
-   },
-   "hyjalsummit_rootspire": {
-    "hash": "5fc9b7163731614b",
-    "key": "fdr:hyjalsummit_rootspire",
-    "labels": "5fc9b7163731614b"
-   },
-   "hyjalsummit_undergrove": {
-    "hash": "aa18c633b9e5d359",
-    "key": "fdr:hyjalsummit_undergrove",
-    "labels": "aa18c633b9e5d359"
-   },
    "kroldok": {
     "hash": "1c1b739ea160467b",
     "key": "3039",
     "labels": "5c64f5354143f4b8"
+   },
+   "raid_barrowdeeps": {
+    "hash": "ebe03a45c6b03d39",
+    "key": "3052",
+    "labels": "53e7fd91faab9652"
+   },
+   "raid_barrowdeeps_prison": {
+    "hash": "b457e4f04162afdb",
+    "key": "3052_2",
+    "labels": "09aec7acae7a05d3"
+   },
+   "raid_barrowdeeps_shadowexpanse": {
+    "hash": "966611bc7b7f85a1",
+    "key": "3052_3",
+    "labels": "7f4165274d5a19f1"
+   },
+   "raid_hyjalsummit": {
+    "hash": "f7c61bacecce8d90",
+    "key": "2981",
+    "labels": "d84d2c626dc2970e"
+   },
+   "raid_hyjalsummit_pinnacle": {
+    "hash": "abc46c896554ca67",
+    "key": "2981_4",
+    "labels": "f689995196a3122e"
+   },
+   "raid_hyjalsummit_rootspire": {
+    "hash": "7f606e40fed4a024",
+    "key": "2981_3",
+    "labels": "47ce72a6e5a355a7"
+   },
+   "raid_hyjalsummit_undergrove": {
+    "hash": "32c3df0dad788245",
+    "key": "2981_2",
+    "labels": "dea4b0adf0020751"
    },
    "ruinsoflordaeron": {
     "hash": "24692985eacb3f61",
@@ -1137,7 +1147,7 @@
     "labels": "546290f0c7253994"
    }
   },
-  "version": "1.7.3"
+  "version": "1.8.0"
  },
  "Leatrix Maps": {
   "pictures": {
@@ -1587,7 +1597,7 @@
     "labels": "d61388f317151e8e"
    }
   },
-  "version": "1.60.44"
+  "version": "1.60.47"
  },
  "NeedRoll": {
   "pictures": {
@@ -2037,7 +2047,7 @@
     "labels": "9fa5415866b365d2"
    }
   },
-  "version": "v2.6.2"
+  "version": "v2.6.4"
  },
  "OpenMap": {
   "pictures": {
