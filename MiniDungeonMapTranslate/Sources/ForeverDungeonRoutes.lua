@@ -36,7 +36,7 @@ local PICTURES = {
 	ruinsoflordaeron = 2999,
 	shapersterrace = "old:3001",
 	-- the raids: Santiago Reyes' maps since 1.8.0 (Leatrix Maps' pictures), turned north up like the others
-	-- (1.7.x drew its own, with "fdr:<picture>" labels until MiniDungeonMapTranslate 1.2.7)
+	-- (1.7.x drew its own, with "fdr:<picture>" labels until MiniDungeonMapTranslate 1.2.6)
 	raid_barrowdeeps = 3052, raid_barrowdeeps_prison = "3052_2", raid_barrowdeeps_shadowexpanse = "3052_3",
 	raid_hyjalsummit = 2981, raid_hyjalsummit_undergrove = "2981_2",
 	raid_hyjalsummit_rootspire = "2981_3", -- "The Rootspire" floor shows the Emerald Antechamber picture
